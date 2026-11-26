@@ -44,6 +44,20 @@ body {
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img,
+svg,
+a {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* Fixed Site Background Texture Layer */
@@ -51,8 +65,8 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: calc(100vh + 140px);
+  width: 100%;
+  height: calc(100dvh + 140px);
   background-image: url('./new_bg.jpg');
   background-position: center center;
   background-size: cover;
@@ -68,8 +82,8 @@ body {
 .site-noise {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100dvh;
   z-index: 1;
   pointer-events: none;
   user-select: none;
@@ -90,9 +104,10 @@ body::-webkit-scrollbar {
 /* Navigation Bar (Centered Frosted Glass Pill) */
 .navbar {
   position: fixed;
-  top: 32px;
+  top: clamp(18px, 3.6dvh, 148px);
   left: 0;
   width: 100%;
+  padding: 0 clamp(8px, 2vw, 64px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -105,8 +120,9 @@ body::-webkit-scrollbar {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 6px 6px 6px 14px;
+  max-width: 100%;
+  gap: clamp(6px, 1.35vw, 76px);
+  padding: clamp(5px, 0.58vw, 34px) clamp(5px, 0.58vw, 34px) clamp(5px, 0.58vw, 34px) clamp(11px, 1.35vw, 76px);
   background: rgba(226, 226, 232, 0.065);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
@@ -124,7 +140,7 @@ body::-webkit-scrollbar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 4px;
+  padding: clamp(4px, 0.55vw, 30px) clamp(3px, 0.4vw, 22px);
   background: transparent;
   border: none;
   outline: none;
@@ -134,7 +150,7 @@ body::-webkit-scrollbar {
 }
 
 .nav-brand-logo {
-  height: 20px;
+  height: clamp(16px, 1.85vw, 108px);
   width: auto;
   display: block;
   object-fit: contain;
@@ -163,7 +179,7 @@ body::-webkit-scrollbar {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: clamp(2px, 0.38vw, 24px);
 }
 
 /* Sliding active indicator with smooth spring transition */
@@ -192,10 +208,10 @@ body::-webkit-scrollbar {
   position: relative;
   z-index: 2;
   font-family: 'Switzer', -apple-system, sans-serif;
-  font-size: 14px;
+  font-size: clamp(12.5px, 1.28vw, 74px);
   font-weight: 700;
   text-decoration: none;
-  padding: 10px 24px;
+  padding: clamp(8px, 0.92vw, 52px) clamp(13px, 2.15vw, 120px);
   border-radius: 9999px;
   border: none;
   outline: none;
@@ -227,7 +243,7 @@ body::-webkit-scrollbar {
 /* Frosted-Glass Bottom Notification Pill */
 .nav-toast {
   position: fixed;
-  bottom: 32px;
+  bottom: clamp(16px, 3.2dvh, 96px);
   left: 50%;
   transform: translate3d(-50%, 24px, 0) scale(0.96);
   background: rgba(18, 19, 23, 0.58);
@@ -236,14 +252,17 @@ body::-webkit-scrollbar {
   border: none;
   outline: none;
   color: #e2e2e6;
-  padding: 12px 24px;
+  padding: clamp(9px, 0.85vw, 42px) clamp(16px, 1.66vw, 84px);
   border-radius: 9999px;
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13.5px;
+  font-size: clamp(11.5px, 0.94vw, 48px);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   z-index: 999;
   opacity: 0;
   pointer-events: none;
@@ -267,13 +286,13 @@ body::-webkit-scrollbar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 100dvh;
   background-color: transparent;
   overflow-x: hidden;
   position: relative;
   z-index: 2;
-  padding-bottom: 32px;
+  padding-bottom: clamp(20px, 3dvh, 120px);
 }
 
 .hero-image-wrapper {
@@ -281,14 +300,16 @@ body::-webkit-scrollbar {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(64px, 9.5dvh, 280px) clamp(12px, 3vw, 180px) clamp(18px, 3dvh, 100px);
   position: relative;
 }
 
 .hero-image {
   width: 100%;
-  height: 100%;
-  max-height: 100vh;
+  max-width: clamp(220px, 88vw, 6200px);
+  height: auto;
+  max-height: clamp(180px, 84dvh, 3600px);
   object-fit: contain;
   filter: brightness(0.9);
   user-select: none;
@@ -301,7 +322,7 @@ body::-webkit-scrollbar {
   width: 100%;
   position: relative;
   z-index: 10;
-  padding: 36px 0 12px 0;
+  padding: clamp(18px, 2.5dvh, 120px) 0 clamp(8px, 1dvh, 48px) 0;
   contain: layout style;
 }
 
@@ -310,26 +331,27 @@ body::-webkit-scrollbar {
   width: 100%;
   position: relative;
   z-index: 10;
-  padding: 28px 0 42px 0;
+  padding: clamp(16px, 2.5dvh, 120px) 0 clamp(24px, 3.8dvh, 160px) 0;
   overflow-x: clip;
   overflow-y: visible;
-  perspective: 1200px;
+  perspective: clamp(700px, 85vw, 5600px);
   contain: layout style;
 }
 
 .gallery-arch {
-  --card-w: 245px;
-  --card-h: 330px;
-  --card-hover-w: 620px;
-  --card-hover-h: 348.75px; /* Exact 16:9 ratio: 620 * 9 / 16 */
-  --card-radius: 28px;
-  --card-hover-radius: 22px;
-  --arch-h: 438px;
-  --card-bottom: 64px;
+  --gal-unit: min(1vw, 1.7778dvh);
+  --card-w: clamp(210px, calc(22.5 * var(--gal-unit)), 1750px);
+  --card-h: calc(var(--card-w) * 1.347);
+  --card-hover-w: clamp(480px, calc(54 * var(--gal-unit)), 4200px);
+  --card-hover-h: calc(var(--card-hover-w) * 0.5625);
+  --card-radius: clamp(20px, calc(2.25 * var(--gal-unit)), 168px);
+  --card-hover-radius: clamp(16px, calc(1.75 * var(--gal-unit)), 132px);
+  --card-bottom: clamp(46px, calc(5.2 * var(--gal-unit)), 380px);
+  --arch-h: calc(var(--card-hover-h) + var(--card-bottom) + clamp(28px, calc(2.2 * var(--gal-unit)), 170px));
 
   position: relative;
   width: 100%;
-  max-width: 1360px;
+  max-width: none;
   height: var(--arch-h);
   margin: 0 auto;
 }
@@ -376,11 +398,11 @@ body::-webkit-scrollbar {
   transition: opacity 0.62s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Circular Slots (-3..3) — Zero Hover Interference */
+/* Circular Slots (-3..3) — Zero Hover Interference, Outer Wings Bleed Off-Canvas */
 .gallery-card[data-slot="-3"] {
-  --slot-x: calc(var(--card-hover-w) * -0.5 - var(--card-w) * 1.58);
-  --slot-y: 78px;
-  --slot-rot: -10deg;
+  --slot-x: calc(var(--card-hover-w) * -0.5 - var(--card-w) * 1.74);
+  --slot-y: calc(var(--card-w) * 0.318);
+  --slot-rot: -10.5deg;
   --slot-scale: 0.82;
   z-index: 1;
   opacity: 0;
@@ -388,9 +410,9 @@ body::-webkit-scrollbar {
 }
 
 .gallery-card[data-slot="-2"] {
-  --slot-x: calc(var(--card-hover-w) * -0.5 - var(--card-w) * 0.96);
-  --slot-y: 48px;
-  --slot-rot: -7deg;
+  --slot-x: calc(var(--card-hover-w) * -0.5 - var(--card-w) * 1.08);
+  --slot-y: calc(var(--card-w) * 0.196);
+  --slot-rot: -7.2deg;
   --slot-scale: 0.88;
   z-index: 2;
   opacity: 0.56;
@@ -401,8 +423,8 @@ body::-webkit-scrollbar {
 }
 
 .gallery-card[data-slot="-1"] {
-  --slot-x: calc(var(--card-hover-w) * -0.5 - var(--card-w) * 0.34);
-  --slot-y: 16px;
+  --slot-x: calc(var(--card-hover-w) * -0.5 - var(--card-w) * 0.42);
+  --slot-y: calc(var(--card-w) * 0.065);
   --slot-rot: -3.5deg;
   --slot-scale: 0.94;
   z-index: 4;
@@ -418,7 +440,7 @@ body::-webkit-scrollbar {
   height: var(--card-hover-h);
   border-radius: var(--card-hover-radius);
   --slot-x: 0px;
-  --slot-y: -18px;
+  --slot-y: calc(var(--card-w) * -0.073);
   --slot-rot: 0deg;
   --slot-scale: 1;
   z-index: 10;
@@ -430,8 +452,8 @@ body::-webkit-scrollbar {
 }
 
 .gallery-card[data-slot="1"] {
-  --slot-x: calc(var(--card-hover-w) * 0.5 + var(--card-w) * 0.34);
-  --slot-y: 16px;
+  --slot-x: calc(var(--card-hover-w) * 0.5 + var(--card-w) * 0.42);
+  --slot-y: calc(var(--card-w) * 0.065);
   --slot-rot: 3.5deg;
   --slot-scale: 0.94;
   z-index: 4;
@@ -443,9 +465,9 @@ body::-webkit-scrollbar {
 }
 
 .gallery-card[data-slot="2"] {
-  --slot-x: calc(var(--card-hover-w) * 0.5 + var(--card-w) * 0.96);
-  --slot-y: 48px;
-  --slot-rot: 7deg;
+  --slot-x: calc(var(--card-hover-w) * 0.5 + var(--card-w) * 1.08);
+  --slot-y: calc(var(--card-w) * 0.196);
+  --slot-rot: 7.2deg;
   --slot-scale: 0.88;
   z-index: 2;
   opacity: 0.56;
@@ -456,9 +478,9 @@ body::-webkit-scrollbar {
 }
 
 .gallery-card[data-slot="3"] {
-  --slot-x: calc(var(--card-hover-w) * 0.5 + var(--card-w) * 1.58);
-  --slot-y: 78px;
-  --slot-rot: 10deg;
+  --slot-x: calc(var(--card-hover-w) * 0.5 + var(--card-w) * 1.74);
+  --slot-y: calc(var(--card-w) * 0.318);
+  --slot-rot: 10.5deg;
   --slot-scale: 0.82;
   z-index: 1;
   opacity: 0;
@@ -491,7 +513,7 @@ body::-webkit-scrollbar {
   overflow: hidden;
   user-select: none;
   width: 100%;
-  padding: 20px 0;
+  padding: clamp(16px, 1.85vw, 96px) 0;
   mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
 }
@@ -499,8 +521,8 @@ body::-webkit-scrollbar {
 .marquee-track {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding-right: 15px;
+  gap: clamp(11px, 1.32vw, 92px);
+  padding-right: clamp(11px, 1.32vw, 92px);
   flex-shrink: 0;
   animation: marquee-scroll 46s linear infinite;
   will-change: transform;
@@ -523,8 +545,8 @@ body::-webkit-scrollbar {
 .client-card {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
-  padding: 7px 22px 7px 7px;
+  gap: clamp(10px, 1.15vw, 82px);
+  padding: clamp(6px, 0.62vw, 42px) clamp(16px, 1.95vw, 138px) clamp(6px, 0.62vw, 42px) clamp(6px, 0.62vw, 42px);
   background: rgba(24, 24, 26, 0.78);
   border-radius: 9999px;
   border: none;
@@ -557,8 +579,8 @@ body::-webkit-scrollbar {
 }
 
 .client-avatar {
-  width: 48px;
-  height: 48px;
+  width: clamp(38px, 4.25vw, 310px);
+  height: clamp(38px, 4.25vw, 310px);
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -571,12 +593,12 @@ body::-webkit-scrollbar {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2.5px;
+  gap: clamp(2px, 0.24vw, 16px);
 }
 
 .client-name {
   font-family: 'Switzer', -apple-system, sans-serif;
-  font-size: 15.5px;
+  font-size: clamp(14px, 1.36vw, 98px);
   font-weight: 750;
   color: rgba(226, 226, 232, 0.88);
   letter-spacing: -0.02em;
@@ -585,7 +607,7 @@ body::-webkit-scrollbar {
 
 .client-subs {
   font-family: 'Switzer', -apple-system, sans-serif;
-  font-size: 12.5px;
+  font-size: clamp(11.5px, 1.08vw, 78px);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: rgba(226, 226, 232, 0.44);
@@ -600,85 +622,48 @@ body::-webkit-scrollbar {
 /* Tablet & Mid-size screens */
 @media (max-width: 1024px) {
   .gallery-arch {
-    --card-w: 195px;
-    --card-h: 270px;
-    --card-hover-w: 520px;
-    --card-hover-h: 292.5px; /* Exact 16:9: 520 * 9 / 16 */
-    --card-radius: 24px;
-    --card-hover-radius: 18px;
-    --arch-h: 374px;
-    --card-bottom: 56px;
+    --card-w: clamp(140px, 25vw, 260px);
+    --card-h: calc(var(--card-w) * 1.38);
+    --card-hover-w: clamp(320px, 60vw, 620px);
+    --card-hover-h: calc(var(--card-hover-w) * 0.5625);
+    --card-radius: clamp(18px, 2.5vw, 28px);
+    --card-hover-radius: clamp(15px, 2vw, 22px);
+    --card-bottom: clamp(36px, 5.8vw, 64px);
+    --arch-h: calc(var(--card-hover-h) + var(--card-bottom) + 32px);
   }
 }
 
 @media (max-width: 640px) {
-  .navbar {
-    top: 20px;
-    padding: 0 16px;
-  }
-  .nav-pill-bar {
-    padding: 5px 5px 5px 12px;
-    gap: 10px;
-  }
-  .nav-brand-logo {
-    height: 17px;
-  }
-  .nav-pill-indicator {
-    top: 0;
-    height: 100%;
-  }
-  .nav-pill-btn {
-    font-size: 13px;
-    padding: 8px 18px;
-  }
-  .marquee-track {
-    gap: 12px;
-    padding-right: 12px;
-  }
-  .client-card {
-    padding: 6px 17px 6px 6px;
-    gap: 10px;
-  }
-  .client-avatar {
-    width: 40px;
-    height: 40px;
-  }
-  .client-name {
-    font-size: 14px;
-  }
-  .client-subs {
-    font-size: 11.5px;
-  }
   .gallery-section {
     padding: 16px 0 34px 0;
   }
   .gallery-arch {
-    --card-w: 112px;
-    --card-h: 158px;
-    --card-hover-w: 310px;
-    --card-hover-h: 174.375px; /* Exact 16:9 */
-    --card-radius: 16px;
-    --card-hover-radius: 14px;
-    --arch-h: 238px;
-    --card-bottom: 36px;
+    --card-w: clamp(70px, 31vw, 175px);
+    --card-h: calc(var(--card-w) * 1.41);
+    --card-hover-w: clamp(180px, 84vw, 400px);
+    --card-hover-h: calc(var(--card-hover-w) * 0.5625);
+    --card-radius: clamp(12px, 4.2vw, 20px);
+    --card-hover-radius: clamp(10px, 3.6vw, 18px);
+    --card-bottom: clamp(22px, 6.4vw, 40px);
+    --arch-h: calc(var(--card-hover-h) + var(--card-bottom) + 28px);
   }
   .gallery-card[data-slot="-2"] {
-    --slot-y: 24px;
+    --slot-y: clamp(14px, 4vw, 24px);
     --slot-rot: -5.5deg;
   }
   .gallery-card[data-slot="-1"] {
-    --slot-y: 8px;
+    --slot-y: clamp(4px, 1.4vw, 8px);
     --slot-rot: -2.8deg;
   }
   .gallery-card[data-slot="0"] {
-    --slot-y: -10px;
+    --slot-y: clamp(-10px, -1.8vw, -4px);
   }
   .gallery-card[data-slot="1"] {
-    --slot-y: 8px;
+    --slot-y: clamp(4px, 1.4vw, 8px);
     --slot-rot: 2.8deg;
   }
   .gallery-card[data-slot="2"] {
-    --slot-y: 24px;
+    --slot-y: clamp(14px, 4vw, 24px);
     --slot-rot: 5.5deg;
   }
 }
@@ -705,7 +690,7 @@ body::-webkit-scrollbar {
 }
 
 .aura-glider {
-  --aura-size: min(76vw, 880px);
+  --aura-size: clamp(240px, 61vw, 4400px);
   position: absolute;
   top: 0;
   left: 0;
@@ -713,25 +698,25 @@ body::-webkit-scrollbar {
   height: var(--aura-size);
   margin-top: calc(var(--aura-size) * -0.5);
   margin-left: calc(var(--aura-size) * -0.5);
-  transform: translate3d(97vw, 3vh, 0) scale(1);
+  transform: translate3d(97vw, 3dvh, 0) scale(1);
   transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .stat-corner-aura[data-active-aura="views"] .aura-glider {
-  transform: translate3d(97vw, 3vh, 0) scale(1.04);
+  transform: translate3d(97vw, 3dvh, 0) scale(1.04);
 }
 
 .stat-corner-aura[data-active-aura="clients"] .aura-glider {
-  transform: translate3d(3vw, 97vh, 0) scale(1.02);
+  transform: translate3d(3vw, 97dvh, 0) scale(1.02);
 }
 
 .stat-corner-aura[data-active-aura="thumbs"] .aura-glider {
-  transform: translate3d(3vw, 3vh, 0) scale(1);
+  transform: translate3d(3vw, 3dvh, 0) scale(1);
 }
 
 .stat-corner-aura[data-active-aura="experience"] .aura-glider {
-  transform: translate3d(97vw, 97vh, 0) scale(1.04);
+  transform: translate3d(97vw, 97dvh, 0) scale(1.04);
 }
 
 .aura-frost,
@@ -816,8 +801,8 @@ body::-webkit-scrollbar {
    ========================================================================== */
 .stats-showcase {
   width: 100%;
-  height: 100vh;
-  min-height: 600px;
+  height: 100dvh;
+  min-height: clamp(200px, 60dvh, 600px);
   position: relative;
   z-index: 10;
   display: flex;
@@ -830,16 +815,16 @@ body::-webkit-scrollbar {
 .stats-viewport {
   width: 100%;
   height: 100%;
-  max-width: 1080px;
+  max-width: clamp(260px, 75vw, 5760px);
   margin: 0 auto;
   position: relative;
-  padding: 64px 24px;
+  padding: clamp(20px, 6dvh, 220px) clamp(12px, 2vw, 120px);
 }
 
 .stat-stage {
   position: absolute;
   inset: 0;
-  padding: 64px 24px;
+  padding: clamp(16px, 5dvh, 200px) clamp(12px, 2vw, 120px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -879,7 +864,7 @@ body::-webkit-scrollbar {
 
 .stat-number {
   font-family: 'FH Dfaalt', 'Archivo', 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(88px, 16.5vw, 196px);
+  font-size: clamp(42px, min(14vw, 26dvh), 1040px);
   font-weight: 900;
   font-variant-numeric: proportional-nums;
   font-feature-settings: "tnum" 0, "pnum" 1;
@@ -902,9 +887,9 @@ body::-webkit-scrollbar {
 }
 
 .stat-label {
-  margin-top: 22px;
+  margin-top: clamp(8px, 2.4dvh, 96px);
   font-family: 'FH Dfaalt', 'Archivo', 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(18px, 3vw, 38px);
+  font-size: clamp(11px, min(2.65vw, 5.2dvh), 200px);
   font-weight: 900;
   letter-spacing: 0.085em;
   text-transform: uppercase;
@@ -923,21 +908,21 @@ body::-webkit-scrollbar {
 
 @media (max-width: 640px) {
   .aura-glider {
-    --aura-size: min(105vw, 520px);
+    --aura-size: clamp(220px, 95vw, 520px);
   }
   .stats-showcase {
-    height: 100svh;
-    min-height: 520px;
+    height: 100dvh;
+    min-height: clamp(180px, 60dvh, 520px);
   }
   .stat-stage {
-    padding: 48px 20px;
+    padding: clamp(14px, 4dvh, 48px) clamp(12px, 4vw, 20px);
   }
   .stat-number {
-    font-size: clamp(72px, 21vw, 112px);
+    font-size: clamp(38px, min(20vw, 25dvh), 112px);
   }
   .stat-label {
-    margin-top: 16px;
-    font-size: clamp(15px, 4.4vw, 22px);
+    margin-top: clamp(8px, 2dvh, 16px);
+    font-size: clamp(11px, min(4.2vw, 5dvh), 22px);
     letter-spacing: 0.075em;
   }
 }
@@ -949,7 +934,7 @@ body::-webkit-scrollbar {
   width: 100%;
   position: relative;
   z-index: 10;
-  padding: 24px 24px 36px 24px;
+  padding: clamp(12px, 2.5dvh, 120px) clamp(10px, 2vw, 120px) clamp(18px, 4dvh, 160px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -957,7 +942,7 @@ body::-webkit-scrollbar {
 
 .contact-card-wrapper {
   width: 100%;
-  max-width: 680px;
+  max-width: clamp(210px, min(94vw, max(60vw, 660px)), 4500px);
   margin: 0 auto;
   position: relative;
 }
@@ -987,7 +972,7 @@ body::-webkit-scrollbar {
 .contact-card-wrapper.is-payment-open .payment-drawer {
   grid-template-rows: 1fr;
   opacity: 1;
-  margin-bottom: 18px;
+  margin-bottom: clamp(14px, 1.5vw, 108px);
   pointer-events: auto;
 }
 
@@ -1015,12 +1000,13 @@ body::-webkit-scrollbar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 170px);
 }
 
 .payment-logo-divider {
   width: 1px;
-  height: 30px;
+  height: clamp(24px, 2.65vw, 180px);
   background: rgba(226, 226, 232, 0.11);
   flex-shrink: 0;
   opacity: 0;
@@ -1039,7 +1025,7 @@ body::-webkit-scrollbar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 6px;
+  padding: clamp(3px, 0.35vw, 22px) clamp(4px, 0.5vw, 30px);
   user-select: none;
   opacity: 0;
   transform: translate3d(0, 12px, 0) scale(0.9);
@@ -1068,7 +1054,7 @@ body::-webkit-scrollbar {
 }
 
 .payment-logo-img {
-  height: 30px;
+  height: clamp(24px, 2.65vw, 180px);
   width: auto;
   display: block;
   object-fit: contain;
@@ -1091,14 +1077,14 @@ body::-webkit-scrollbar {
   backdrop-filter: blur(28px) saturate(155%);
   -webkit-backdrop-filter: blur(28px) saturate(155%);
   color: #e2e2e6;
-  border-radius: 38px;
+  border-radius: clamp(22px, 3.2vw, 220px);
   border: none;
   outline: none;
-  padding: 46px 40px 36px 40px;
+  padding: clamp(22px, 3.9vw, 270px) clamp(18px, 3.4vw, 240px) clamp(20px, 3.1vw, 210px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 38px;
+  gap: clamp(20px, 3.2vw, 220px);
   text-align: left;
   box-shadow:
     0 32px 72px rgba(0, 0, 0, 0.64),
@@ -1136,7 +1122,7 @@ body::-webkit-scrollbar {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
+    clamp(160px, 25vw, 1800px) circle at var(--mx, 50%) var(--my, 50%),
     rgba(226, 226, 232, 0.065),
     transparent 68%
   );
@@ -1182,19 +1168,20 @@ body::-webkit-scrollbar {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: clamp(10px, 1.11vw, 64px);
 }
 
 .contact-copy {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: clamp(6px, 0.72vw, 48px);
+  min-width: 0;
 }
 
 /* Round USD Payment Toggle Button */
 .payment-toggle-btn {
-  width: 42px;
-  height: 42px;
+  width: clamp(36px, 3.65vw, 250px);
+  height: clamp(36px, 3.65vw, 250px);
   border-radius: 9999px;
   border: none;
   outline: none;
@@ -1214,6 +1201,11 @@ body::-webkit-scrollbar {
     background-color 0.25s ease,
     color 0.25s ease,
     box-shadow 0.25s ease;
+}
+
+.payment-toggle-icon {
+  width: clamp(16px, 1.55vw, 110px);
+  height: clamp(16px, 1.55vw, 110px);
 }
 
 .payment-toggle-btn:hover {
@@ -1241,7 +1233,7 @@ body::-webkit-scrollbar {
 
 .contact-title {
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(32px, 4.4vw, 44px);
+  font-size: clamp(22px, 3.8vw, 275px);
   font-weight: 800;
   letter-spacing: -0.038em;
   line-height: 1.08;
@@ -1252,7 +1244,7 @@ body::-webkit-scrollbar {
 
 .contact-subtitle {
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(16px, 2.1vw, 21px);
+  font-size: clamp(13.5px, 1.8vw, 134px);
   font-weight: 600;
   color: rgba(226, 226, 232, 0.5);
   line-height: 1.35;
@@ -1262,17 +1254,17 @@ body::-webkit-scrollbar {
 
 .contact-apple-btn {
   width: 100%;
-  height: 54px;
+  height: clamp(44px, 4.65vw, 320px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 0 28px;
+  gap: clamp(8px, 0.88vw, 60px);
+  padding: 0 clamp(18px, 2.4vw, 155px);
   border-radius: 9999px;
   background: #dcdce0;
   color: #0b0c0e;
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
+  font-size: clamp(14px, 1.32vw, 96px);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1;
@@ -1289,6 +1281,8 @@ body::-webkit-scrollbar {
 .contact-discord-icon {
   flex-shrink: 0;
   display: block;
+  width: clamp(17px, 1.58vw, 112px);
+  height: clamp(17px, 1.58vw, 112px);
 }
 
 .contact-apple-btn:hover {
@@ -1308,56 +1302,6 @@ body::-webkit-scrollbar {
   transform: scale(0.98);
 }
 
-@media (max-width: 640px) {
-  .contact-section {
-    padding: 16px 14px 24px 14px;
-  }
-  .contact-card-wrapper.is-payment-open .payment-drawer {
-    margin-bottom: 14px;
-  }
-  .payment-window {
-    width: fit-content;
-    padding: 4px;
-  }
-  .payment-window-logos {
-    gap: 18px;
-  }
-  .payment-logo-item {
-    padding: 3px 4px;
-  }
-  .payment-logo-img {
-    height: 24px;
-  }
-  .payment-logo-divider {
-    height: 24px;
-  }
-  .payment-toggle-btn {
-    width: 38px;
-    height: 38px;
-  }
-  .contact-card {
-    border-radius: 32px;
-    padding: 32px 22px 24px 22px;
-    gap: 26px;
-  }
-  .contact-title {
-    font-size: 28px;
-  }
-  .contact-subtitle {
-    font-size: 15.5px;
-  }
-  .contact-apple-btn {
-    height: 48px;
-    padding: 0 22px;
-    gap: 8px;
-    font-size: 14px;
-  }
-  .contact-discord-icon {
-    width: 17px;
-    height: 17px;
-  }
-}
-
 /* ==========================================================================
    Minimal Footer
    ========================================================================== */
@@ -1365,27 +1309,27 @@ body::-webkit-scrollbar {
   width: 100%;
   position: relative;
   z-index: 10;
-  padding: 20px 24px 48px 24px;
+  padding: clamp(14px, 1.8dvh, 96px) clamp(12px, 2vw, 120px) clamp(24px, 4dvh, 180px);
   display: flex;
   justify-content: center;
-  margin-top: 8px;
+  margin-top: clamp(4px, 0.8dvh, 48px);
 }
 
 .footer-container {
   width: 100%;
-  max-width: 1080px;
+  max-width: clamp(260px, 75vw, 5760px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 18px;
+  gap: clamp(12px, 1.25vw, 84px);
 }
 
 .footer-copyright {
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13.5px;
+  font-size: clamp(11.5px, 0.94vw, 64px);
   font-weight: 500;
   color: rgba(226, 226, 232, 0.42);
   letter-spacing: -0.01em;
@@ -1398,19 +1342,19 @@ body::-webkit-scrollbar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: clamp(7px, 0.84vw, 56px);
   flex-wrap: wrap;
 }
 
 .footer-social-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: clamp(5px, 0.56vw, 38px);
+  padding: clamp(6px, 0.56vw, 38px) clamp(11px, 1.11vw, 76px);
   background: rgba(226, 226, 232, 0.035);
   color: rgba(226, 226, 232, 0.56);
   font-family: 'Switzer', -apple-system, sans-serif;
-  font-size: 12.5px;
+  font-size: clamp(11.5px, 0.87vw, 60px);
   font-weight: 700;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -1433,6 +1377,8 @@ body::-webkit-scrollbar {
 
 .footer-social-link svg {
   flex-shrink: 0;
+  width: clamp(13px, 1.11vw, 72px);
+  height: clamp(13px, 1.11vw, 72px);
   transition: transform 0.2s ease;
 }
 
@@ -1440,29 +1386,39 @@ body::-webkit-scrollbar {
   transform: scale(1.05);
 }
 
-@media (max-width: 640px) {
-  .site-footer {
-    padding: 28px 16px 40px 16px;
-    margin-top: 10px;
-  }
-  .footer-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 18px;
-  }
-  .footer-socials {
-    justify-content: center;
-    gap: 8px;
-  }
-  .footer-social-link {
-    padding: 7px 12px;
-    font-size: 12px;
-    gap: 6px;
-  }
-  .footer-copyright {
-    font-size: 12.5px;
-  }
+/* ==========================================================================
+   Offline Connectivity Pill
+   ========================================================================== */
+.offline-indicator {
+  position: fixed;
+  bottom: clamp(12px, 2.5dvh, 96px);
+  left: clamp(12px, 1.67vw, 96px);
+  max-width: calc(100% - 24px);
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, 0.56vw, 36px);
+  padding: clamp(6px, 0.625vw, 36px) clamp(10px, 1.04vw, 64px);
+  border-radius: 9999px;
+  background: rgba(24, 24, 30, 0.88);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  color: #f3f3f7;
+  font-family: 'Switzer', -apple-system, sans-serif;
+  font-size: clamp(10px, 0.87vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+.offline-dot {
+  width: clamp(6px, 0.56vw, 36px);
+  height: clamp(6px, 0.56vw, 36px);
+  border-radius: 9999px;
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
 }
 
 /* ==========================================================================

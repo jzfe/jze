@@ -130,6 +130,25 @@
     return prevSlot === totalCards - 1 && nextSlot === totalCards - 2;
   }
 
+  function isBlockedInspectShortcut(evt) {
+    if (!evt) return false;
+    const key = String(evt.key || '').toLowerCase();
+    const code = String(evt.code || '');
+    const ctrlOrMeta = Boolean(evt.ctrlKey || evt.metaKey);
+    const shift = Boolean(evt.shiftKey);
+    const alt = Boolean(evt.altKey);
+
+    if (key === 'f12' || code === 'F12') return true;
+    if (ctrlOrMeta && !shift && !alt && (key === 'u' || key === 's')) return true;
+    if (ctrlOrMeta && shift && (key === 'i' || key === 'j' || key === 'c' || key === 'k' || key === 'e')) {
+      return true;
+    }
+    if (ctrlOrMeta && alt && (key === 'i' || key === 'j' || key === 'c')) {
+      return true;
+    }
+    return false;
+  }
+
   if (typeof module === 'object' && module.exports) {
     module.exports = {
       isStatsGateLocked,
@@ -141,6 +160,7 @@
       computeCascadeSlot,
       advanceGalleryIndex,
       shouldSnapWithoutTransition,
+      isBlockedInspectShortcut,
     };
   }
 
@@ -174,8 +194,15 @@ document.addEventListener('DOMContentLoaded', () => {
       indicator.style.transition = 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
     }
 
-    const left = targetBtn.offsetLeft;
-    const width = targetBtn.offsetWidth;
+    const parent = indicator.offsetParent;
+    let left = targetBtn.offsetLeft;
+    let width = targetBtn.offsetWidth;
+    if (parent) {
+      const parentRect = parent.getBoundingClientRect();
+      const btnRect = targetBtn.getBoundingClientRect();
+      left = btnRect.left - parentRect.left;
+      width = btnRect.width;
+    }
 
     indicator.style.transform = `translateX(${left}px)`;
     indicator.style.width = `${width}px`;
@@ -201,14 +228,31 @@ document.addEventListener('DOMContentLoaded', () => {
     indicator.style.opacity = '0';
   }
 
-  window.addEventListener('resize', () => {
-    const currentActive = document.querySelector('.nav-pill-btn.active');
-    if (currentActive) {
-      updateIndicator(currentActive, false);
-    }
-    refreshCachedStatsTop();
-    updateScrollFocus();
-  });
+  let viewportSyncRaf = null;
+  function handleViewportOrZoomChange() {
+    if (viewportSyncRaf) return;
+    viewportSyncRaf = requestAnimationFrame(() => {
+      viewportSyncRaf = null;
+      const currentActive = document.querySelector('.nav-pill-btn.active');
+      if (currentActive) {
+        updateIndicator(currentActive, false);
+      }
+      refreshCachedStatsTop();
+      updateScrollFocus();
+    });
+  }
+
+  window.addEventListener('resize', handleViewportOrZoomChange, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', handleViewportOrZoomChange, { passive: true });
+  }
+  if (typeof ResizeObserver === 'function') {
+    const layoutObserver = new ResizeObserver(handleViewportOrZoomChange);
+    const heroContainerEl = document.querySelector('.hero-container');
+    const navLinksEl = document.querySelector('.nav-pill-links');
+    if (heroContainerEl) layoutObserver.observe(heroContainerEl);
+    if (navLinksEl) layoutObserver.observe(navLinksEl);
+  }
 
   // Frosted-glass bottom toast notification helper
   let toastTimer = null;
@@ -297,12 +341,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(navBypassTimer);
       setActiveNavButton(null);
       smoothScrollTo(0, { damping: 7.2 });
-    });
-  }
-
-  if (shopBtn) {
-    shopBtn.addEventListener('click', () => {
-      showToast('Shop launching soon');
     });
   }
 
@@ -751,9 +789,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (statsShowcase && statStages.length > 0) {
       const statsTop = getStatsTop();
-      if (navScrollingToContact && window.scrollY >= statsTop - 4) {
-        navScrollingToContact = false;
-      } else if (!navScrollingToContact && bypassStatsGate && window.scrollY < statsTop - window.innerHeight * 0.6) {
+      if (!navScrollingToContact && bypassStatsGate && window.scrollY < statsTop - window.innerHeight * 0.6) {
         bypassStatsGate = false;
       }
 
@@ -789,6 +825,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const servicesTop = servicesSec ? servicesSec.getBoundingClientRect().top : Infinity;
         const threshold = window.innerHeight * 0.48;
         if (contactTop <= threshold) {
+          navScrollingToContact = false;
           setActiveNavButton(hireBtn);
         } else if (servicesTop <= threshold) {
           setActiveNavButton(craftBtn);
@@ -799,6 +836,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const contactTop = contactSec.getBoundingClientRect().top;
         const atContactBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48;
         if (atContactBottom || contactTop <= window.innerHeight * 0.58) {
+          navScrollingToContact = false;
           setActiveNavButton(hireBtn);
         } else if (!navScrollingToContact) {
           setActiveNavButton(null);
@@ -1040,5 +1078,69 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Client-side Inspection, Source-View & Asset-Drag Protections
+  document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+
+  document.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+  });
+
+  document.addEventListener('selectstart', (e) => {
+    e.preventDefault();
+  });
+
+  document.addEventListener('copy', (e) => {
+    e.preventDefault();
+  });
+
+  document.addEventListener('cut', (e) => {
+    e.preventDefault();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (isBlockedInspectShortcut(e)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // Self-heal if browser/SW served stale cached index.html & keep SW updated
+  const staleInstallBtn = document.getElementById('pwa-install-btn');
+  const staleInstallModal = document.getElementById('pwa-install-modal');
+  if (staleInstallBtn || staleInstallModal) {
+    if (staleInstallBtn) staleInstallBtn.remove();
+    if (staleInstallModal) staleInstallModal.remove();
+    if ('caches' in window) {
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).catch(() => {});
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || swReloading) return;
+      swReloading = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.getRegistrations()
+      .then((regs) => regs.forEach((reg) => { reg.update().catch(() => {}); }))
+      .catch(() => {});
+  }
+
+  // Offline Connectivity Status
+  const offlineIndicator = document.getElementById('offline-indicator');
+
+  function syncOnlineIndicator() {
+    if (!offlineIndicator) return;
+    offlineIndicator.hidden = navigator.onLine !== false;
+  }
+
+  syncOnlineIndicator();
+  window.addEventListener('online', syncOnlineIndicator);
+  window.addEventListener('offline', syncOnlineIndicator);
 });
 })();

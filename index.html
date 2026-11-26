@@ -9,6 +9,12 @@
     <meta property="og:description" content="Jze portfolio website" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#030305" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Jze" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +48,7 @@
         </button>
         <div class="nav-pill-links">
           <div class="nav-pill-indicator"></div>
-          <button type="button" class="nav-pill-btn" id="shop-btn">Shop</button>
+          <a href="https://jze.gumroad.com" target="_blank" rel="noopener noreferrer" class="nav-pill-btn" id="shop-btn">Shop</a>
           <button type="button" class="nav-pill-btn" id="hire-btn">Hire me</button>
         </div>
       </nav>
@@ -287,9 +293,9 @@
 
       <!-- Contact Section -->
       <section class="contact-section scroll-focus-section" id="contact" aria-label="Contact">
-        <div class="contact-card-wrapper" id="contact-card-wrapper">
+        <div class="contact-card-wrapper is-payment-open" id="contact-card-wrapper">
           <!-- Bottom-to-Top Pull-Out Payment Window -->
-          <div class="payment-drawer" id="payment-drawer" aria-hidden="true">
+          <div class="payment-drawer" id="payment-drawer" aria-hidden="false">
             <div class="payment-drawer-inner">
               <div class="payment-window" id="payment-window" role="region" aria-label="Payment methods">
                 <div class="payment-window-logos">
@@ -333,9 +339,9 @@
                 type="button"
                 class="payment-toggle-btn"
                 id="payment-toggle-btn"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="payment-drawer"
-                aria-label="Show payment methods"
+                aria-label="Hide payment methods"
                 title="Payment methods"
               >
                 <svg class="payment-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -403,6 +409,12 @@
         </div>
       </footer>
     </main>
+
+    <!-- Offline Status Indicator -->
+    <div class="offline-indicator" id="offline-indicator" role="status" aria-live="polite" hidden>
+      <span class="offline-dot" aria-hidden="true"></span>
+      <span>Offline Mode — Cached view active</span>
+    </div>
 
     <script src="./config.js"></script>
     <script src="./script.js"></script>
