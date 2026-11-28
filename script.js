@@ -1,69 +1,4 @@
 (function () {
-  function isStatsGateLocked(state) {
-    if (!state || state.bypassed) return false;
-    const totalStages = state.totalStages || 0;
-    if (totalStages <= 0) return false;
-    if (!state.hasActivated) return true;
-    if (state.activeIndex < totalStages - 1) return true;
-    if (!state.isStageReady) return true;
-    return false;
-  }
-
-  function clampScrollYForStats(params) {
-    const scrollY = params.scrollY;
-    const statsTop = params.statsTop;
-    if (!params.gateLocked) return scrollY;
-    if (scrollY > statsTop) return statsTop;
-    return scrollY;
-  }
-
-  function resolveStatsWheelAction(params) {
-    const deltaY = params.deltaY;
-    if (Math.abs(deltaY) < 4) {
-      return { action: 'none', preventDefault: false };
-    }
-    if (params.bypassed || (params.totalStages || 0) <= 0) {
-      return { action: 'none', preventDefault: false };
-    }
-
-    const totalStages = params.totalStages;
-    const vh = params.viewportHeight;
-    const goingDown = deltaY > 0;
-    const isInside = params.rectTop <= vh * 0.24 && params.rectBottom >= vh * 0.76;
-    const nextScrollY = params.scrollY + deltaY;
-    const isEnteringOrCrossingDown = goingDown && (
-      (params.rectTop <= vh * 0.45 && params.rectBottom > 0) ||
-      nextScrollY >= params.statsTop - 4
-    );
-
-    if (goingDown) {
-      if (!params.hasActivated && isEnteringOrCrossingDown) {
-        return { action: 'activate-first', targetIndex: 0, preventDefault: true };
-      }
-      if (params.hasActivated && (isInside || isEnteringOrCrossingDown)) {
-        if (!params.isStageReady || params.now < params.cooldownUntil) {
-          return { action: 'hold', preventDefault: true };
-        }
-        if (params.activeIndex < totalStages - 1) {
-          return { action: 'advance', targetIndex: params.activeIndex + 1, preventDefault: true };
-        }
-        return { action: 'none', preventDefault: false };
-      }
-      return { action: 'none', preventDefault: false };
-    }
-
-    if (isInside) {
-      if (!params.isStageReady || params.now < params.cooldownUntil) {
-        return { action: 'hold', preventDefault: true };
-      }
-      if (params.activeIndex > 0) {
-        return { action: 'retreat', targetIndex: params.activeIndex - 1, preventDefault: true };
-      }
-    }
-
-    return { action: 'none', preventDefault: false };
-  }
-
   function normalizeWheelDelta(deltaY, deltaMode, viewportHeight) {
     if (!Number.isFinite(deltaY) || deltaY === 0) return 0;
     const vh = Number.isFinite(viewportHeight) && viewportHeight > 0 ? viewportHeight : 900;
@@ -114,20 +49,41 @@
     };
   }
 
-  function computeCascadeSlot(cardIndex, activeIndex, totalCards) {
-    if (totalCards <= 0) return 0;
-    const normalizedActive = ((activeIndex % totalCards) + totalCards) % totalCards;
-    return ((cardIndex - normalizedActive) % totalCards + totalCards) % totalCards;
+  function computeClientsWindowState(isExpanded, totalCards = 11, primaryCount = 3) {
+    const safeTotal = Math.max(0, Number(totalCards) || 0);
+    const safePrimary = Math.max(0, Math.min(safeTotal, Number(primaryCount) || 0));
+    const extraCount = Math.max(0, safeTotal - safePrimary);
+    const expanded = Boolean(isExpanded);
+    return {
+      isExpanded: expanded,
+      buttonLabel: expanded ? 'Collapse' : 'Expand',
+      ariaExpanded: expanded ? 'true' : 'false',
+      extraCardsHidden: !expanded,
+      visibleCount: expanded ? safeTotal : safePrimary,
+      collapsedCount: expanded ? 0 : extraCount,
+      hasToggle: extraCount > 0,
+    };
   }
 
-  function advanceGalleryIndex(activeIndex, totalCards) {
-    if (totalCards <= 0) return 0;
-    return (((activeIndex + 1) % totalCards) + totalCards) % totalCards;
+  function getExtraCardStaggerMs(cardIndex, isExpanded) {
+    if (!isExpanded || !Number.isFinite(cardIndex) || cardIndex < 0) return 0;
+    return Math.min(cardIndex, 8) * 32;
   }
 
-  function shouldSnapWithoutTransition(prevSlot, nextSlot, totalCards) {
-    if (totalCards < 4) return false;
-    return prevSlot === totalCards - 1 && nextSlot === totalCards - 2;
+  function stepLightboxIndex(currentIndex, delta, totalItems) {
+    const total = Math.max(0, Number(totalItems) || 0);
+    if (total === 0) return 0;
+    const base = Number.isFinite(currentIndex) ? currentIndex : 0;
+    const offset = Number.isFinite(delta) ? delta : 0;
+    return (((base + offset) % total) + total) % total;
+  }
+
+  function formatExhibitCounter(index, totalItems) {
+    const total = Math.max(0, Number(totalItems) || 0);
+    if (total === 0) return '00 / 00';
+    const clamped = stepLightboxIndex(index, 0, total);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(clamped + 1)} / ${pad(total)}`;
   }
 
   function isBlockedInspectShortcut(evt) {
@@ -149,998 +105,781 @@
     return false;
   }
 
+  function interpolateCountUp(target, elapsedMs, durationMs = 900) {
+    const safeTarget = Number.isFinite(target) && target > 0 ? Math.round(target) : 0;
+    if (safeTarget === 0) return 0;
+    const safeDuration = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 0;
+    if (safeDuration === 0) return safeTarget;
+    const clampedElapsed = Math.min(Math.max(Number.isFinite(elapsedMs) ? elapsedMs : 0, 0), safeDuration);
+    const progress = clampedElapsed / safeDuration;
+    if (progress >= 1) return safeTarget;
+    const eased = 1 - Math.pow(1 - progress, 4);
+    return Math.min(safeTarget, Math.round(safeTarget * eased));
+  }
+
+  function computeContactFocusState({
+    scrollY = 0,
+    maxScrollY = 0,
+    viewportHeight = 900,
+    contactTop = Infinity,
+    explicitIntent = null,
+  } = {}) {
+    if (explicitIntent === 'contact') return true;
+    if (explicitIntent === 'browse') return false;
+    if (!Number.isFinite(viewportHeight) || viewportHeight <= 0) return false;
+    if (!Number.isFinite(maxScrollY) || maxScrollY <= 0) return false;
+
+    const safeScrollY = Number.isFinite(scrollY) ? Math.max(0, scrollY) : 0;
+    const distanceFromBottom = Math.max(0, maxScrollY - safeScrollY);
+    const contactVisibleTop = Number.isFinite(contactTop) && contactTop <= viewportHeight * 0.48;
+    const atBottomFocus =
+      distanceFromBottom <= 28 &&
+      Number.isFinite(contactTop) &&
+      contactTop < viewportHeight * 0.78;
+
+    return Boolean(contactVisibleTop || atBottomFocus);
+  }
+
+  function isSafeWorkImageSrc(src) {
+    if (typeof src !== 'string') return false;
+    const trimmed = src.trim();
+    if (!trimmed) return false;
+    const lower = trimmed.toLowerCase();
+    if (lower.startsWith('javascript:') || lower.startsWith('vbscript:')) return false;
+    if (lower.startsWith('data:') && !lower.startsWith('data:image/')) return false;
+    return true;
+  }
+
+  function normalizeWorkImages(rawImages, fallbackImages = []) {
+    const normalizeRawList = (list) => {
+      if (!Array.isArray(list)) return [];
+      const cleaned = [];
+      for (const entry of list) {
+        let rawSrc = '';
+        let rawAlt = '';
+        let rawTitle = '';
+        if (typeof entry === 'string') {
+          rawSrc = entry.trim();
+        } else if (entry && typeof entry === 'object') {
+          const candidate = typeof entry.src === 'string'
+            ? entry.src
+            : typeof entry.url === 'string'
+              ? entry.url
+              : '';
+          rawSrc = candidate.trim();
+          if (typeof entry.alt === 'string') rawAlt = entry.alt.trim();
+          if (typeof entry.title === 'string') rawTitle = entry.title.trim();
+        }
+        if (!isSafeWorkImageSrc(rawSrc)) continue;
+        cleaned.push({ src: rawSrc, alt: rawAlt, title: rawTitle });
+      }
+      return cleaned;
+    };
+
+    const primaryList = normalizeRawList(rawImages);
+    const chosenList = primaryList.length > 0 ? primaryList : normalizeRawList(fallbackImages);
+
+    return chosenList.map((item, idx) => {
+      const padded = String(idx + 1).padStart(2, '0');
+      return {
+        index: idx,
+        src: item.src,
+        alt: item.alt || `Selected artwork ${padded}`,
+        ariaLabel: `Inspect artwork ${padded}`,
+        title: item.title || padded,
+        layoutClass: idx === 0 ? 'work-plate--lead' : idx === 1 ? 'work-plate--side' : '',
+      };
+    });
+  }
+
   if (typeof module === 'object' && module.exports) {
     module.exports = {
-      isStatsGateLocked,
-      clampScrollYForStats,
-      resolveStatsWheelAction,
       normalizeWheelDelta,
       clampTarget,
       stepSmoothScroll,
-      computeCascadeSlot,
-      advanceGalleryIndex,
-      shouldSnapWithoutTransition,
+      computeClientsWindowState,
+      getExtraCardStaggerMs,
+      stepLightboxIndex,
+      formatExhibitCounter,
       isBlockedInspectShortcut,
+      interpolateCountUp,
+      computeContactFocusState,
+      normalizeWorkImages,
     };
   }
 
   if (typeof document === 'undefined') return;
 
-document.addEventListener('DOMContentLoaded', () => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const headerOffset = 70;
+    const lightbox = document.getElementById('work-lightbox');
 
-  const siteBg = document.querySelector('.site-background');
+    const smoothScrollState = {
+      currentY: window.scrollY || 0,
+      targetY: window.scrollY || 0,
+      damping: 5.2,
+      snapThreshold: 0.2,
+      rafId: null,
+      lastTimestamp: 0,
+      lastAppliedY: window.scrollY || 0,
+    };
 
-  const heroImage = document.querySelector('.hero-image');
-  if (heroImage) {
-    if (heroImage.complete) {
-      heroImage.style.opacity = '1';
-    } else {
-      heroImage.addEventListener('load', () => {
-        heroImage.style.opacity = '1';
-      });
-    }
-  }
-
-  // Navigation Pill Smooth Sliding Indicator
-  const indicator = document.querySelector('.nav-pill-indicator');
-  const navButtons = document.querySelectorAll('.nav-pill-btn');
-
-  function updateIndicator(targetBtn, animate = true) {
-    if (!indicator || !targetBtn) return;
-    if (!animate) {
-      indicator.style.transition = 'none';
-    } else {
-      indicator.style.transition = 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
+    function getMaxScrollY() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     }
 
-    const parent = indicator.offsetParent;
-    let left = targetBtn.offsetLeft;
-    let width = targetBtn.offsetWidth;
-    if (parent) {
-      const parentRect = parent.getBoundingClientRect();
-      const btnRect = targetBtn.getBoundingClientRect();
-      left = btnRect.left - parentRect.left;
-      width = btnRect.width;
-    }
-
-    indicator.style.transform = `translateX(${left}px)`;
-    indicator.style.width = `${width}px`;
-    indicator.style.opacity = '1';
-
-    if (!animate) {
-      void indicator.offsetWidth; // Force reflow
-      indicator.style.transition = 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
-    }
-  }
-
-  // Initialize indicator only if a button starts active
-  const initialActive = document.querySelector('.nav-pill-btn.active');
-  if (initialActive) {
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        updateIndicator(initialActive, false);
-      });
-    } else {
-      setTimeout(() => updateIndicator(initialActive, false), 50);
-    }
-  } else if (indicator) {
-    indicator.style.opacity = '0';
-  }
-
-  let viewportSyncRaf = null;
-  function handleViewportOrZoomChange() {
-    if (viewportSyncRaf) return;
-    viewportSyncRaf = requestAnimationFrame(() => {
-      viewportSyncRaf = null;
-      const currentActive = document.querySelector('.nav-pill-btn.active');
-      if (currentActive) {
-        updateIndicator(currentActive, false);
+    function stopSmoothScrollLoop() {
+      if (smoothScrollState.rafId !== null) {
+        cancelAnimationFrame(smoothScrollState.rafId);
+        smoothScrollState.rafId = null;
       }
-      refreshCachedStatsTop();
-      updateScrollFocus();
-    });
-  }
-
-  window.addEventListener('resize', handleViewportOrZoomChange, { passive: true });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', handleViewportOrZoomChange, { passive: true });
-  }
-  if (typeof ResizeObserver === 'function') {
-    const layoutObserver = new ResizeObserver(handleViewportOrZoomChange);
-    const heroContainerEl = document.querySelector('.hero-container');
-    const navLinksEl = document.querySelector('.nav-pill-links');
-    if (heroContainerEl) layoutObserver.observe(heroContainerEl);
-    if (navLinksEl) layoutObserver.observe(navLinksEl);
-  }
-
-  // Frosted-glass bottom toast notification helper
-  let toastTimer = null;
-  function showToast(message) {
-    let toast = document.getElementById('nav-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'nav-toast';
-      toast.className = 'nav-toast';
-      toast.setAttribute('role', 'status');
-      toast.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    void toast.offsetWidth;
-    toast.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('is-visible');
-    }, 2800);
-  }
-
-  const workBtn = document.getElementById('work-btn');
-  const craftBtn = document.getElementById('craft-btn');
-  const homeBtn = document.getElementById('home-btn');
-  const shopBtn = document.getElementById('shop-btn');
-  const hireBtn = document.getElementById('hire-btn');
-  const heroExploreBtn = document.getElementById('hero-explore-btn');
-  const contactCard = document.getElementById('contact-card');
-  const contactDiscordBtn = document.getElementById('contact-discord-btn');
-  let highlightTimer = null;
-
-  function setActiveNavButton(targetBtn) {
-    if (!targetBtn) {
-      navButtons.forEach(btn => btn.classList.remove('active'));
-      if (indicator) {
-        indicator.style.opacity = '0';
-      }
-      return;
-    }
-    if (!targetBtn.classList.contains('active')) {
-      navButtons.forEach(btn => btn.classList.remove('active'));
-      targetBtn.classList.add('active');
-      updateIndicator(targetBtn, true);
-    }
-  }
-
-  function scrollToSection(id, block = 'center', options = {}) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const docTop = rect.top + window.scrollY;
-    let targetY = docTop;
-    if (block === 'center') {
-      targetY = docTop - Math.max(0, (window.innerHeight - rect.height) * 0.5);
-    } else if (block === 'end') {
-      targetY = docTop - (window.innerHeight - rect.height);
-    }
-    smoothScrollTo(targetY, options);
-  }
-
-  if (workBtn) {
-    workBtn.addEventListener('click', () => {
-      setActiveNavButton(workBtn);
-      scrollToSection('gallery', 'center');
-    });
-  }
-
-  if (heroExploreBtn) {
-    heroExploreBtn.addEventListener('click', () => {
-      setActiveNavButton(workBtn);
-      scrollToSection('gallery', 'center');
-    });
-  }
-
-  if (craftBtn) {
-    craftBtn.addEventListener('click', () => {
-      setActiveNavButton(craftBtn);
-      scrollToSection('services', 'center');
-    });
-  }
-
-  if (homeBtn) {
-    homeBtn.addEventListener('click', () => {
-      navScrollingToContact = false;
-      clearTimeout(navBypassTimer);
-      setActiveNavButton(null);
-      smoothScrollTo(0, { damping: 7.2 });
-    });
-  }
-
-  if (hireBtn) {
-    hireBtn.addEventListener('click', () => {
-      bypassStatsGate = true;
-      navScrollingToContact = true;
-      clearTimeout(navBypassTimer);
-      navBypassTimer = setTimeout(() => {
-        navScrollingToContact = false;
-      }, 1400);
-
-      navButtons.forEach(btn => btn.classList.remove('active'));
-      hireBtn.classList.add('active');
-      updateIndicator(hireBtn, true);
-      scrollToSection('contact', 'center', { damping: 7.0 });
-      if (contactCard && !prefersReducedMotion) {
-        contactCard.classList.add('is-highlighted');
-        clearTimeout(highlightTimer);
-        highlightTimer = setTimeout(() => {
-          contactCard.classList.remove('is-highlighted');
-        }, 700);
-      }
-      if (contactDiscordBtn) {
-        setTimeout(() => {
-          contactDiscordBtn.focus({ preventScroll: true });
-        }, prefersReducedMotion ? 0 : 480);
-      }
-    });
-  }
-
-  // Contact card cursor sheen (Apple frosted depth)
-  if (contactCard && !prefersReducedMotion) {
-    let sheenRaf = null;
-    let cardRect = null;
-    let lastX = 0;
-    let lastY = 0;
-
-    contactCard.addEventListener('pointerenter', () => {
-      cardRect = contactCard.getBoundingClientRect();
-    }, { passive: true });
-
-    contactCard.addEventListener('pointermove', (e) => {
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (sheenRaf) return;
-      sheenRaf = requestAnimationFrame(() => {
-        sheenRaf = null;
-        if (!cardRect) cardRect = contactCard.getBoundingClientRect();
-        contactCard.style.setProperty('--mx', `${lastX - cardRect.left}px`);
-        contactCard.style.setProperty('--my', `${lastY - cardRect.top}px`);
-      });
-    }, { passive: true });
-
-    contactCard.addEventListener('pointerleave', () => {
-      cardRect = null;
-    });
-  }
-
-  // Contact Card Bottom-to-Top Payment Window Toggle
-  const contactCardWrapper = document.getElementById('contact-card-wrapper');
-  const paymentToggleBtn = document.getElementById('payment-toggle-btn');
-  const paymentDrawer = document.getElementById('payment-drawer');
-
-  function setPaymentWindowOpen(open) {
-    if (!contactCardWrapper || !paymentToggleBtn || !paymentDrawer) return;
-    contactCardWrapper.classList.toggle('is-payment-open', open);
-    paymentToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    paymentToggleBtn.setAttribute('aria-label', open ? 'Hide payment methods' : 'Show payment methods');
-    paymentDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-  }
-
-  if (contactCardWrapper && paymentToggleBtn && paymentDrawer) {
-    paymentToggleBtn.addEventListener('click', () => {
-      const nextOpen = !contactCardWrapper.classList.contains('is-payment-open');
-      setPaymentWindowOpen(nextOpen);
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && contactCardWrapper.classList.contains('is-payment-open')) {
-        setPaymentWindowOpen(false);
-        paymentToggleBtn.focus({ preventScroll: true });
-      }
-    });
-  }
-
-  // Batch scroll background parallax, nav pill sync, corner aura & section focus in a single rAF
-  const contactSec = document.getElementById('contact');
-  const statsShowcase = document.getElementById('stats');
-  const statCornerAura = document.getElementById('stat-corner-aura');
-  const statStages = Array.from(document.querySelectorAll('.stat-stage'));
-  const focusSections = Array.from(document.querySelectorAll('.scroll-focus-section'));
-  const statsFocusIdx = focusSections.indexOf(statsShowcase);
-
-  let activeStatIndex = 0;
-  let isStageReady = false;
-  let hasActivatedStats = false;
-  let bypassStatsGate = false;
-  let navScrollingToContact = false;
-  let navBypassTimer = null;
-  let countRafId = null;
-  let stageUnlockTimer = null;
-  let wheelCooldownUntil = 0;
-  let lastPrimaryIdx = 0;
-
-  const statsGate = {
-    isStatsGateLocked,
-    clampScrollYForStats,
-    resolveStatsWheelAction,
-  };
-
-  const smoothScroll = {
-    normalizeWheelDelta,
-    clampTarget,
-    stepSmoothScroll,
-  };
-
-  let cachedStatsTop = 0;
-  function refreshCachedStatsTop() {
-    if (!statsShowcase) {
-      cachedStatsTop = 0;
-      return 0;
-    }
-    cachedStatsTop = Math.round(statsShowcase.getBoundingClientRect().top + window.scrollY);
-    return cachedStatsTop;
-  }
-
-  function getStatsTop() {
-    return cachedStatsTop;
-  }
-
-  refreshCachedStatsTop();
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(refreshCachedStatsTop);
-  }
-  window.addEventListener('load', refreshCachedStatsTop);
-
-  let smoothCurrentY = window.scrollY;
-  let smoothTargetY = window.scrollY;
-  let smoothDamping = 7.6;
-  let smoothRafId = null;
-  let smoothLastTime = 0;
-  let isApplyingSmoothScroll = false;
-  let lastAppliedScrollY = window.scrollY;
-
-  function getMaxScrollY() {
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-
-  function applyWindowScrollY(nextY) {
-    isApplyingSmoothScroll = true;
-    lastAppliedScrollY = nextY;
-    window.scrollTo(0, nextY);
-    isApplyingSmoothScroll = false;
-  }
-
-  function stopSmoothScroll(syncToWindow = true) {
-    if (smoothRafId) {
-      cancelAnimationFrame(smoothRafId);
-      smoothRafId = null;
-    }
-    smoothLastTime = 0;
-    if (syncToWindow) {
-      smoothCurrentY = window.scrollY;
-      smoothTargetY = window.scrollY;
-      lastAppliedScrollY = window.scrollY;
-    }
-  }
-
-  function stepSmoothFrame(now) {
-    if (!smoothLastTime) {
-      smoothLastTime = now;
-    }
-    const dtSeconds = Math.min(Math.max((now - smoothLastTime) / 1000, 0), 0.05);
-    smoothLastTime = now;
-
-    const gateLocked = statsShowcase && statStages.length > 0 && isGateCurrentlyLocked();
-    const maxAllowedY = gateLocked ? Math.min(getMaxScrollY(), getStatsTop()) : getMaxScrollY();
-
-    const step = smoothScroll.stepSmoothScroll({
-      currentY: smoothCurrentY,
-      targetY: smoothTargetY,
-      minY: 0,
-      maxY: maxAllowedY,
-      damping: smoothDamping,
-      snapThreshold: 0.35,
-    }, dtSeconds);
-
-    smoothCurrentY = step.nextY;
-    smoothTargetY = step.targetY;
-    applyWindowScrollY(smoothCurrentY);
-
-    if (step.settled) {
-      smoothRafId = null;
-      smoothLastTime = 0;
-      return;
+      smoothScrollState.lastTimestamp = 0;
     }
 
-    smoothRafId = requestAnimationFrame(stepSmoothFrame);
-  }
+    function tickSmoothScroll(now) {
+      const dtSeconds = smoothScrollState.lastTimestamp
+        ? Math.min((now - smoothScrollState.lastTimestamp) / 1000, 0.05)
+        : 1 / 60;
+      smoothScrollState.lastTimestamp = now;
 
-  function ensureSmoothRaf() {
-    if (smoothRafId) return;
-    smoothLastTime = 0;
-    smoothRafId = requestAnimationFrame(stepSmoothFrame);
-  }
+      const maxY = getMaxScrollY();
+      const result = stepSmoothScroll({
+        currentY: smoothScrollState.currentY,
+        targetY: smoothScrollState.targetY,
+        minY: 0,
+        maxY,
+        damping: smoothScrollState.damping,
+        snapThreshold: smoothScrollState.snapThreshold,
+      }, dtSeconds);
 
-  function smoothScrollTo(targetY, { damping = 7.4, immediate = false } = {}) {
-    const gateLocked = statsShowcase && statStages.length > 0 && isGateCurrentlyLocked();
-    const maxAllowedY = gateLocked ? Math.min(getMaxScrollY(), getStatsTop()) : getMaxScrollY();
-    const clampedTarget = smoothScroll.clampTarget(targetY, 0, maxAllowedY);
+      smoothScrollState.currentY = result.nextY;
+      smoothScrollState.targetY = result.targetY;
+      smoothScrollState.lastAppliedY = result.nextY;
 
-    if (prefersReducedMotion || immediate) {
-      stopSmoothScroll(false);
-      smoothCurrentY = clampedTarget;
-      smoothTargetY = clampedTarget;
-      applyWindowScrollY(clampedTarget);
-      return;
-    }
+      window.scrollTo(0, result.nextY);
+      syncActiveNav();
+      syncContactFocus();
 
-    if (!smoothRafId) {
-      smoothCurrentY = window.scrollY;
-    }
-    smoothTargetY = clampedTarget;
-    smoothDamping = damping;
-    ensureSmoothRaf();
-  }
-
-  function isGateCurrentlyLocked() {
-    return statsGate.isStatsGateLocked({
-      totalStages: statStages.length,
-      activeIndex: activeStatIndex,
-      isStageReady,
-      hasActivated: hasActivatedStats,
-      bypassed: bypassStatsGate,
-    });
-  }
-
-  function syncCornerAura(isStatsActive) {
-    if (!statCornerAura) return;
-    if (isStatsActive && statStages[activeStatIndex]) {
-      statCornerAura.dataset.activeAura = statStages[activeStatIndex].dataset.aura || '';
-    } else {
-      statCornerAura.dataset.activeAura = '';
-    }
-  }
-
-  function activateStatStage(targetIdx, { replay = false } = {}) {
-    if (statStages.length === 0) return;
-    const clampedIdx = Math.max(0, Math.min(statStages.length - 1, targetIdx));
-    activeStatIndex = clampedIdx;
-
-    if (countRafId) {
-      cancelAnimationFrame(countRafId);
-      countRafId = null;
-    }
-    if (stageUnlockTimer) {
-      clearTimeout(stageUnlockTimer);
-      stageUnlockTimer = null;
-    }
-
-    statStages.forEach((stage, idx) => {
-      stage.classList.toggle('is-active', idx === clampedIdx);
-      stage.classList.toggle('is-before', idx < clampedIdx);
-      if (idx === clampedIdx) {
-        stage.removeAttribute('aria-hidden');
-      } else {
-        stage.setAttribute('aria-hidden', 'true');
-      }
-    });
-
-    const activeStage = statStages[clampedIdx];
-    const valEl = activeStage.querySelector('.stat-value');
-    const target = valEl ? parseInt(valEl.getAttribute('data-target') || '0', 10) : 0;
-    const suffix = valEl ? (valEl.getAttribute('data-suffix') || '') : '';
-
-    if (hasActivatedStats) {
-      syncCornerAura(true);
-    }
-
-    if (prefersReducedMotion) {
-      if (valEl) valEl.textContent = `${target}${suffix}`;
-      activeStage.dataset.completed = 'true';
-      activeStage.classList.add('is-label-visible');
-      isStageReady = true;
-      if (statsShowcase) statsShowcase.classList.add('is-scroll-ready');
-      return;
-    }
-
-    if (activeStage.dataset.completed === 'true' && !replay) {
-      if (valEl) valEl.textContent = `${target}${suffix}`;
-      activeStage.classList.add('is-label-visible');
-      isStageReady = true;
-      if (statsShowcase) statsShowcase.classList.add('is-scroll-ready');
-      return;
-    }
-
-    isStageReady = false;
-    if (statsShowcase) statsShowcase.classList.remove('is-scroll-ready');
-    activeStage.classList.remove('is-label-visible');
-    if (valEl) valEl.textContent = `0${suffix}`;
-
-    const duration = 800;
-    const startTime = performance.now();
-
-    function stepCount(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      const currentVal = Math.round(eased * target);
-      if (valEl) valEl.textContent = `${currentVal}${suffix}`;
-
-      if (progress < 1) {
-        countRafId = requestAnimationFrame(stepCount);
-      } else {
-        countRafId = null;
-        if (valEl) valEl.textContent = `${target}${suffix}`;
-        activeStage.dataset.completed = 'true';
-        activeStage.classList.add('is-label-visible');
-        stageUnlockTimer = setTimeout(() => {
-          stageUnlockTimer = null;
-          isStageReady = true;
-          if (statsShowcase) statsShowcase.classList.add('is-scroll-ready');
-        }, 420);
-      }
-    }
-
-    countRafId = requestAnimationFrame(stepCount);
-  }
-
-  if (prefersReducedMotion) {
-    statStages.forEach(stage => {
-      const valEl = stage.querySelector('.stat-value');
-      if (valEl) {
-        const target = valEl.getAttribute('data-target') || '0';
-        const suffix = valEl.getAttribute('data-suffix') || '';
-        valEl.textContent = `${target}${suffix}`;
-      }
-      stage.dataset.completed = 'true';
-      stage.classList.add('is-label-visible');
-    });
-    isStageReady = true;
-    if (statsShowcase) statsShowcase.classList.add('is-scroll-ready');
-  }
-
-  function updateScrollFocus() {
-    if (focusSections.length === 0) return;
-
-    const vh = window.innerHeight;
-    const sy = window.scrollY;
-    const docH = document.documentElement.scrollHeight;
-    const atTop = sy <= 36;
-    const atBottom = sy + vh >= docH - 48;
-    const targetY = vh * 0.46;
-
-    const metrics = focusSections.map(el => {
-      const r = el.getBoundingClientRect();
-      const wasPast = el.classList.contains('is-past');
-      const wasUpcoming = el.classList.contains('is-upcoming');
-      const top = r.top;
-      const bottom = r.bottom;
-      const mid = (top + bottom) * 0.5;
-      return { el, top, bottom, mid, wasPast, wasUpcoming };
-    });
-
-    let primaryIdx = 0;
-    if (!atTop) {
-      let bestDist = Infinity;
-      metrics.forEach((m, idx) => {
-        if (m.bottom <= 0 || m.top >= vh) return;
-        const dist = Math.abs(m.mid - targetY);
-        if (dist < bestDist) {
-          bestDist = dist;
-          primaryIdx = idx;
-        }
-      });
-    }
-
-    const primaryEl = focusSections[primaryIdx];
-    const contactVisibleAtBottom = atBottom && contactSec && contactSec.getBoundingClientRect().top < vh * 0.72;
-    const isStatsPrimary = !atTop && !contactVisibleAtBottom && primaryEl === statsShowcase;
-
-    if (isStatsPrimary) {
-      if (!hasActivatedStats) {
-        hasActivatedStats = true;
-        const enteredFromBelow = statsFocusIdx !== -1 && lastPrimaryIdx > statsFocusIdx;
-        activateStatStage(enteredFromBelow ? statStages.length - 1 : 0);
-      } else {
-        syncCornerAura(true);
-      }
-    } else {
-      syncCornerAura(false);
-    }
-
-    lastPrimaryIdx = primaryIdx;
-
-    if (prefersReducedMotion) {
-      focusSections.forEach(el => {
-        el.classList.remove('is-past', 'is-upcoming');
-      });
-      return;
-    }
-
-    metrics.forEach((m, idx) => {
-      const { el, top, bottom, mid, wasPast, wasUpcoming } = m;
-      const isBottomPinned = atBottom && bottom > 0 && top < vh &&
-        (el.id === 'contact' || el.classList.contains('site-footer'));
-
-      if (idx === primaryIdx || isBottomPinned) {
-        el.classList.remove('is-past', 'is-upcoming');
+      if (result.settled) {
+        stopSmoothScrollLoop();
         return;
       }
 
-      const pastEnter = mid < vh * 0.18 || (top < -12 && bottom < vh * 0.43);
-      const pastExit = mid > vh * 0.23 && bottom > vh * 0.48;
-      const isPast = wasPast ? !pastExit : pastEnter;
-
-      const upcomingEnter = top > vh * 0.9;
-      const upcomingExit = top < vh * 0.84;
-      const isUpcoming = !isPast && (wasUpcoming ? !upcomingExit : upcomingEnter);
-
-      el.classList.toggle('is-past', isPast);
-      el.classList.toggle('is-upcoming', isUpcoming);
-    });
-  }
-
-  updateScrollFocus();
-
-  window.addEventListener('touchstart', () => {
-    stopSmoothScroll(true);
-  }, { passive: true });
-
-  window.addEventListener('mousedown', (e) => {
-    if (e.clientX >= document.documentElement.clientWidth) {
-      stopSmoothScroll(true);
-    }
-  }, { passive: true });
-
-  let scrollTicking = false;
-  window.addEventListener('scroll', () => {
-    if (!isApplyingSmoothScroll &&
-        Math.abs(window.scrollY - lastAppliedScrollY) > 2 &&
-        Math.abs(window.scrollY - smoothCurrentY) > 2) {
-      stopSmoothScroll(true);
+      smoothScrollState.rafId = requestAnimationFrame(tickSmoothScroll);
     }
 
-    if (statsShowcase && statStages.length > 0) {
-      const statsTop = getStatsTop();
-      if (!navScrollingToContact && bypassStatsGate && window.scrollY < statsTop - window.innerHeight * 0.6) {
-        bypassStatsGate = false;
+    function startSmoothScrollLoop() {
+      if (smoothScrollState.rafId !== null) return;
+      smoothScrollState.lastTimestamp = 0;
+      smoothScrollState.rafId = requestAnimationFrame(tickSmoothScroll);
+    }
+
+    function smoothScrollToY(targetTop) {
+      const maxY = getMaxScrollY();
+      const clamped = clampTarget(targetTop, 0, maxY);
+      if (prefersReducedMotion) {
+        stopSmoothScrollLoop();
+        smoothScrollState.currentY = clamped;
+        smoothScrollState.targetY = clamped;
+        smoothScrollState.lastAppliedY = clamped;
+        window.scrollTo(0, clamped);
+        return;
       }
+      if (smoothScrollState.rafId === null) {
+        smoothScrollState.currentY = window.scrollY || 0;
+      }
+      smoothScrollState.targetY = clamped;
+      startSmoothScrollLoop();
+    }
 
-      const locked = isGateCurrentlyLocked();
-      const clampedY = statsGate.clampScrollYForStats({
-        scrollY: window.scrollY,
-        statsTop,
-        gateLocked: locked,
+    function scrollToElement(el) {
+      if (!el) return;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+      smoothScrollToY(top);
+    }
+
+    const homeBtn = document.getElementById('home-btn');
+    const hireBtn = document.getElementById('hire-btn');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-scroll-target]'));
+    const contactSection = document.getElementById('contact');
+    const contactDiscordBtn = document.getElementById('contact-discord-btn');
+
+    let contactFocusIntent = null;
+
+    function syncContactFocus() {
+      if (!contactSection) return;
+      const focused = computeContactFocusState({
+        scrollY: window.scrollY || 0,
+        maxScrollY: getMaxScrollY(),
+        viewportHeight: window.innerHeight || 900,
+        contactTop: contactSection.getBoundingClientRect().top,
+        explicitIntent: contactFocusIntent,
       });
-      if (clampedY !== window.scrollY) {
-        applyWindowScrollY(clampedY);
-        smoothCurrentY = clampedY;
-        smoothTargetY = Math.min(smoothTargetY, clampedY);
-        if (!hasActivatedStats) {
-          hasActivatedStats = true;
-          activateStatStage(0);
-        }
-      }
+      document.body.classList.toggle('is-contact-focused', focused);
     }
 
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      scrollTicking = false;
-      if (siteBg && !prefersReducedMotion) {
-        const shift = Math.min(window.scrollY * 0.04, 120);
-        siteBg.style.transform = `translate3d(0, -${shift}px, 0)`;
-      }
-      updateScrollFocus();
-      const servicesSec = document.getElementById('services');
-      if (contactSec && hireBtn && craftBtn && workBtn) {
-        const contactTop = contactSec.getBoundingClientRect().top;
-        const servicesTop = servicesSec ? servicesSec.getBoundingClientRect().top : Infinity;
-        const threshold = window.innerHeight * 0.48;
-        if (contactTop <= threshold) {
-          navScrollingToContact = false;
-          setActiveNavButton(hireBtn);
-        } else if (servicesTop <= threshold) {
-          setActiveNavButton(craftBtn);
-        } else {
-          setActiveNavButton(workBtn);
-        }
-      } else if (contactSec && hireBtn) {
-        const contactTop = contactSec.getBoundingClientRect().top;
-        const atContactBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48;
-        if (atContactBottom || contactTop <= window.innerHeight * 0.58) {
-          navScrollingToContact = false;
-          setActiveNavButton(hireBtn);
-        } else if (!navScrollingToContact) {
-          setActiveNavButton(null);
-        }
-      }
+    if (homeBtn) {
+      homeBtn.addEventListener('click', () => {
+        contactFocusIntent = 'browse';
+        syncContactFocus();
+        smoothScrollToY(0);
+      });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('data-scroll-target');
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+        e.preventDefault();
+        contactFocusIntent = 'browse';
+        syncContactFocus();
+        scrollToElement(targetEl);
+      });
     });
-  }, { passive: true });
 
-  // Gallery Card Infinite Self-Playing Slideshow (Zero hover jitter)
-  const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
-  const totalCards = galleryCards.length;
-  let activeGalleryIndex = Math.max(0, galleryCards.findIndex(c => c.getAttribute('data-slot') === '0'));
-  if (activeGalleryIndex === -1) activeGalleryIndex = Math.floor(totalCards / 2);
+    if (hireBtn) {
+      hireBtn.addEventListener('click', () => {
+        contactFocusIntent = 'contact';
+        syncContactFocus();
+        scrollToElement(contactSection);
+        if (contactDiscordBtn) {
+          setTimeout(() => {
+            contactDiscordBtn.focus({ preventScroll: true });
+          }, prefersReducedMotion ? 0 : 620);
+        }
+      });
+    }
 
-  let autoSlideTimer = null;
+    // Active nav highlight on scroll
+    function syncActiveNav() {
+      const scrollTop = window.scrollY;
+      const threshold = window.innerHeight * 0.38;
+      let activeTarget = '';
+      if (scrollTop > 80) {
+        for (const link of navLinks) {
+          const id = link.getAttribute('data-scroll-target');
+          const el = id ? document.getElementById(id) : null;
+          if (el && el.getBoundingClientRect().top <= threshold) {
+            activeTarget = id;
+          }
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('data-scroll-target') === activeTarget);
+      });
+    }
 
-  function getSlotForIndex(cardIndex, activeIndex) {
-    if (totalCards === 0) return 0;
-    const half = Math.floor(totalCards / 2);
-    let rel = ((cardIndex - activeIndex) % totalCards + totalCards) % totalCards;
-    if (rel > half) rel -= totalCards;
-    return rel;
-  }
+    if (!prefersReducedMotion) {
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaY) < 1) return;
+        if (lightbox && lightbox.open) {
+          e.preventDefault();
+          return;
+        }
+        const delta = normalizeWheelDelta(e.deltaY, e.deltaMode, window.innerHeight);
+        if (delta === 0) return;
+        e.preventDefault();
 
-  let currentSlots = galleryCards.map((_, i) => getSlotForIndex(i, activeGalleryIndex));
+        if (contactFocusIntent === 'browse') {
+          contactFocusIntent = null;
+        } else if (contactFocusIntent === 'contact' && delta < 0) {
+          contactFocusIntent = null;
+        }
 
-  function applyCardSlots(targetIndex) {
-    const half = Math.floor(totalCards / 2);
-    galleryCards.forEach((card, i) => {
-      const prevSlot = currentSlots[i];
-      const nextSlot = getSlotForIndex(i, targetIndex);
-      currentSlots[i] = nextSlot;
+        if (smoothScrollState.rafId === null) {
+          smoothScrollState.currentY = window.scrollY || 0;
+          smoothScrollState.targetY = smoothScrollState.currentY;
+        }
+        smoothScrollState.targetY = clampTarget(
+          smoothScrollState.targetY + delta,
+          0,
+          getMaxScrollY()
+        );
+        startSmoothScrollLoop();
+        syncContactFocus();
+      }, { passive: false });
+    }
 
-      if (Math.abs(nextSlot - prevSlot) > half) {
-        // Wrap silently offstage behind the outer edge instead of crossing center
-        const stagingSlot = nextSlot > 0 ? '3' : '-3';
-        card.style.transition = 'none';
-        card.setAttribute('data-slot', stagingSlot);
-        void card.offsetWidth;
-        requestAnimationFrame(() => {
-          card.style.transition = '';
-          card.setAttribute('data-slot', String(nextSlot));
+    let scrollRaf = null;
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY || 0;
+      if (Math.abs(currentScrollY - smoothScrollState.lastAppliedY) > 2) {
+        stopSmoothScrollLoop();
+        smoothScrollState.currentY = currentScrollY;
+        smoothScrollState.targetY = currentScrollY;
+        smoothScrollState.lastAppliedY = currentScrollY;
+        if (contactFocusIntent === 'contact' && getMaxScrollY() - currentScrollY > 40) {
+          contactFocusIntent = null;
+        }
+      }
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        syncActiveNav();
+        syncContactFocus();
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      const maxY = getMaxScrollY();
+      smoothScrollState.currentY = clampTarget(window.scrollY || 0, 0, maxY);
+      smoothScrollState.targetY = clampTarget(smoothScrollState.targetY, 0, maxY);
+      syncContactFocus();
+    }, { passive: true });
+
+    syncActiveNav();
+    syncContactFocus();
+
+    // Selected Work Gallery Sync (Single Link Config in config.js)
+    const workGridEl = document.getElementById('work-grid');
+    const lightboxShell = document.getElementById('lightbox-shell');
+    const lightboxWindow = document.getElementById('lightbox-window');
+    const lightboxTrack = document.getElementById('lightbox-track');
+    const lightboxDotsContainer = document.getElementById('lightbox-dots');
+    const lightboxViewport = document.getElementById('lightbox-viewport');
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+    const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+    const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+
+    const fallbackWorkItems = workGridEl
+      ? Array.from(workGridEl.querySelectorAll('.work-plate')).map((plate) => {
+          const img = plate.querySelector('img');
+          return {
+            src: plate.getAttribute('data-src') || (img ? img.getAttribute('src') || '' : ''),
+            alt: img ? img.getAttribute('alt') || '' : '',
+            title: plate.getAttribute('data-title') || '',
+          };
+        })
+      : [];
+
+    const configuredWorkImages =
+      window.JZE_SITE_CONFIG && Array.isArray(window.JZE_SITE_CONFIG.workImages)
+        ? window.JZE_SITE_CONFIG.workImages
+        : null;
+
+    const resolvedWorkItems = normalizeWorkImages(configuredWorkImages, fallbackWorkItems);
+
+    function syncWorkGalleryFromConfig() {
+      if (!workGridEl || !lightboxTrack || !lightboxDotsContainer || resolvedWorkItems.length === 0) {
+        return;
+      }
+
+      const existingPlates = Array.from(workGridEl.querySelectorAll('.work-plate[data-lightbox-index]'));
+      const existingSlides = Array.from(lightboxTrack.querySelectorAll('.lightbox-slide'));
+      const existingDots = Array.from(lightboxDotsContainer.querySelectorAll('.lightbox-dot[data-slide-index]'));
+
+      const domMatchesConfig =
+        existingPlates.length === resolvedWorkItems.length &&
+        existingSlides.length === resolvedWorkItems.length &&
+        existingDots.length === resolvedWorkItems.length &&
+        resolvedWorkItems.every((item, idx) => {
+          const plate = existingPlates[idx];
+          const plateImg = plate ? plate.querySelector('img') : null;
+          const slideImg = existingSlides[idx] ? existingSlides[idx].querySelector('img') : null;
+          return (
+            plate &&
+            plateImg &&
+            slideImg &&
+            plate.getAttribute('data-src') === item.src &&
+            plateImg.getAttribute('src') === item.src &&
+            slideImg.getAttribute('src') === item.src
+          );
         });
-      } else {
-        card.setAttribute('data-slot', String(nextSlot));
+
+      if (domMatchesConfig) {
+        existingPlates.forEach((plate) => {
+          const img = plate.querySelector('img');
+          if (img) img.referrerPolicy = 'no-referrer';
+        });
+        existingSlides.forEach((slide) => {
+          const img = slide.querySelector('img');
+          if (img) img.referrerPolicy = 'no-referrer';
+        });
+        return;
       }
-    });
-  }
 
-  function setActiveGalleryIndex(index) {
-    if (totalCards === 0) return;
-    const wrappedIndex = ((index % totalCards) + totalCards) % totalCards;
-    activeGalleryIndex = wrappedIndex;
-    applyCardSlots(wrappedIndex);
-  }
+      const workFrag = document.createDocumentFragment();
+      const slidesFrag = document.createDocumentFragment();
+      const dotsFrag = document.createDocumentFragment();
 
-  function startAutoSlideshow() {
-    if (prefersReducedMotion || totalCards < 2) return;
-    stopAutoSlideshow();
-    autoSlideTimer = setInterval(() => {
-      if (!document.hidden) {
-        setActiveGalleryIndex(activeGalleryIndex + 1);
-      }
-    }, 3200);
-  }
+      resolvedWorkItems.forEach((item) => {
+        const plateBtn = document.createElement('button');
+        plateBtn.type = 'button';
+        plateBtn.className = item.layoutClass ? `work-plate ${item.layoutClass}` : 'work-plate';
+        plateBtn.setAttribute('data-lightbox-index', String(item.index));
+        plateBtn.setAttribute('data-src', item.src);
+        plateBtn.setAttribute('data-title', item.title);
+        plateBtn.setAttribute('aria-label', item.ariaLabel);
 
-  function stopAutoSlideshow() {
-    if (autoSlideTimer) {
-      clearInterval(autoSlideTimer);
-      autoSlideTimer = null;
-    }
-  }
+        const plateImg = document.createElement('img');
+        plateImg.src = item.src;
+        plateImg.alt = item.alt;
+        plateImg.className = 'work-img';
+        plateImg.decoding = 'async';
+        plateImg.referrerPolicy = 'no-referrer';
+        plateBtn.appendChild(plateImg);
+        workFrag.appendChild(plateBtn);
 
-  // Initialize infinite autoplay
-  startAutoSlideshow();
+        const slideEl = document.createElement('div');
+        slideEl.className = 'lightbox-slide';
+        slideEl.setAttribute('data-slide-index', String(item.index));
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopAutoSlideshow();
-    } else {
-      startAutoSlideshow();
-    }
-  });
+        const slideImg = document.createElement('img');
+        slideImg.src = item.src;
+        slideImg.alt = item.alt;
+        slideImg.className = 'lightbox-slide-img';
+        slideImg.decoding = 'async';
+        slideImg.referrerPolicy = 'no-referrer';
+        slideEl.appendChild(slideImg);
+        slidesFrag.appendChild(slideEl);
 
-  // Footer Year
-  const footerYear = document.getElementById('footer-year');
-  if (footerYear) {
-    footerYear.textContent = new Date().getFullYear().toString();
-  }
-
-  function snapStatsIntoView() {
-    if (!statsShowcase) return;
-    const statsTop = getStatsTop();
-    if (Math.abs(window.scrollY - statsTop) > 4) {
-      smoothScrollTo(statsTop, { damping: 9.2 });
-    }
-  }
-
-  // Unified Smooth Inertia Wheel & Stats Gate Coordinator
-  window.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.metaKey || e.deltaY === 0) return;
-
-    const normalizedDelta = smoothScroll.normalizeWheelDelta(e.deltaY, e.deltaMode, window.innerHeight);
-
-    if (statsShowcase && statStages.length > 0) {
-      const rect = statsShowcase.getBoundingClientRect();
-      const statsTop = getStatsTop();
-      const now = performance.now();
-      const decision = statsGate.resolveStatsWheelAction({
-        deltaY: normalizedDelta,
-        scrollY: smoothRafId ? smoothTargetY : window.scrollY,
-        statsTop,
-        rectTop: rect.top,
-        rectBottom: rect.bottom,
-        viewportHeight: window.innerHeight,
-        hasActivated: hasActivatedStats,
-        activeIndex: activeStatIndex,
-        totalStages: statStages.length,
-        isStageReady,
-        now,
-        cooldownUntil: wheelCooldownUntil,
-        bypassed: bypassStatsGate,
+        const dotBtn = document.createElement('button');
+        dotBtn.type = 'button';
+        dotBtn.className = item.index === 0 ? 'lightbox-dot is-active' : 'lightbox-dot';
+        dotBtn.setAttribute('data-slide-index', String(item.index));
+        dotBtn.setAttribute('aria-label', `Show artwork ${item.index + 1}`);
+        dotBtn.setAttribute('aria-selected', item.index === 0 ? 'true' : 'false');
+        dotsFrag.appendChild(dotBtn);
       });
 
-      if (decision.preventDefault) {
-        e.preventDefault();
-        if (decision.action === 'activate-first') {
-          hasActivatedStats = true;
-          wheelCooldownUntil = now + 680;
-          snapStatsIntoView();
-          activateStatStage(0);
-        } else if (decision.action === 'advance' || decision.action === 'retreat') {
-          wheelCooldownUntil = now + 680;
-          snapStatsIntoView();
-          activateStatStage(decision.targetIndex);
-        } else if (decision.action === 'hold') {
-          snapStatsIntoView();
+      workGridEl.replaceChildren(workFrag);
+      lightboxTrack.replaceChildren(slidesFrag);
+      lightboxDotsContainer.replaceChildren(dotsFrag);
+    }
+
+    syncWorkGalleryFromConfig();
+
+    // Windowed Apple-Style Frosted-Glass Artwork Slider
+    const workPlates = Array.from(document.querySelectorAll('.work-plate[data-lightbox-index]'));
+    const lightboxSlides = Array.from(document.querySelectorAll('.lightbox-slide'));
+    const lightboxDots = Array.from(document.querySelectorAll('.lightbox-dot[data-slide-index]'));
+
+    let activeLightboxIndex = 0;
+    let lastLightboxTrigger = null;
+    let lightboxCloseTimer = null;
+
+    function renderLightboxFrame(idx, { immediate = false } = {}) {
+      const totalSlides = lightboxSlides.length || workPlates.length;
+      if (totalSlides === 0 || !lightboxTrack) return;
+      activeLightboxIndex = stepLightboxIndex(idx, 0, totalSlides);
+
+      if (immediate || prefersReducedMotion) {
+        lightboxTrack.style.transition = 'none';
+      }
+
+      lightboxTrack.style.transform = `translate3d(-${activeLightboxIndex * 100}%, 0, 0)`;
+
+      if (immediate && !prefersReducedMotion) {
+        void lightboxTrack.offsetWidth;
+        lightboxTrack.style.transition = '';
+      }
+
+      lightboxSlides.forEach((slide, slideIdx) => {
+        slide.classList.toggle('is-active', slideIdx === activeLightboxIndex);
+      });
+
+      lightboxDots.forEach((dot, dotIdx) => {
+        const isCurrent = dotIdx === activeLightboxIndex;
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+    }
+
+    function openLightbox(idx, triggerEl) {
+      if (!lightbox) return;
+      if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+      }
+      lastLightboxTrigger = triggerEl || null;
+      renderLightboxFrame(idx, { immediate: true });
+
+      if (typeof lightbox.showModal === 'function') {
+        if (!lightbox.open) lightbox.showModal();
+      } else {
+        lightbox.setAttribute('open', '');
+      }
+
+      if (prefersReducedMotion) {
+        lightbox.classList.add('is-visible');
+      } else {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            lightbox.classList.add('is-visible');
+          });
+        });
+      }
+    }
+
+    function finishCloseLightbox() {
+      if (!lightbox) return;
+      lightboxCloseTimer = null;
+      if (typeof lightbox.close === 'function') {
+        if (lightbox.open) lightbox.close();
+      } else {
+        lightbox.removeAttribute('open');
+      }
+      if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+        lastLightboxTrigger.focus({ preventScroll: true });
+      }
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      if (lightboxCloseTimer) return;
+      lightbox.classList.remove('is-visible');
+
+      if (prefersReducedMotion) {
+        finishCloseLightbox();
+        return;
+      }
+
+      lightboxCloseTimer = setTimeout(finishCloseLightbox, 320);
+    }
+
+    workPlates.forEach((plate, idx) => {
+      plate.addEventListener('click', () => {
+        openLightbox(idx, plate);
+      });
+    });
+
+    if (lightboxCloseBtn) {
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+    }
+
+    if (lightboxPrevBtn) {
+      lightboxPrevBtn.addEventListener('click', () => {
+        renderLightboxFrame(activeLightboxIndex - 1);
+      });
+    }
+
+    if (lightboxNextBtn) {
+      lightboxNextBtn.addEventListener('click', () => {
+        renderLightboxFrame(activeLightboxIndex + 1);
+      });
+    }
+
+    lightboxDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const targetIdx = Number(dot.getAttribute('data-slide-index'));
+        if (Number.isFinite(targetIdx)) {
+          renderLightboxFrame(targetIdx);
         }
-        return;
-      }
+      });
+    });
+
+    if (lightboxViewport) {
+      let swipeStartX = 0;
+      let swipeActive = false;
+
+      lightboxViewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        swipeStartX = e.clientX;
+        swipeActive = true;
+      });
+
+      lightboxViewport.addEventListener('pointerup', (e) => {
+        if (!swipeActive) return;
+        swipeActive = false;
+        const deltaX = e.clientX - swipeStartX;
+        if (Math.abs(deltaX) > 42) {
+          renderLightboxFrame(activeLightboxIndex + (deltaX < 0 ? 1 : -1));
+        }
+      });
+
+      lightboxViewport.addEventListener('pointercancel', () => {
+        swipeActive = false;
+      });
     }
 
-    if (prefersReducedMotion) return;
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (
+          e.target === lightbox ||
+          e.target === lightboxShell ||
+          (lightboxWindow && !lightboxWindow.contains(e.target))
+        ) {
+          closeLightbox();
+        }
+      });
 
-    e.preventDefault();
-    if (!smoothRafId) {
-      smoothCurrentY = window.scrollY;
-      smoothTargetY = window.scrollY;
+      lightbox.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeLightbox();
+      });
+
+      lightbox.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderLightboxFrame(activeLightboxIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          renderLightboxFrame(activeLightboxIndex + 1);
+        }
+      });
     }
 
-    const gateLocked = statsShowcase && statStages.length > 0 && isGateCurrentlyLocked();
-    const maxAllowedY = gateLocked ? Math.min(getMaxScrollY(), getStatsTop()) : getMaxScrollY();
-    smoothTargetY = smoothScroll.clampTarget(smoothTargetY + normalizedDelta, 0, maxAllowedY);
-    smoothDamping = 7.6;
-    ensureSmoothRaf();
-  }, { passive: false });
+    // Clients Expandable Blurred Window (3 Primary + Smooth Focus Reveal)
+    const clientsWindow = document.getElementById('clients-window');
+    const clientsExtraViewport = document.getElementById('clients-extra-viewport');
+    const clientsExtraGrid = document.getElementById('clients-extra-grid');
+    const clientsExpandBtn = document.getElementById('clients-expand-btn');
 
-  // Single-Viewport Stats Scroll Stepper (Touch Swipe & Keyboard)
-  if (statsShowcase && statStages.length > 0) {
-    function isStatsFocusedForPaging() {
-      const rect = statsShowcase.getBoundingClientRect();
-      const vh = window.innerHeight;
-      return rect.top <= vh * 0.24 && rect.bottom >= vh * 0.76;
+    if (clientsWindow && clientsExtraViewport && clientsExtraGrid && clientsExpandBtn) {
+      const extraCards = Array.from(clientsExtraGrid.querySelectorAll('.client-card'));
+      const primaryCount = document.querySelectorAll('.clients-primary-grid .client-card').length || 3;
+      const totalClientCount = primaryCount + extraCards.length;
+      const expandLabelEl = clientsExpandBtn.querySelector('.clients-expand-label');
+      let isClientsExpanded = false;
+
+      extraCards.forEach((card, idx) => {
+        card.style.setProperty('--card-delay', `${getExtraCardStaggerMs(idx, true)}ms`);
+      });
+
+      function syncClientsAccessibility(expanded) {
+        const state = computeClientsWindowState(expanded, totalClientCount, primaryCount);
+        clientsExpandBtn.setAttribute('aria-expanded', state.ariaExpanded);
+        if (expandLabelEl) {
+          expandLabelEl.textContent = state.buttonLabel;
+        }
+        extraCards.forEach((card) => {
+          if (state.extraCardsHidden) {
+            card.setAttribute('aria-hidden', 'true');
+            card.setAttribute('tabindex', '-1');
+          } else {
+            card.removeAttribute('aria-hidden');
+            card.removeAttribute('tabindex');
+          }
+        });
+      }
+
+      clientsExtraViewport.addEventListener('transitionend', (e) => {
+        if (e.target !== clientsExtraViewport || e.propertyName !== 'height') return;
+        if (isClientsExpanded) {
+          clientsExtraViewport.style.height = 'auto';
+        }
+        syncContactFocus();
+      });
+
+      clientsExpandBtn.addEventListener('click', () => {
+        contactFocusIntent = 'browse';
+        syncContactFocus();
+        isClientsExpanded = !isClientsExpanded;
+        syncClientsAccessibility(isClientsExpanded);
+
+        if (prefersReducedMotion) {
+          clientsWindow.classList.toggle('is-expanded', isClientsExpanded);
+          clientsExtraViewport.style.height = isClientsExpanded ? 'auto' : '';
+          return;
+        }
+
+        if (isClientsExpanded) {
+          const startHeight = clientsExtraViewport.getBoundingClientRect().height;
+          clientsExtraViewport.style.transition = 'none';
+          clientsExtraViewport.style.height = `${startHeight}px`;
+          void clientsExtraViewport.offsetHeight;
+          clientsExtraViewport.style.transition = '';
+
+          const targetHeight = clientsExtraGrid.scrollHeight;
+          clientsWindow.classList.add('is-expanded');
+          clientsExtraViewport.style.height = `${targetHeight}px`;
+        } else {
+          const currentHeight = clientsExtraViewport.getBoundingClientRect().height;
+          clientsExtraViewport.style.transition = 'none';
+          clientsExtraViewport.style.height = `${currentHeight}px`;
+          void clientsExtraViewport.offsetHeight;
+          clientsExtraViewport.style.transition = '';
+
+          clientsWindow.classList.remove('is-expanded');
+          clientsExtraViewport.style.height = '';
+        }
+      });
+
+      syncClientsAccessibility(false);
     }
 
-    let touchStartY = 0;
-    let touchStepped = false;
+    // Payment Methods Disclosure Toggle
+    const paymentToggleBtn = document.getElementById('payment-toggle-btn');
+    const paymentDrawer = document.getElementById('payment-drawer');
 
-    statsShowcase.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartY = e.touches[0].clientY;
-      touchStepped = false;
-    }, { passive: true });
+    if (paymentToggleBtn && paymentDrawer) {
+      paymentToggleBtn.addEventListener('click', () => {
+        const nextOpen = !paymentDrawer.classList.contains('is-open');
+        paymentDrawer.classList.toggle('is-open', nextOpen);
+        paymentToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        paymentDrawer.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+        contactFocusIntent = 'contact';
+        syncContactFocus();
+      });
+    }
 
-    statsShowcase.addEventListener('touchmove', (e) => {
-      if (e.touches.length !== 1 || !isStatsFocusedForPaging()) return;
-      const deltaY = touchStartY - e.touches[0].clientY;
-      const goingDown = deltaY > 0;
-      const atBoundary = goingDown
-        ? activeStatIndex >= statStages.length - 1
-        : activeStatIndex <= 0;
+    // Metric Count-Up Animation on Initial Load
+    const metricNumbers = Array.from(document.querySelectorAll('.metric-number[data-count-target]'))
+      .map((el) => ({
+        el,
+        target: Number(el.getAttribute('data-count-target')),
+      }))
+      .filter((item) => Number.isFinite(item.target) && item.target > 0);
 
-      if (goingDown && !hasActivatedStats && Math.abs(deltaY) > 10) {
-        if (e.cancelable) e.preventDefault();
-        hasActivatedStats = true;
-        touchStepped = true;
-        snapStatsIntoView();
-        activateStatStage(0);
-        return;
+    if (metricNumbers.length > 0 && !prefersReducedMotion && typeof requestAnimationFrame === 'function') {
+      const countDurationMs = 900;
+      const startTime = performance.now();
+
+      metricNumbers.forEach((item) => {
+        item.el.textContent = '0';
+      });
+
+      function tickCountUp(now) {
+        const elapsed = now - startTime;
+        metricNumbers.forEach((item) => {
+          item.el.textContent = String(interpolateCountUp(item.target, elapsed, countDurationMs));
+        });
+        if (elapsed < countDurationMs) {
+          requestAnimationFrame(tickCountUp);
+        } else {
+          metricNumbers.forEach((item) => {
+            item.el.textContent = String(item.target);
+          });
+        }
       }
 
-      if (!isStageReady || (!atBoundary && Math.abs(deltaY) > 10)) {
-        if (e.cancelable) e.preventDefault();
-      }
+      requestAnimationFrame(tickCountUp);
+    }
 
-      if (isStageReady && !touchStepped && !atBoundary && Math.abs(deltaY) > 28) {
-        touchStepped = true;
-        snapStatsIntoView();
-        activateStatStage(goingDown ? activeStatIndex + 1 : activeStatIndex - 1);
-      }
-    }, { passive: false });
+    // Footer Year
+    const footerYear = document.getElementById('footer-year');
+    if (footerYear) {
+      footerYear.textContent = new Date().getFullYear().toString();
+    }
+
+    // Client-side Inspection & Asset-Drag Protections
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('dragstart', (e) => e.preventDefault());
+    document.addEventListener('selectstart', (e) => e.preventDefault());
+    document.addEventListener('copy', (e) => e.preventDefault());
+    document.addEventListener('cut', (e) => e.preventDefault());
 
     window.addEventListener('keydown', (e) => {
-      const rect = statsShowcase.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const isEnteringOrFocused = isStatsFocusedForPaging() || (rect.top <= vh * 0.45 && rect.bottom > 0);
-      if (!isEnteringOrFocused) return;
-
-      const isDownKey = e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'End';
-      const isUpKey = e.key === 'ArrowUp' || e.key === 'PageUp';
-
-      if (isDownKey && isGateCurrentlyLocked()) {
+      if (isBlockedInspectShortcut(e)) {
         e.preventDefault();
-        if (!hasActivatedStats) {
-          hasActivatedStats = true;
-          snapStatsIntoView();
-          activateStatStage(0);
-          return;
-        }
-        if (isStageReady && activeStatIndex < statStages.length - 1) {
-          snapStatsIntoView();
-          activateStatStage(activeStatIndex + 1);
-        } else {
-          snapStatsIntoView();
-        }
-        return;
+        e.stopPropagation();
       }
+    }, true);
 
-      if (isUpKey && isStatsFocusedForPaging()) {
-        if (!isStageReady) {
-          e.preventDefault();
-          return;
-        }
-        if (activeStatIndex > 0) {
-          e.preventDefault();
-          snapStatsIntoView();
-          activateStatStage(activeStatIndex - 1);
-        }
-      }
-    });
-  }
-
-  // Client-side Inspection, Source-View & Asset-Drag Protections
-  document.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-  });
-
-  document.addEventListener('dragstart', (e) => {
-    e.preventDefault();
-  });
-
-  document.addEventListener('selectstart', (e) => {
-    e.preventDefault();
-  });
-
-  document.addEventListener('copy', (e) => {
-    e.preventDefault();
-  });
-
-  document.addEventListener('cut', (e) => {
-    e.preventDefault();
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (isBlockedInspectShortcut(e)) {
-      e.preventDefault();
-      e.stopPropagation();
+    if ('serviceWorker' in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => regs.forEach((reg) => { reg.update().catch(() => {}); }))
+        .catch(() => {});
     }
-  }, true);
-
-  // Self-heal if browser/SW served stale cached index.html & keep SW updated
-  const staleInstallBtn = document.getElementById('pwa-install-btn');
-  const staleInstallModal = document.getElementById('pwa-install-modal');
-  if (staleInstallBtn || staleInstallModal) {
-    if (staleInstallBtn) staleInstallBtn.remove();
-    if (staleInstallModal) staleInstallModal.remove();
-    if ('caches' in window) {
-      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).catch(() => {});
-    }
-  }
-
-  if ('serviceWorker' in navigator) {
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    let swReloading = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || swReloading) return;
-      swReloading = true;
-      window.location.reload();
-    });
-    navigator.serviceWorker.getRegistrations()
-      .then((regs) => regs.forEach((reg) => { reg.update().catch(() => {}); }))
-      .catch(() => {});
-  }
-
-  // Offline Connectivity Status
-  const offlineIndicator = document.getElementById('offline-indicator');
-
-  function syncOnlineIndicator() {
-    if (!offlineIndicator) return;
-    offlineIndicator.hidden = navigator.onLine !== false;
-  }
-
-  syncOnlineIndicator();
-  window.addEventListener('online', syncOnlineIndicator);
-  window.addEventListener('offline', syncOnlineIndicator);
-});
+  });
 })();
