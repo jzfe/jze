@@ -6,7 +6,7 @@
   const DEFAULT_THUMB_ASPECT_RATIO = 16 / 9;
   const WORK_CAROUSEL_SPEED_PX = 44;
   const CLIENTS_MARQUEE_SPEED_PX_PER_SEC = 42;
-  const SHOWCASE_AUTOPLAY_INTERVAL_MS = 3800;
+  const SHOWCASE_AUTOPLAY_INTERVAL_MS = 2800;
   const METRIC_COUNTUP_DURATION_MS = 2600;
   const MAX_ATTACHMENTS = 6;
   const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
@@ -20,12 +20,13 @@
     { src: 'thumbnails/thumb3.jpg', alt: 'Selected artwork 03', title: '03' },
     { src: 'thumbnails/thumb4.jpg', alt: 'Selected artwork 04', title: '04' },
     { src: 'thumbnails/thumb5.jpg', alt: 'Selected artwork 05', title: '05' },
-    { src: 'thumbnails/thumb_nether_citadel_1796787470842.jpg', alt: 'Selected artwork 06', title: '06' },
-    { src: 'thumbnails/thumb_ender_dragon_1796787471742.jpg', alt: 'Selected artwork 07', title: '07' },
-    { src: 'thumbnails/thumb_deep_warden_1796787472654.jpg', alt: 'Selected artwork 08', title: '08' },
-    { src: 'thumbnails/thumb_pirate_kraken_1796787471746.jpg', alt: 'Selected artwork 09', title: '09' },
-    { src: 'thumbnails/thumb_skyblock_isle_1796787473713.jpg', alt: 'Selected artwork 10', title: '10' },
-    { src: 'thumbnails/thumb_emerald_raid_1796787473663.jpg', alt: 'Selected artwork 11', title: '11' },
+    { src: 'thumbnails/thumb6.jpg', alt: 'Selected artwork 06', title: '06' },
+    { src: 'thumbnails/thumb7.jpg', alt: 'Selected artwork 07', title: '07' },
+    { src: 'thumbnails/thumb8.jpg', alt: 'Selected artwork 08', title: '08' },
+    { src: 'thumbnails/thumb9.jpg', alt: 'Selected artwork 09', title: '09' },
+    { src: 'thumbnails/thumb10.jpg', alt: 'Selected artwork 10', title: '10' },
+    { src: 'thumbnails/thumb11.jpg', alt: 'Selected artwork 11', title: '11' },
+    { src: 'thumbnails/thumb12.jpg', alt: 'Selected artwork 12', title: '12' },
   ];
 
   const CLIENT_PROFILE_ITEMS = [
@@ -121,7 +122,7 @@
     },
     {
       id: 'deadpoolzain',
-      name: 'deadpoolzain',
+      name: 'Deadpoolzain',
       handle: '@deadpoolzain',
       subscribers: '2.76K Subscribers',
       url: 'https://www.youtube.com/@deadpoolzain',
@@ -158,8 +159,8 @@
       priceTag: '$35+',
       subtitle: '24–48h delivery · 2 revisions included',
       minBudget: 35,
-      maxBudget: 250,
-      defaultBudget: 50,
+      maxBudget: 280,
+      defaultBudget: 60,
       step: 5,
       isMonthly: false,
     },
@@ -168,7 +169,7 @@
       title: 'Multi Thumbnail',
       priceTag: '$120+',
       subtitle: '4 thumbnails · Priority queue · A/B concepts',
-      minBudget: 100,
+      minBudget: 120,
       maxBudget: 600,
       defaultBudget: 160,
       step: 10,
@@ -179,8 +180,8 @@
       title: 'Long-Term Retainer',
       priceTag: 'Monthly',
       subtitle: 'Dedicated slots · Consistent channel branding',
-      minBudget: 150,
-      maxBudget: 1200,
+      minBudget: 160,
+      maxBudget: 2300,
       defaultBudget: 350,
       step: 25,
       isMonthly: true,
