@@ -2142,10 +2142,27 @@ body.is-inquiry-open {
   z-index: 1;
 }
 
+.inquiry-budget-right {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.inquiry-rush-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(17, 17, 17, 0.56);
+  letter-spacing: 0.01em;
+}
+
 .inquiry-grid-2 {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 12px;
+}
+
+.inquiry-grid-2.is-single-col {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .inquiry-field {
@@ -2374,6 +2391,10 @@ body.is-inquiry-open {
 
 .inquiry-dropdown-check {
   flex-shrink: 0;
+}
+
+.inquiry-dropdown-option:not(.is-selected) .inquiry-dropdown-check {
+  display: none;
 }
 
 .inquiry-textarea {

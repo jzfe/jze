@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jz</title>
+    <title>Jze</title>
     <meta name="description" content="Jze portfolio website" />
-    <meta property="og:title" content="Jz" />
+    <meta property="og:title" content="Jze" />
     <meta property="og:description" content="Jze portfolio website" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -13,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Jz" />
+    <meta name="apple-mobile-web-app-title" content="Jze" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -598,7 +598,10 @@
             <div class="inquiry-group inquiry-slider-box" id="inquiry-slider-box">
               <div class="inquiry-slider-head">
                 <span id="inquiry-budget-label" class="inquiry-label">Estimated Budget</span>
-                <output class="inquiry-budget-readout" id="inquiry-budget-readout" data-testid="budget-readout">$50</output>
+                <span class="inquiry-budget-right">
+                  <span class="inquiry-rush-note" id="inquiry-rush-note" hidden>+$10 rush</span>
+                  <output class="inquiry-budget-readout" id="inquiry-budget-readout" data-testid="budget-readout">$50</output>
+                </span>
               </div>
 
               <div
@@ -655,7 +658,7 @@
             </div>
 
             <!-- Channel & Turnaround -->
-            <div class="inquiry-grid-2">
+            <div class="inquiry-grid-2" id="inquiry-channel-turnaround-grid">
               <div class="inquiry-field">
                 <label for="inquiry-channel-input" class="inquiry-label">
                   Channel Name or YouTube URL <span class="inquiry-req" aria-hidden="true">*</span>
@@ -670,7 +673,7 @@
                 <span class="inquiry-error" id="inquiry-channel-error" hidden></span>
               </div>
 
-              <div class="inquiry-field">
+              <div class="inquiry-field" id="inquiry-turnaround-field">
                 <span id="inquiry-turnaround-label" class="inquiry-label">Turnaround</span>
                 <div class="inquiry-dropdown" id="inquiry-turnaround-wrap">
                   <button
@@ -711,12 +714,12 @@
                       <span class="inquiry-dropdown-option-label">Standard (24–48h)</span>
                       <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                     </button>
-                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Rush (Under 24h)">
-                      <span class="inquiry-dropdown-option-label">Rush (Under 24h)</span>
+                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Rush (Under 24h · +$10)">
+                      <span class="inquiry-dropdown-option-label">Rush (Under 24h · +$10)</span>
                       <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="20 6 9 17 4 12" /></svg>
                     </button>
-                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Flexible / Ongoing">
-                      <span class="inquiry-dropdown-option-label">Flexible / Ongoing</span>
+                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Flexible / No rush">
+                      <span class="inquiry-dropdown-option-label">Flexible / No rush</span>
                       <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="20 6 9 17 4 12" /></svg>
                     </button>
                   </div>
@@ -768,7 +771,7 @@
                 <div class="inquiry-dropzone-copy">
                   <span class="inquiry-dropzone-title">Drop, browse, or paste (Ctrl+V) reference images</span>
                   <span class="inquiry-dropzone-sub">
-                    Uploaded automatically when hosted or kept ready to attach directly inside Discord
+                    Uploaded automatically to a shareable cloud link so you can paste straight into Discord
                   </span>
                 </div>
                 <button type="button" class="inquiry-upload-btn" id="inquiry-browse-btn">Browse files</button>

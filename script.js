@@ -20,13 +20,12 @@
     { src: 'thumbnails/thumb3.jpg', alt: 'Selected artwork 03', title: '03' },
     { src: 'thumbnails/thumb4.jpg', alt: 'Selected artwork 04', title: '04' },
     { src: 'thumbnails/thumb5.jpg', alt: 'Selected artwork 05', title: '05' },
-    { src: 'thumbnails/thumb6.jpg', alt: 'Selected artwork 06', title: '06' },
-    { src: 'thumbnails/thumb7.jpg', alt: 'Selected artwork 07', title: '07' },
-    { src: 'thumbnails/thumb8.jpg', alt: 'Selected artwork 08', title: '08' },
-    { src: 'thumbnails/thumb9.jpg', alt: 'Selected artwork 09', title: '09' },
-    { src: 'thumbnails/thumb10.jpg', alt: 'Selected artwork 10', title: '10' },
-    { src: 'thumbnails/thumb11.jpg', alt: 'Selected artwork 11', title: '11' },
-    { src: 'thumbnails/thumb12.jpg', alt: 'Selected artwork 12', title: '12' },
+    { src: 'thumbnails/thumb_nether_citadel_1796787470842.jpg', alt: 'Selected artwork 06', title: '06' },
+    { src: 'thumbnails/thumb_ender_dragon_1796787471742.jpg', alt: 'Selected artwork 07', title: '07' },
+    { src: 'thumbnails/thumb_deep_warden_1796787472654.jpg', alt: 'Selected artwork 08', title: '08' },
+    { src: 'thumbnails/thumb_pirate_kraken_1796787471746.jpg', alt: 'Selected artwork 09', title: '09' },
+    { src: 'thumbnails/thumb_skyblock_isle_1796787473713.jpg', alt: 'Selected artwork 10', title: '10' },
+    { src: 'thumbnails/thumb_emerald_raid_1796787473663.jpg', alt: 'Selected artwork 11', title: '11' },
   ];
 
   const CLIENT_PROFILE_ITEMS = [
@@ -122,7 +121,7 @@
     },
     {
       id: 'deadpoolzain',
-      name: 'Deadpoolzain',
+      name: 'deadpoolzain',
       handle: '@deadpoolzain',
       subscribers: '2.76K Subscribers',
       url: 'https://www.youtube.com/@deadpoolzain',
@@ -160,17 +159,17 @@
       subtitle: '24–48h delivery · 2 revisions included',
       minBudget: 35,
       maxBudget: 250,
-      defaultBudget: 60,
+      defaultBudget: 50,
       step: 5,
       isMonthly: false,
     },
     {
       id: 'bundle',
       title: 'Multi Thumbnail',
-      priceTag: '$145+',
+      priceTag: '$120+',
       subtitle: '4 thumbnails · Priority queue · A/B concepts',
-      minBudget: 120,
-      maxBudget: 800,
+      minBudget: 100,
+      maxBudget: 600,
       defaultBudget: 160,
       step: 10,
       isMonthly: false,
@@ -180,20 +179,38 @@
       title: 'Long-Term Retainer',
       priceTag: 'Monthly',
       subtitle: 'Dedicated slots · Consistent channel branding',
-      minBudget: 250,
-      maxBudget: 2000,
+      minBudget: 150,
+      maxBudget: 1200,
       defaultBudget: 350,
       step: 25,
       isMonthly: true,
     },
   ];
-  const TURNAROUND_CHOICES = [
-    'Standard (24–48h)',
-    'Rush (Under 24h)',
-    'Flexible / Ongoing',
+  const SINGLE_TURNAROUND_OPTIONS = [
+    { value: 'Standard (24–48h)', label: 'Standard (24–48h)', rushFee: 0 },
+    { value: 'Rush (Under 24h · +$10)', label: 'Rush (Under 24h · +$10)', rushFee: 10 },
+    { value: 'Flexible / No rush', label: 'Flexible / No rush', rushFee: 0 },
   ];
+  const BUNDLE_TURNAROUND_OPTIONS = [
+    { value: 'Batch Standard (3–5 days)', label: 'Batch Standard (3–5 days)', rushFee: 0 },
+    { value: 'Priority Rush (48h · +$10)', label: 'Priority Rush (48h · +$10)', rushFee: 10 },
+    { value: 'Flexible / Staggered', label: 'Flexible / Staggered', rushFee: 0 },
+  ];
+  const TURNAROUND_CHOICES = SINGLE_TURNAROUND_OPTIONS.map((o) => o.value);
   const PAYMENT_METHODS = ['Wise', 'Remitly'];
   const PAYMENT_TERMS = ['Full Upfront', '50% Upfront'];
+
+  function getTurnaroundOptionsForPackage(packageId) {
+    if (packageId === 'retainer') return [];
+    if (packageId === 'bundle') return BUNDLE_TURNAROUND_OPTIONS;
+    return SINGLE_TURNAROUND_OPTIONS;
+  }
+
+  function getTurnaroundRushFee(packageId, turnaround) {
+    const opts = getTurnaroundOptionsForPackage(packageId);
+    const match = opts.find((o) => o.value === turnaround);
+    return match ? match.rushFee : 0;
+  }
 
   function normalizeWheelDelta(deltaY, deltaMode, viewportHeight) {
     if (!Number.isFinite(deltaY) || deltaY === 0) return 0;
@@ -468,6 +485,59 @@
     });
   }
 
+  function inferImageExtension(mimeType, fileName) {
+    const mime = String(mimeType || '').toLowerCase();
+    if (mime === 'image/png') return 'png';
+    if (mime === 'image/jpeg' || mime === 'image/jpg') return 'jpg';
+    if (mime === 'image/webp') return 'webp';
+    if (mime === 'image/gif') return 'gif';
+
+    const match = /\.(png|jpe?g|webp|gif)$/i.exec(String(fileName || '').trim());
+    if (match) {
+      const ext = match[1].toLowerCase();
+      return ext === 'jpeg' ? 'jpg' : ext;
+    }
+    return 'png';
+  }
+
+  function isTrustedHostedImageUrl(rawUrl) {
+    try {
+      const parsed = new URL(String(rawUrl || ''));
+      if (parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.toLowerCase();
+      if (host === 'kappalol.com') {
+        return /^\/[A-Za-z0-9_-]{3,32}(\.(png|jpg|jpeg|webp|gif))?$/.test(parsed.pathname);
+      }
+      if (/^img\d+\.pixhost\.to$/.test(host)) {
+        return parsed.pathname.startsWith('/images/');
+      }
+      if (host === 'tempfile.org') {
+        return /^\/[A-Za-z0-9_-]+\/download$/.test(parsed.pathname);
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  function parseKappalolUploadResponse(data, mimeType, fileName) {
+    if (!data || typeof data.link !== 'string') return null;
+    const rawExt = typeof data.ext === 'string' ? data.ext.trim().toLowerCase() : '';
+    const extSuffix = /^\.(png|jpg|jpeg|webp|gif)$/.test(rawExt)
+      ? rawExt
+      : `.${inferImageExtension(mimeType, fileName)}`;
+    const link = data.link.trim();
+    const candidate = link.endsWith(extSuffix) ? link : `${link}${extSuffix}`;
+    return isTrustedHostedImageUrl(candidate) ? candidate : null;
+  }
+
+  function parseTempfileUploadResponse(data) {
+    const id = data && data.success && Array.isArray(data.files) && data.files[0] && data.files[0].id;
+    if (typeof id !== 'string' || !id.trim()) return null;
+    const candidate = `https://tempfile.org/${id.trim()}/download`;
+    return isTrustedHostedImageUrl(candidate) ? candidate : null;
+  }
+
   if (typeof module === 'object' && module.exports) {
     module.exports = {
       SHOWCASE_AUTOPLAY_INTERVAL_MS,
@@ -486,6 +556,14 @@
       interpolateCountUp,
       isSafeWorkImageSrc,
       normalizeWorkImages,
+      inferImageExtension,
+      isTrustedHostedImageUrl,
+      parseKappalolUploadResponse,
+      parseTempfileUploadResponse,
+      getTurnaroundOptionsForPackage,
+      getTurnaroundRushFee,
+      formatBudgetLabel,
+      formatInquiryBrief,
     };
   }
 
@@ -755,11 +833,13 @@
     return Math.min(pkg.maxBudget, Math.max(pkg.minBudget, safeVal));
   }
 
-  function formatBudgetLabel(packageId, budget, bundleCount) {
+  function formatBudgetLabel(packageId, budget, bundleCount, rushFee = 0) {
     const pkg = getPackageOption(packageId, bundleCount);
     const clamped = clampBudgetForPackage(packageId, budget, bundleCount);
     const atTop = clamped >= pkg.maxBudget;
-    const formatted = `$${clamped.toLocaleString('en-US')}${atTop ? '+' : ''}`;
+    const safeRush = !pkg.isMonthly && Number.isFinite(rushFee) && rushFee > 0 ? Math.round(rushFee) : 0;
+    const total = clamped + safeRush;
+    const formatted = `$${total.toLocaleString('en-US')}${atTop ? '+' : ''}`;
     return pkg.isMonthly ? `${formatted} / mo` : formatted;
   }
 
@@ -807,7 +887,8 @@
   function formatInquiryBrief(fields) {
     const count = clampBundleCount(fields.bundleCount);
     const pkg = getPackageOption(fields.packageId, count);
-    const budgetText = formatBudgetLabel(fields.packageId, fields.budget, count);
+    const rushFee = getTurnaroundRushFee(fields.packageId, fields.turnaround);
+    const budgetText = formatBudgetLabel(fields.packageId, fields.budget, count, rushFee);
     const packageSummary =
       fields.packageId === 'bundle' ? `${pkg.title} (${count} thumbnails)` : pkg.title;
     const lines = [
@@ -820,9 +901,11 @@
     }
     const method = fields.paymentMethod || PAYMENT_METHODS[0];
     const terms = fields.paymentTerms || PAYMENT_TERMS[0];
-    lines.push(`**Budget:** ${budgetText}`);
+    lines.push(`**Budget:** ${rushFee > 0 ? `${budgetText} (includes +$${rushFee} rush fee)` : budgetText}`);
     lines.push(`**Payment:** ${method} · ${terms}`);
-    lines.push(`**Turnaround:** ${fields.turnaround}`);
+    if (!pkg.isMonthly && fields.turnaround) {
+      lines.push(`**Turnaround:** ${fields.turnaround}`);
+    }
     lines.push(`**Channel:** ${fields.channel.trim()}`);
     lines.push(`**Video Title:** ${fields.videoTitle.trim()}`);
     lines.push('**Concept:**');
@@ -2246,6 +2329,7 @@
 
     const sliderBox = document.getElementById('inquiry-slider-box');
     const sliderLabelEl = document.getElementById('inquiry-budget-label');
+    const rushNoteEl = document.getElementById('inquiry-rush-note');
     const budgetReadoutEl = document.getElementById('inquiry-budget-readout');
     const sliderEl = document.getElementById('inquiry-budget-slider');
     const rangeFillEl = document.getElementById('inquiry-range-fill');
@@ -2262,6 +2346,8 @@
       document.querySelectorAll('.inquiry-segment-btn[data-payment-terms]')
     );
 
+    const channelTurnaroundGrid = document.getElementById('inquiry-channel-turnaround-grid');
+    const turnaroundField = document.getElementById('inquiry-turnaround-field');
     const channelInput = document.getElementById('inquiry-channel-input');
     const channelErrorEl = document.getElementById('inquiry-channel-error');
     const videoTitleInput = document.getElementById('inquiry-video-title-input');
@@ -2273,7 +2359,7 @@
     const turnaroundTrigger = document.getElementById('inquiry-turnaround-trigger');
     const turnaroundValueEl = document.getElementById('inquiry-turnaround-value');
     const turnaroundMenu = document.getElementById('inquiry-turnaround-listbox');
-    const turnaroundOpts = Array.from(
+    let turnaroundOpts = Array.from(
       document.querySelectorAll('.inquiry-dropdown-option[data-turnaround-choice]')
     );
 
@@ -2380,26 +2466,51 @@
     }
 
     function renderBudgetSliderVisual() {
+      const rushFee = getTurnaroundRushFee(packageId, turnaround);
       const clampedPct = Math.max(0, Math.min(100, currentPct));
       if (rangeFillEl) rangeFillEl.style.width = `${clampedPct}%`;
       if (rangeThumbEl) rangeThumbEl.style.left = `${clampedPct}%`;
+      if (rushNoteEl) {
+        rushNoteEl.hidden = rushFee <= 0;
+        if (rushFee > 0) rushNoteEl.textContent = `+$${rushFee} rush`;
+      }
       if (budgetReadoutEl) {
         budgetReadoutEl.textContent = formatBudgetLabel(
           packageId,
           clampBudgetForPackage(packageId, displayBudget, bundleCount),
-          bundleCount
+          bundleCount,
+          rushFee
         );
       }
       if (sliderEl) {
         const activePkg = getPackageOption(packageId, bundleCount);
         const clampedVal = clampBudgetForPackage(packageId, budget, bundleCount);
-        sliderEl.setAttribute('aria-valuemin', String(activePkg.minBudget));
-        sliderEl.setAttribute('aria-valuemax', String(activePkg.maxBudget));
-        sliderEl.setAttribute('aria-valuenow', String(clampedVal));
+        const totalMin = activePkg.minBudget + rushFee;
+        const totalMax = activePkg.maxBudget + rushFee;
+        const totalNow = clampedVal + rushFee;
+        sliderEl.setAttribute('aria-valuemin', String(totalMin));
+        sliderEl.setAttribute('aria-valuemax', String(totalMax));
+        sliderEl.setAttribute('aria-valuenow', String(totalNow));
         sliderEl.setAttribute(
           'aria-valuetext',
-          formatBudgetLabel(packageId, clampedVal, bundleCount)
+          formatBudgetLabel(packageId, clampedVal, bundleCount, rushFee)
         );
+      }
+    }
+
+    function syncBudgetScaleLabels() {
+      const activePkg = getPackageOption(packageId, bundleCount);
+      const rushFee = getTurnaroundRushFee(packageId, turnaround);
+      if (sliderLabelEl) {
+        sliderLabelEl.textContent = activePkg.isMonthly
+          ? 'Monthly Retainer Budget'
+          : 'Estimated Budget';
+      }
+      if (budgetMinLabelEl) {
+        budgetMinLabelEl.textContent = `$${(activePkg.minBudget + rushFee).toLocaleString('en-US')}${activePkg.isMonthly ? ' / mo' : ''}`;
+      }
+      if (budgetMaxLabelEl) {
+        budgetMaxLabelEl.textContent = `$${(activePkg.maxBudget + rushFee).toLocaleString('en-US')}+${activePkg.isMonthly ? ' / mo' : ''}`;
       }
     }
 
@@ -2479,18 +2590,14 @@
         }
       }
 
-      if (sliderLabelEl) {
-        sliderLabelEl.textContent = activePkg.isMonthly
-          ? 'Monthly Retainer Budget'
-          : 'Estimated Budget';
+      if (channelTurnaroundGrid) {
+        channelTurnaroundGrid.classList.toggle('is-single-col', activePkg.isMonthly);
       }
-      if (budgetMinLabelEl) {
-        budgetMinLabelEl.textContent = `$${activePkg.minBudget.toLocaleString('en-US')}${activePkg.isMonthly ? ' / mo' : ''}`;
-      }
-      if (budgetMaxLabelEl) {
-        budgetMaxLabelEl.textContent = `$${activePkg.maxBudget.toLocaleString('en-US')}+${activePkg.isMonthly ? ' / mo' : ''}`;
+      if (turnaroundField) {
+        turnaroundField.hidden = activePkg.isMonthly;
       }
 
+      syncBudgetScaleLabels();
       renderBudgetSliderVisual();
       requestAnimationFrame(syncInquiryIndicators);
     }
@@ -2581,7 +2688,7 @@
       });
     }
 
-    // Turnaround Select Dropdown
+    // Turnaround Select Dropdown (Dynamic per package + +$10 Rush Fee)
     function setTurnaroundChoice(nextChoice) {
       turnaround = nextChoice;
       if (turnaroundValueEl) turnaroundValueEl.textContent = nextChoice;
@@ -2592,6 +2699,8 @@
         const check = opt.querySelector('.inquiry-dropdown-check');
         if (check) check.hidden = !selected;
       });
+      syncBudgetScaleLabels();
+      renderBudgetSliderVisual();
     }
 
     function setTurnaroundOpen(nextOpen) {
@@ -2610,24 +2719,86 @@
       });
     }
 
+    function renderTurnaroundOptionsForPackage(nextPackageId) {
+      const options = getTurnaroundOptionsForPackage(nextPackageId);
+      if (!turnaroundMenu || options.length === 0) {
+        turnaround = '';
+        setTurnaroundOpen(false);
+        return;
+      }
+
+      const validValues = options.map((o) => o.value);
+      const nextChoice = validValues.includes(turnaround) ? turnaround : options[0].value;
+      turnaround = nextChoice;
+      if (turnaroundValueEl) turnaroundValueEl.textContent = nextChoice;
+
+      const frag = document.createDocumentFragment();
+      options.forEach((opt) => {
+        const selected = opt.value === nextChoice;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        btn.tabIndex = isTurnaroundOpen ? 0 : -1;
+        btn.className = `inquiry-dropdown-option${selected ? ' is-selected' : ''}`;
+        btn.setAttribute('data-turnaround-choice', opt.value);
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'inquiry-dropdown-option-label';
+        labelSpan.textContent = opt.label;
+        btn.appendChild(labelSpan);
+
+        const checkSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        checkSvg.setAttribute('class', 'inquiry-dropdown-check');
+        checkSvg.setAttribute('width', '13');
+        checkSvg.setAttribute('height', '13');
+        checkSvg.setAttribute('viewBox', '0 0 24 24');
+        checkSvg.setAttribute('fill', 'none');
+        checkSvg.setAttribute('stroke', 'currentColor');
+        checkSvg.setAttribute('stroke-width', '2.4');
+        checkSvg.setAttribute('stroke-linecap', 'round');
+        checkSvg.setAttribute('stroke-linejoin', 'round');
+        checkSvg.setAttribute('aria-hidden', 'true');
+        if (!selected) checkSvg.hidden = true;
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        poly.setAttribute('points', '20 6 9 17 4 12');
+        checkSvg.appendChild(poly);
+        btn.appendChild(checkSvg);
+
+        btn.addEventListener('click', () => {
+          setTurnaroundChoice(opt.value);
+          setTurnaroundOpen(false);
+          if (turnaroundTrigger) turnaroundTrigger.focus({ preventScroll: true });
+        });
+        frag.appendChild(btn);
+      });
+
+      turnaroundMenu.replaceChildren(frag);
+      turnaroundOpts = Array.from(
+        turnaroundMenu.querySelectorAll('.inquiry-dropdown-option[data-turnaround-choice]')
+      );
+    }
+
     if (turnaroundTrigger) {
       turnaroundTrigger.addEventListener('click', () => setTurnaroundOpen(!isTurnaroundOpen));
       turnaroundTrigger.addEventListener('keydown', (e) => {
-        const idx = Math.max(0, TURNAROUND_CHOICES.indexOf(turnaround));
+        const pkgOpts = getTurnaroundOptionsForPackage(packageId).map((o) => o.value);
+        if (pkgOpts.length === 0) return;
+        const idx = Math.max(0, pkgOpts.indexOf(turnaround));
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           if (!isTurnaroundOpen) setTurnaroundOpen(true);
-          else setTurnaroundChoice(TURNAROUND_CHOICES[Math.min(TURNAROUND_CHOICES.length - 1, idx + 1)]);
+          else setTurnaroundChoice(pkgOpts[Math.min(pkgOpts.length - 1, idx + 1)]);
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
           if (!isTurnaroundOpen) setTurnaroundOpen(true);
-          else setTurnaroundChoice(TURNAROUND_CHOICES[Math.max(0, idx - 1)]);
+          else setTurnaroundChoice(pkgOpts[Math.max(0, idx - 1)]);
         } else if (e.key === 'Home' && isTurnaroundOpen) {
           e.preventDefault();
-          setTurnaroundChoice(TURNAROUND_CHOICES[0]);
+          setTurnaroundChoice(pkgOpts[0]);
         } else if (e.key === 'End' && isTurnaroundOpen) {
           e.preventDefault();
-          setTurnaroundChoice(TURNAROUND_CHOICES[TURNAROUND_CHOICES.length - 1]);
+          setTurnaroundChoice(pkgOpts[pkgOpts.length - 1]);
         } else if ((e.key === 'Tab' || e.key === 'Enter') && isTurnaroundOpen) {
           if (e.key === 'Enter') e.preventDefault();
           setTurnaroundOpen(false);
@@ -2669,11 +2840,7 @@
         packageId = nextId;
         const nextPkg = getPackageOption(nextId, bundleCount);
         budget = nextPkg.defaultBudget;
-        if (nextId === 'retainer') {
-          setTurnaroundChoice('Flexible / Ongoing');
-        } else if (turnaround === 'Flexible / Ongoing') {
-          setTurnaroundChoice(TURNAROUND_CHOICES[0]);
-        }
+        renderTurnaroundOptionsForPackage(nextId);
         setInquiryStatus('');
         syncInquiryPackageUI();
         springSliderTo(getBudgetProgressPercent(nextId, budget, bundleCount));
@@ -2793,20 +2960,79 @@
       });
     });
 
-    // Reference Uploads & Local Attachments
+    // Reference Uploads & Local Attachments (Direct Cloud CORS Upload for GitHub Pages + Optional API Fallback)
     function resolveApiBase() {
       const base = (siteCfg.apiBaseUrl || '').trim().replace(/\/+$/, '');
       return base;
     }
 
-    async function uploadReferenceToServer(file) {
+    function canAttemptApiUploadFallback() {
+      if (resolveApiBase()) return true;
+      const host = (window.location && window.location.hostname) || '';
+      const proto = (window.location && window.location.protocol) || '';
+      if (proto === 'file:' || /\.github\.io$/i.test(host)) return false;
+      return host === 'localhost' || host === '127.0.0.1' || /\.run\.app$/i.test(host);
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        return await fetch(url, controller ? { ...options, signal: controller.signal } : options);
+      } finally {
+        if (timerId !== null) clearTimeout(timerId);
+      }
+    }
+
+    async function uploadDirectToKappalol(file) {
+      try {
+        const ext = inferImageExtension(file.type, file.name);
+        const form = new FormData();
+        form.append('file', file, file.name || `reference.${ext}`);
+        const res = await fetchWithTimeout(
+          'https://kappalol.com/api/upload',
+          { method: 'POST', body: form },
+          22000
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return parseKappalolUploadResponse(data, file.type, file.name);
+      } catch {
+        return null;
+      }
+    }
+
+    async function uploadDirectToTempfile(file) {
+      try {
+        const ext = inferImageExtension(file.type, file.name);
+        const form = new FormData();
+        form.append('files', file, file.name || `reference.${ext}`);
+        form.append('expiryHours', '72');
+        const res = await fetchWithTimeout(
+          'https://tempfile.org/api/upload/local',
+          { method: 'POST', body: form },
+          22000
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return parseTempfileUploadResponse(data);
+      } catch {
+        return null;
+      }
+    }
+
+    async function uploadViaBackendApi(file) {
       try {
         const endpoint = `${resolveApiBase()}/api/references`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': file.type || 'application/octet-stream' },
-          body: file,
-        });
+        const res = await fetchWithTimeout(
+          endpoint,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': file.type || 'application/octet-stream' },
+            body: file,
+          },
+          22000
+        );
         if (!res.ok) return null;
         const data = await res.json();
         if (typeof data.url === 'string' && data.url.startsWith('https://')) return data.url;
@@ -2821,6 +3047,24 @@
       } catch {
         return null;
       }
+    }
+
+    async function uploadReferenceToServer(file) {
+      if (resolveApiBase()) {
+        const customUrl = await uploadViaBackendApi(file);
+        if (customUrl) return customUrl;
+      }
+
+      const kappalolUrl = await uploadDirectToKappalol(file);
+      if (kappalolUrl) return kappalolUrl;
+
+      const tempfileUrl = await uploadDirectToTempfile(file);
+      if (tempfileUrl) return tempfileUrl;
+
+      if (!resolveApiBase() && canAttemptApiUploadFallback()) {
+        return uploadViaBackendApi(file);
+      }
+      return null;
     }
 
     async function imageUrlToPngBlob(imageUrl) {
@@ -2937,7 +3181,11 @@
     }
 
     function addReferenceFiles(fileList) {
-      const incoming = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      const incoming = Array.from(fileList).filter(
+        (f) =>
+          (f.type && f.type.startsWith('image/')) ||
+          /\.(png|jpe?g|webp|gif)$/i.test(f.name || '')
+      );
       if (incoming.length === 0) return;
       const oversized = incoming.some((f) => f.size > MAX_UPLOAD_BYTES);
       const validSized = incoming.filter((f) => f.size <= MAX_UPLOAD_BYTES);
@@ -3171,7 +3419,11 @@
       mcSkinInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         e.target.value = '';
-        if (!file || !file.type.startsWith('image/')) return;
+        const isSupportedSkin =
+          file &&
+          ((file.type && file.type.startsWith('image/')) ||
+            /\.(png|jpe?g|webp|gif)$/i.test(file.name || ''));
+        if (!isSupportedSkin) return;
         if (file.size > MAX_UPLOAD_BYTES) {
           setInquiryStatus('Minecraft skin image must be 8 MB or smaller.', 'error');
           return;
