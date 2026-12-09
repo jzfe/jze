@@ -14,579 +14,849 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Jze" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <button type="button" class="brand-btn" id="home-btn" aria-label="Jze home">
-          <img
-            src="./assets/brand-logo.webp"
-            alt="Jze"
-            class="brand-logo-img"
-            width="35"
-            height="22"
-            decoding="async"
-          />
-        </button>
-
-        <nav class="header-nav" aria-label="Primary Navigation">
-          <a href="#work" class="nav-link" data-scroll-target="work">Work</a>
-          <a href="#clients" class="nav-link" data-scroll-target="clients">Clients</a>
-          <a
-            href="https://jze.gumroad.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-link"
-            id="shop-btn"
-          >Shop</a>
-        </nav>
-
-        <button type="button" class="nav-cta" id="hire-btn">Hire me</button>
+    <div class="site-stage">
+      <!-- Full-Page Animated Liquid-Chrome & Grain Backdrop -->
+      <div
+        class="hero-chrome-layer"
+        id="hero-chrome-backdrop"
+        data-testid="hero-chrome-backdrop"
+        aria-hidden="true"
+      >
+        <canvas class="hero-chrome-canvas" id="hero-chrome-canvas" width="224" height="160"></canvas>
+        <div class="hero-chrome-grain" id="hero-chrome-grain"></div>
       </div>
-    </header>
 
-    <main class="page-main">
-      <!-- Centered Brand Mark Hero -->
-      <section class="hero-section" id="top" aria-label="Introduction">
-        <h1 class="sr-only">Jze</h1>
-        <div class="hero-grid">
-          <div class="hero-mark-frame">
+      <!-- Top Navigation Bar (3-Zone Editorial Header) -->
+      <header class="site-header" id="site-header">
+        <div class="header-inner">
+          <button type="button" class="brand-btn" id="home-btn" aria-label="Jze home">
             <img
-              src="bg1.png"
-              alt="Jze signature mark"
-              class="hero-mark-img"
+              src="./assets/brand-logo.webp"
+              alt="Jze"
+              class="brand-logo-img"
+              width="35"
+              height="22"
               decoding="async"
             />
-          </div>
+          </button>
+
+          <nav class="header-nav" aria-label="Primary Navigation">
+            <a href="#work" class="nav-link" data-scroll-target="work">Work</a>
+            <a href="#clients" class="nav-link" data-scroll-target="clients">Clients</a>
+            <a
+              href="https://jze.gumroad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-link"
+              id="shop-btn"
+            >
+              Shop
+            </a>
+          </nav>
+
+          <button type="button" class="nav-cta" id="hire-btn">Hire me</button>
         </div>
+      </header>
 
-        <dl class="metrics-strip" aria-label="Key Statistics">
-          <div class="metric-item">
-            <dt class="metric-value"><span class="metric-number" data-count-target="8">8</span>M<span class="metric-plus">+</span></dt>
-            <dd class="metric-label">Views</dd>
-          </div>
-          <div class="metric-item">
-            <dt class="metric-value"><span class="metric-number" data-count-target="100">100</span><span class="metric-plus">+</span></dt>
-            <dd class="metric-label">Clients</dd>
-          </div>
-          <div class="metric-item">
-            <dt class="metric-value"><span class="metric-number" data-count-target="100">100</span><span class="metric-plus">+</span></dt>
-            <dd class="metric-label">Thumbnails</dd>
-          </div>
-          <div class="metric-item">
-            <dt class="metric-value"><span class="metric-number" data-count-target="8">8</span><span class="metric-plus">+</span></dt>
-            <dd class="metric-label">Months</dd>
-          </div>
-        </dl>
-      </section>
-
-      <!-- Selected Work -->
-      <section class="work-section" id="work" aria-label="Selected Work">
-        <div class="section-bar">
-          <h2 class="section-title">Selected Work</h2>
-          <a
-            href="https://be.net/jzfe"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="section-link"
-          >Behance ↗</a>
-        </div>
-
-        <div class="work-grid" id="work-grid">
-          <button
-            type="button"
-            class="work-plate work-plate--lead"
-            data-lightbox-index="0"
-            data-src="thumbnails/thumb1.jpg"
-            data-title="01"
-            aria-label="Inspect artwork 01"
-          >
-            <img src="thumbnails/thumb1.jpg" alt="Selected artwork 01" class="work-img" decoding="async" referrerpolicy="no-referrer" />
-          </button>
-
-          <button
-            type="button"
-            class="work-plate work-plate--side"
-            data-lightbox-index="1"
-            data-src="thumbnails/thumb2.jpg"
-            data-title="02"
-            aria-label="Inspect artwork 02"
-          >
-            <img src="thumbnails/thumb2.jpg" alt="Selected artwork 02" class="work-img" decoding="async" referrerpolicy="no-referrer" />
-          </button>
-
-          <button
-            type="button"
-            class="work-plate"
-            data-lightbox-index="2"
-            data-src="thumbnails/thumb3.jpg"
-            data-title="03"
-            aria-label="Inspect artwork 03"
-          >
-            <img src="thumbnails/thumb3.jpg" alt="Selected artwork 03" class="work-img" decoding="async" referrerpolicy="no-referrer" />
-          </button>
-
-          <button
-            type="button"
-            class="work-plate"
-            data-lightbox-index="3"
-            data-src="thumbnails/thumb4.jpg"
-            data-title="04"
-            aria-label="Inspect artwork 04"
-          >
-            <img src="thumbnails/thumb4.jpg" alt="Selected artwork 04" class="work-img" decoding="async" referrerpolicy="no-referrer" />
-          </button>
-
-          <button
-            type="button"
-            class="work-plate"
-            data-lightbox-index="4"
-            data-src="thumbnails/thumb5.jpg"
-            data-title="05"
-            aria-label="Inspect artwork 05"
-          >
-            <img src="thumbnails/thumb5.jpg" alt="Selected artwork 05" class="work-img" decoding="async" referrerpolicy="no-referrer" />
-          </button>
-        </div>
-      </section>
-
-      <!-- Creator Clients (3-Grid + Blurred Expandable Window) -->
-      <section class="clients-section" id="clients" aria-label="Clients">
-        <div class="section-bar">
-          <h2 class="section-title">Clients</h2>
-        </div>
-
-        <div class="clients-grid clients-primary-grid">
-          <a href="https://www.youtube.com/@wisp" target="_blank" rel="noopener noreferrer" class="client-card">
-            <div class="client-card-frame">
-              <img src="avatars/wisp.jpg" alt="Wisp" class="client-portrait" />
-              <div class="client-blur-gradient" aria-hidden="true">
-                <img src="avatars/wisp.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                <img src="avatars/wisp.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-              </div>
-              <div class="client-card-info">
-                <span class="client-name">Wisp</span>
-                <span class="client-subs">5.89M subscribers</span>
-              </div>
+      <main class="page-main">
+        <!-- Centered Brand Mark Hero + Metrics Strip -->
+        <section class="hero-section" id="top" aria-label="Introduction">
+          <h1 class="sr-only">Jze</h1>
+          <div class="hero-grid">
+            <div class="hero-mark-frame">
+              <img src="bg1.png" alt="Jze signature mark" class="hero-mark-img" decoding="async" />
+              <span class="hero-mark-shine" aria-hidden="true">
+                <span class="hero-mark-shine-beam"></span>
+              </span>
             </div>
-          </a>
-
-          <a href="https://www.youtube.com/@sharpnessyt" target="_blank" rel="noopener noreferrer" class="client-card" data-tone="light">
-            <div class="client-card-frame">
-              <img src="avatars/sharpnessyt.jpg" alt="Sharpness" class="client-portrait" />
-              <div class="client-blur-gradient" aria-hidden="true">
-                <img src="avatars/sharpnessyt.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                <img src="avatars/sharpnessyt.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-              </div>
-              <div class="client-card-info">
-                <span class="client-name">Sharpness</span>
-                <span class="client-subs">982K subscribers</span>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://www.youtube.com/@reddoons" target="_blank" rel="noopener noreferrer" class="client-card">
-            <div class="client-card-frame">
-              <img src="avatars/reddoons.jpg" alt="Reddoons" class="client-portrait" />
-              <div class="client-blur-gradient" aria-hidden="true">
-                <img src="avatars/reddoons.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                <img src="avatars/reddoons.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-              </div>
-              <div class="client-card-info">
-                <span class="client-name">Reddoons</span>
-                <span class="client-subs">763K subscribers</span>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="clients-window" id="clients-window">
-          <div class="clients-extra-viewport" id="clients-extra-viewport">
-            <div class="clients-grid clients-extra-grid" id="clients-extra-grid">
-              <a href="https://www.youtube.com/@avoma" target="_blank" rel="noopener noreferrer" class="client-card" data-tone="light" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/avoma.jpg" alt="Avoma" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/avoma.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/avoma.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">Avoma</span>
-                    <span class="client-subs">220K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@Beepstv" target="_blank" rel="noopener noreferrer" class="client-card" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/Beepstv.jpg" alt="Beeps" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/Beepstv.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/Beepstv.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">Beeps</span>
-                    <span class="client-subs">62.8K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@icynutella" target="_blank" rel="noopener noreferrer" class="client-card" data-tone="light" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/icynutella.jpg" alt="Icynutella" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/icynutella.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/icynutella.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">Icynutella</span>
-                    <span class="client-subs">49.3K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@icynutella2" target="_blank" rel="noopener noreferrer" class="client-card" data-tone="light" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/icynutella2.jpg" alt="IcyNutella 2" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/icynutella2.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/icynutella2.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">IcyNutella 2</span>
-                    <span class="client-subs">12.8K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://youtube.com/@soyjess_gg" target="_blank" rel="noopener noreferrer" class="client-card" data-tone="light" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/soyjess_gg.jpg" alt="I am MBrayanC" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/soyjess_gg.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/soyjess_gg.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">I am MBrayanC</span>
-                    <span class="client-subs">11.1K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@h0nritv" target="_blank" rel="noopener noreferrer" class="client-card" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/h0nritv.jpg" alt="H0nri" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/h0nritv.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/h0nritv.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">H0nri</span>
-                    <span class="client-subs">3.52K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@deadpoolzain" target="_blank" rel="noopener noreferrer" class="client-card" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/deadpoolzain.jpg" alt="deadpoolzain" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/deadpoolzain.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/deadpoolzain.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">deadpoolzain</span>
-                    <span class="client-subs">2.76K subscribers</span>
-                  </div>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@KremiiiYT" target="_blank" rel="noopener noreferrer" class="client-card" tabindex="-1" aria-hidden="true">
-                <div class="client-card-frame">
-                  <img src="avatars/KremiiiYT.jpg" alt="Kremiii" class="client-portrait" />
-                  <div class="client-blur-gradient" aria-hidden="true">
-                    <img src="avatars/KremiiiYT.jpg" alt="" class="client-portrait-blur client-portrait-blur--soft" />
-                    <img src="avatars/KremiiiYT.jpg" alt="" class="client-portrait-blur client-portrait-blur--deep" />
-                  </div>
-                  <div class="client-card-info">
-                    <span class="client-name">Kremiii</span>
-                    <span class="client-subs">1.06K subscribers</span>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="clients-window-fade" aria-hidden="true"></div>
           </div>
 
-          <div class="clients-toggle-dock">
+          <div class="metrics-block" data-reveal="" aria-label="Key Metrics">
+            <dl class="metrics-strip" aria-label="Key Statistics">
+              <div class="metric-card metric-card--chrome-north">
+                <div class="metric-card-aura" aria-hidden="true"></div>
+                <div class="metric-card-grain" aria-hidden="true"></div>
+                <div class="metric-card-content">
+                  <dt class="metric-value">
+                    <span class="metric-number" data-count-target="8">8</span>M<span class="metric-plus">+</span>
+                  </dt>
+                  <dd class="metric-copy">
+                    <strong class="metric-label">Views</strong>
+                  </dd>
+                </div>
+              </div>
+
+              <div class="metric-card metric-card--chrome-east">
+                <div class="metric-card-aura" aria-hidden="true"></div>
+                <div class="metric-card-grain" aria-hidden="true"></div>
+                <div class="metric-card-content">
+                  <dt class="metric-value">
+                    <span class="metric-number" data-count-target="100">100</span><span class="metric-plus">+</span>
+                  </dt>
+                  <dd class="metric-copy">
+                    <strong class="metric-label">Clients</strong>
+                  </dd>
+                </div>
+              </div>
+
+              <div class="metric-card metric-card--chrome-south">
+                <div class="metric-card-aura" aria-hidden="true"></div>
+                <div class="metric-card-grain" aria-hidden="true"></div>
+                <div class="metric-card-content">
+                  <dt class="metric-value">
+                    <span class="metric-number" data-count-target="100">100</span><span class="metric-plus">+</span>
+                  </dt>
+                  <dd class="metric-copy">
+                    <strong class="metric-label">Thumbnails</strong>
+                  </dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Selected Work (Seamless Circular Cylindrical Media Gallery) -->
+        <section class="work-section" id="work" data-reveal="" aria-label="Selected Work">
+          <div class="work-arc-viewport">
+            <div
+              class="work-arc-stage"
+              id="work-grid"
+              tabindex="0"
+              aria-label="Selected work gallery"
+            ></div>
+          </div>
+        </section>
+
+        <!-- Creator Clients (Seamless Infinite Slideshow) -->
+        <section class="clients-section" id="clients" data-reveal="" aria-label="Clients">
+          <h2 class="sr-only">Clients</h2>
+
+          <div class="clients-rail" id="clients-rail" tabindex="0" aria-label="Featured creator clients">
+            <div class="clients-marquee-track" id="clients-track"></div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact-section" id="contact" data-reveal="" aria-label="Contact">
+          <div class="section-bar">
+            <h2 class="section-title">Contact</h2>
             <button
               type="button"
-              class="clients-expand-btn"
-              id="clients-expand-btn"
+              class="payment-toggle-btn"
+              id="payment-toggle-btn"
               aria-expanded="false"
-              aria-controls="clients-extra-viewport"
+              aria-controls="payment-drawer"
             >
-              <span class="clients-expand-label">Expand</span>
-              <svg class="clients-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+              Payment
             </button>
           </div>
-        </div>
-      </section>
 
-      <!-- Contact -->
-      <section class="contact-section" id="contact" aria-label="Contact">
-        <div class="section-bar">
-          <h2 class="section-title">Contact</h2>
-          <button
-            type="button"
-            class="payment-toggle-btn"
-            id="payment-toggle-btn"
-            aria-expanded="false"
-            aria-controls="payment-drawer"
-          >
-            Payment
-          </button>
-        </div>
+          <div class="contact-row">
+            <div class="contact-statement">
+              <p class="contact-headline">
+                Start a <em class="hero-italic">project.</em>
+              </p>
+            </div>
 
-        <div class="contact-row">
-          <div class="contact-statement">
-            <p class="contact-headline">
-              Start a <em class="hero-italic">project.</em>
-            </p>
+            <button
+              type="button"
+              class="contact-discord-btn"
+              id="contact-discord-btn"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+            >
+              Message on Discord ↗
+            </button>
           </div>
 
-          <a
-            href="https://discord.com/users/1071929676223762452"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-discord-btn"
-            id="contact-discord-btn"
-            aria-label="Message on Discord"
-          >
-            Message on Discord ↗
-          </a>
-        </div>
-
-        <div class="payment-drawer" id="payment-drawer" aria-hidden="true">
-          <div class="payment-drawer-inner">
-            <div class="payment-strip" role="region" aria-label="Accepted payment methods">
-              <img
-                src="./assets/wise-logo.webp"
-                alt="Wise"
-                width="140"
-                height="32"
-                class="payment-logo-img payment-logo-wise"
-                decoding="async"
-              />
-              <img
-                src="./assets/remitly-logo.webp"
-                alt="Remitly"
-                width="134"
-                height="32"
-                class="payment-logo-img payment-logo-remitly"
-                decoding="async"
-              />
+          <div class="payment-drawer" id="payment-drawer" aria-hidden="true">
+            <div class="payment-drawer-inner">
+              <div class="payment-strip" role="region" aria-label="Accepted payment methods">
+                <img
+                  src="./assets/wise-logo.webp"
+                  alt="Wise"
+                  width="140"
+                  height="32"
+                  class="payment-logo-img payment-logo-wise"
+                  decoding="async"
+                />
+                <img
+                  src="./assets/remitly-logo.webp"
+                  alt="Remitly"
+                  width="134"
+                  height="32"
+                  class="payment-logo-img payment-logo-remitly"
+                  decoding="async"
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
 
-    <!-- Minimal Architectural Footer -->
-    <footer class="site-footer" aria-label="Site Footer">
-      <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true">
-        <defs>
-          <linearGradient id="footer-frosted-glass" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#111111" stop-opacity="0.56" />
-            <stop offset="48%" stop-color="#111111" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#111111" stop-opacity="0.48" />
-          </linearGradient>
-          <linearGradient id="footer-frosted-glass-hover" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#111111" stop-opacity="0.78" />
-            <stop offset="48%" stop-color="#111111" stop-opacity="0.34" />
-            <stop offset="100%" stop-color="#111111" stop-opacity="0.70" />
-          </linearGradient>
-          <linearGradient id="footer-shine-beam" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-            <stop offset="38%" stop-color="#ffffff" stop-opacity="0.75" />
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="62%" stop-color="#ffffff" stop-opacity="0.75" />
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-          </linearGradient>
+      <!-- Minimal Architectural Footer -->
+      <footer class="site-footer" data-reveal="" aria-label="Site Footer">
+        <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true">
+          <defs>
+            <linearGradient id="footer-frosted-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#111111" stop-opacity="0.56" />
+              <stop offset="48%" stop-color="#111111" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#111111" stop-opacity="0.48" />
+            </linearGradient>
+            <linearGradient id="footer-frosted-glass-hover" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#111111" stop-opacity="0.78" />
+              <stop offset="48%" stop-color="#111111" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#111111" stop-opacity="0.70" />
+            </linearGradient>
+            <linearGradient id="footer-shine-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.75" />
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
 
-          <g id="glyph-behance">
-            <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
-          </g>
-          <g id="glyph-discord">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-          </g>
-          <g id="glyph-youtube">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </g>
-          <g id="glyph-instagram" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </g>
-          <g id="glyph-linkme" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </g>
+            <g id="glyph-behance">
+              <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+            </g>
+            <g id="glyph-discord">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+            </g>
+            <g id="glyph-youtube">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </g>
+            <g
+              id="glyph-instagram"
+              fill="none"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </g>
+            <g
+              id="glyph-linkme"
+              fill="none"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </g>
 
-          <mask id="mask-behance"><use href="#glyph-behance" fill="#ffffff" /></mask>
-          <mask id="mask-discord"><use href="#glyph-discord" fill="#ffffff" /></mask>
-          <mask id="mask-youtube"><use href="#glyph-youtube" fill="#ffffff" /></mask>
-          <mask id="mask-instagram"><use href="#glyph-instagram" stroke="#ffffff" /></mask>
-          <mask id="mask-linkme"><use href="#glyph-linkme" stroke="#ffffff" /></mask>
-        </defs>
-      </svg>
-      <div class="footer-inner">
-        <span class="footer-copy">&copy; <span id="footer-year">2026</span> Jze</span>
+            <mask id="mask-behance">
+              <use href="#glyph-behance" fill="#ffffff" />
+            </mask>
+            <mask id="mask-discord">
+              <use href="#glyph-discord" fill="#ffffff" />
+            </mask>
+            <mask id="mask-youtube">
+              <use href="#glyph-youtube" fill="#ffffff" />
+            </mask>
+            <mask id="mask-instagram">
+              <use href="#glyph-instagram" stroke="#ffffff" />
+            </mask>
+            <mask id="mask-linkme">
+              <use href="#glyph-linkme" stroke="#ffffff" />
+            </mask>
+          </defs>
+        </svg>
 
-        <nav class="footer-links" aria-label="Social and portfolio links">
-          <a href="https://be.net/jzfe" target="_blank" rel="noopener noreferrer" class="footer-link footer-icon-link footer-icon-link--fill" aria-label="Behance" title="Behance">
-            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#glyph-behance" class="footer-glyph" />
-              <g mask="url(#mask-behance)">
-                <rect class="footer-shine-bar" x="-14" y="-6" width="14" height="36" fill="url(#footer-shine-beam)" />
-              </g>
-            </svg>
-          </a>
-          <a href="https://discord.com/users/1071929676223762452" target="_blank" rel="noopener noreferrer" class="footer-link footer-icon-link footer-icon-link--fill" aria-label="Discord" title="Discord">
-            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#glyph-discord" class="footer-glyph" />
-              <g mask="url(#mask-discord)">
-                <rect class="footer-shine-bar" x="-14" y="-6" width="14" height="36" fill="url(#footer-shine-beam)" />
-              </g>
-            </svg>
-          </a>
-          <a href="https://www.youtube.com/@jzfeu" target="_blank" rel="noopener noreferrer" class="footer-link footer-icon-link footer-icon-link--fill" aria-label="YouTube" title="YouTube">
-            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#glyph-youtube" class="footer-glyph" />
-              <g mask="url(#mask-youtube)">
-                <rect class="footer-shine-bar" x="-14" y="-6" width="14" height="36" fill="url(#footer-shine-beam)" />
-              </g>
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/jzfeu" target="_blank" rel="noopener noreferrer" class="footer-link footer-icon-link footer-icon-link--stroke" aria-label="Instagram" title="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#glyph-instagram" class="footer-glyph" />
-              <g mask="url(#mask-instagram)">
-                <rect class="footer-shine-bar" x="-14" y="-6" width="14" height="36" fill="url(#footer-shine-beam)" />
-              </g>
-            </svg>
-          </a>
-          <a href="https://link.me/jze" target="_blank" rel="noopener noreferrer" class="footer-link footer-icon-link footer-icon-link--stroke" aria-label="Link.me" title="Link.me">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#glyph-linkme" class="footer-glyph" />
-              <g mask="url(#mask-linkme)">
-                <rect class="footer-shine-bar" x="-14" y="-6" width="14" height="36" fill="url(#footer-shine-beam)" />
-              </g>
-            </svg>
-          </a>
-        </nav>
-      </div>
-    </footer>
-
-    <!-- Windowed Frosted-Glass Artwork Slider -->
-    <dialog class="lightbox-dialog" id="work-lightbox" aria-label="Artwork viewer">
-      <div class="lightbox-shell" id="lightbox-shell">
-        <div class="lightbox-window" id="lightbox-window">
-          <div class="lightbox-topbar">
+        <div class="footer-inner">
+          <nav class="footer-links" aria-label="Social and portfolio links">
             <a
               href="https://be.net/jzfe"
               target="_blank"
               rel="noopener noreferrer"
-              class="lightbox-icon-btn"
+              class="footer-link footer-icon-link footer-icon-link--fill"
               aria-label="Behance"
               title="Behance"
             >
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-behance" class="footer-glyph" />
+                <g mask="url(#mask-behance)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://discord.com/users/1071929676223762452"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--fill"
+              aria-label="Discord"
+              title="Discord"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-discord" class="footer-glyph" />
+                <g mask="url(#mask-discord)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@jzfeu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--fill"
+              aria-label="YouTube"
+              title="YouTube"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-youtube" class="footer-glyph" />
+                <g mask="url(#mask-youtube)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/jzfeu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--stroke"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-instagram" class="footer-glyph" />
+                <g mask="url(#mask-instagram)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://link.me/jze"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--stroke"
+              aria-label="Link.me"
+              title="Link.me"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-linkme" class="footer-glyph" />
+                <g mask="url(#mask-linkme)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+          </nav>
+
+          <span class="footer-copy">&copy; <span id="footer-year">2026</span> Jze</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Selected Work Canvas Lightbox -->
+    <div
+      class="work-canvas-lightbox"
+      id="work-canvas-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Artwork preview"
+      hidden
+    >
+      <div class="work-canvas-lightbox-frame" id="work-lightbox-frame">
+        <img
+          alt="Selected artwork"
+          class="work-canvas-lightbox-img"
+          id="work-lightbox-img"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          draggable="false"
+        />
+      </div>
+    </div>
+
+    <!-- Discreet Bottom-Center Sticky CTA -->
+    <button
+      type="button"
+      id="sticky-discord-btn"
+      class="sticky-cta-btn"
+      aria-label="Message on Discord"
+      title="Message on Discord"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <span class="sticky-cta-sheen" aria-hidden="true"></span>
+      <svg
+        class="sticky-cta-icon"
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M21.45 2.55a1.15 1.15 0 0 1 .29 1.24l-6.48 16.92a1.15 1.15 0 0 1-2.12.08l-3.04-6.71a.85.85 0 0 0-.39-.39L3.0 10.65a1.15 1.15 0 0 1 .08-2.12L20 2.05a1.15 1.15 0 0 1 1.45.5Zm-2.85 2.08-8.18 8.18.92.42 7.26-8.6Z"
+        />
+      </svg>
+    </button>
+
+    <!-- Commission Inquiry Window -->
+    <div
+      class="inquiry-overlay"
+      id="commission-inquiry-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inquiry-title"
+      hidden
+    >
+      <div class="inquiry-shell" id="inquiry-shell">
+        <div class="inquiry-window">
+          <div class="inquiry-topbar">
+            <a
+              href="https://discord.com/users/1071929676223762452"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inquiry-icon-btn"
+              aria-label="Open Jze on Discord"
+              title="Open Discord"
+            >
               <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#glyph-behance" fill="currentColor" />
+                <use href="#glyph-discord" fill="currentColor" />
               </svg>
             </a>
 
+            <span class="inquiry-topbar-kicker">Jze Commission Inquiry</span>
+
             <button
               type="button"
-              class="lightbox-icon-btn"
-              id="lightbox-close-btn"
-              aria-label="Close viewer"
+              class="inquiry-icon-btn"
+              id="inquiry-close-btn"
+              aria-label="Close commission inquiry"
               title="Close"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
           </div>
 
-          <div class="lightbox-stage">
-            <button
-              type="button"
-              class="lightbox-nav-btn lightbox-nav-btn--prev"
-              id="lightbox-prev-btn"
-              aria-label="Previous artwork"
-              title="Previous"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
+          <div class="inquiry-header">
+            <h2 id="inquiry-title" class="inquiry-headline">
+              Commission <em class="hero-italic">inquiry.</em>
+            </h2>
+            <p class="inquiry-subtitle">
+              Select a package or monthly retainer, outline your video concept, and attach visual references.
+            </p>
+          </div>
 
-            <div class="lightbox-viewport" id="lightbox-viewport">
-              <div class="lightbox-track" id="lightbox-track">
-                <div class="lightbox-slide" data-slide-index="0">
-                  <img src="thumbnails/thumb1.jpg" alt="Selected artwork 01" class="lightbox-slide-img" decoding="async" referrerpolicy="no-referrer" />
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <fieldset class="inquiry-group">
+              <legend class="inquiry-label">Package or Retainer</legend>
+              <div class="inquiry-packages" id="inquiry-packages">
+                <span class="inquiry-pkg-indicator" id="inquiry-pkg-indicator" aria-hidden="true" hidden></span>
+
+                <button type="button" class="inquiry-pkg-card is-selected" data-pkg-id="single" aria-pressed="true">
+                  <span class="inquiry-pkg-content">
+                    <span class="inquiry-pkg-head">
+                      <span class="inquiry-pkg-title">Single Thumbnail</span>
+                      <span class="inquiry-pkg-price">$35+</span>
+                    </span>
+                    <span class="inquiry-pkg-sub">24–48h delivery · 2 revisions included</span>
+                  </span>
+                </button>
+
+                <button type="button" class="inquiry-pkg-card" data-pkg-id="bundle" aria-pressed="false">
+                  <span class="inquiry-pkg-content">
+                    <span class="inquiry-pkg-head">
+                      <span class="inquiry-pkg-title">Multi Thumbnail</span>
+                      <span class="inquiry-pkg-price" id="bundle-pkg-price">$120+</span>
+                    </span>
+                    <span class="inquiry-pkg-sub" id="bundle-pkg-sub">4 thumbnails · Priority queue · A/B concepts</span>
+                  </span>
+                </button>
+
+                <button type="button" class="inquiry-pkg-card" data-pkg-id="retainer" aria-pressed="false">
+                  <span class="inquiry-pkg-content">
+                    <span class="inquiry-pkg-head">
+                      <span class="inquiry-pkg-title">Long-Term Retainer</span>
+                      <span class="inquiry-pkg-price">Monthly</span>
+                    </span>
+                    <span class="inquiry-pkg-sub">Dedicated slots · Consistent channel branding</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="inquiry-package-drawers">
+                <div class="inquiry-bundle-drawer" id="inquiry-bundle-drawer" aria-hidden="true">
+                  <div class="inquiry-cadence-drawer-inner">
+                    <div class="inquiry-bundle-row" role="group" aria-label="Number of thumbnails">
+                      <div class="inquiry-bundle-head">
+                        <span class="inquiry-cadence-label">How many thumbnails?</span>
+                        <span class="inquiry-bundle-readout" id="inquiry-bundle-readout" data-testid="bundle-count-readout">
+                          4 thumbnails
+                        </span>
+                      </div>
+                      <div class="inquiry-bundle-options" id="inquiry-bundle-options">
+                        <span class="inquiry-bundle-indicator" id="inquiry-bundle-indicator" aria-hidden="true" hidden></span>
+                        <button type="button" tabindex="-1" class="inquiry-bundle-btn" data-bundle-count="2" aria-label="2 thumbnails" aria-pressed="false"><span class="inquiry-cadence-text">2</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-bundle-btn" data-bundle-count="3" aria-label="3 thumbnails" aria-pressed="false"><span class="inquiry-cadence-text">3</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-bundle-btn is-selected" data-bundle-count="4" aria-label="4 thumbnails" aria-pressed="true"><span class="inquiry-cadence-text">4</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-bundle-btn" data-bundle-count="5" aria-label="5 thumbnails" aria-pressed="false"><span class="inquiry-cadence-text">5</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-bundle-btn" data-bundle-count="6" aria-label="6 thumbnails" aria-pressed="false"><span class="inquiry-cadence-text">6</span></button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="lightbox-slide" data-slide-index="1">
-                  <img src="thumbnails/thumb2.jpg" alt="Selected artwork 02" class="lightbox-slide-img" decoding="async" referrerpolicy="no-referrer" />
+
+                <div class="inquiry-cadence-drawer" id="inquiry-cadence-drawer" aria-hidden="true">
+                  <div class="inquiry-cadence-drawer-inner">
+                    <div class="inquiry-cadence-row" role="group" aria-label="Retainer cadence">
+                      <span class="inquiry-cadence-label">Upload cadence</span>
+                      <div class="inquiry-cadence-options" id="inquiry-cadence-options">
+                        <span class="inquiry-cadence-indicator" id="inquiry-cadence-indicator" aria-hidden="true" hidden></span>
+                        <button type="button" tabindex="-1" class="inquiry-cadence-btn is-selected" data-cadence="Weekly (4 thumbnails / mo)" aria-pressed="true"><span class="inquiry-cadence-text">Weekly (4 thumbnails / mo)</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-cadence-btn" data-cadence="Twice Weekly (8 thumbnails / mo)" aria-pressed="false"><span class="inquiry-cadence-text">Twice Weekly (8 thumbnails / mo)</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-cadence-btn" data-cadence="Full Channel (12+ thumbnails / mo)" aria-pressed="false"><span class="inquiry-cadence-text">Full Channel (12+ thumbnails / mo)</span></button>
+                        <button type="button" tabindex="-1" class="inquiry-cadence-btn" data-cadence="Custom" aria-pressed="false"><span class="inquiry-cadence-text">Custom</span></button>
+                      </div>
+
+                      <div class="inquiry-custom-cadence-drawer" id="inquiry-custom-cadence-drawer" aria-hidden="true">
+                        <div class="inquiry-custom-cadence-inner">
+                          <label for="inquiry-custom-cadence-input" class="sr-only">Custom upload cadence</label>
+                          <input
+                            id="inquiry-custom-cadence-input"
+                            type="text"
+                            tabindex="-1"
+                            class="inquiry-input"
+                            placeholder="e.g. 6 thumbnails / mo + 2 Shorts"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="lightbox-slide" data-slide-index="2">
-                  <img src="thumbnails/thumb3.jpg" alt="Selected artwork 03" class="lightbox-slide-img" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+            </fieldset>
+
+            <!-- Fluid Spring Pointer-Tracked Budget Slider -->
+            <div class="inquiry-group inquiry-slider-box" id="inquiry-slider-box">
+              <div class="inquiry-slider-head">
+                <span id="inquiry-budget-label" class="inquiry-label">Estimated Budget</span>
+                <output class="inquiry-budget-readout" id="inquiry-budget-readout" data-testid="budget-readout">$50</output>
+              </div>
+
+              <div
+                id="inquiry-budget-slider"
+                role="slider"
+                tabindex="0"
+                class="inquiry-fluid-slider"
+                data-testid="budget-slider"
+                aria-labelledby="inquiry-budget-label"
+                aria-valuemin="35"
+                aria-valuemax="250"
+                aria-valuenow="50"
+                aria-valuetext="$50"
+              >
+                <div class="inquiry-range-track" aria-hidden="true">
+                  <div class="inquiry-range-fill" id="inquiry-range-fill" style="width: 7%"></div>
                 </div>
-                <div class="lightbox-slide" data-slide-index="3">
-                  <img src="thumbnails/thumb4.jpg" alt="Selected artwork 04" class="lightbox-slide-img" decoding="async" referrerpolicy="no-referrer" />
+                <div class="inquiry-range-thumb" id="inquiry-range-thumb" aria-hidden="true" style="left: 7%"></div>
+              </div>
+
+              <div class="inquiry-slider-scale" aria-hidden="true">
+                <span id="inquiry-budget-min-label">$35</span>
+                <span id="inquiry-budget-max-label">$250+</span>
+              </div>
+            </div>
+
+            <!-- Payment Method & Upfront Schedule -->
+            <div class="inquiry-payment-grid">
+              <div class="inquiry-field">
+                <span class="inquiry-label">Payment Method</span>
+                <div class="inquiry-segment-track" id="inquiry-payment-method-track" role="group" aria-label="Payment method">
+                  <span class="inquiry-segment-indicator" id="inquiry-payment-method-indicator" aria-hidden="true"></span>
+                  <button type="button" class="inquiry-segment-btn is-selected" data-payment-method="Wise" aria-pressed="true">
+                    <span class="inquiry-segment-text">Wise</span>
+                  </button>
+                  <button type="button" class="inquiry-segment-btn" data-payment-method="Remitly" aria-pressed="false">
+                    <span class="inquiry-segment-text">Remitly</span>
+                  </button>
                 </div>
-                <div class="lightbox-slide" data-slide-index="4">
-                  <img src="thumbnails/thumb5.jpg" alt="Selected artwork 05" class="lightbox-slide-img" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+
+              <div class="inquiry-field">
+                <span class="inquiry-label">Payment Schedule</span>
+                <div class="inquiry-segment-track" id="inquiry-payment-terms-track" role="group" aria-label="Payment schedule">
+                  <span class="inquiry-segment-indicator" id="inquiry-payment-terms-indicator" aria-hidden="true"></span>
+                  <button type="button" class="inquiry-segment-btn is-selected" data-payment-terms="Full Upfront" aria-pressed="true">
+                    <span class="inquiry-segment-text">Full Upfront</span>
+                  </button>
+                  <button type="button" class="inquiry-segment-btn" data-payment-terms="50% Upfront" aria-pressed="false">
+                    <span class="inquiry-segment-text">50% Upfront</span>
+                  </button>
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
-              class="lightbox-nav-btn lightbox-nav-btn--next"
-              id="lightbox-next-btn"
-              aria-label="Next artwork"
-              title="Next"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-          </div>
+            <!-- Channel & Turnaround -->
+            <div class="inquiry-grid-2">
+              <div class="inquiry-field">
+                <label for="inquiry-channel-input" class="inquiry-label">
+                  Channel Name or YouTube URL <span class="inquiry-req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="inquiry-channel-input"
+                  type="text"
+                  class="inquiry-input"
+                  placeholder="e.g. @Wisp or youtube.com/@channel"
+                  aria-invalid="false"
+                />
+                <span class="inquiry-error" id="inquiry-channel-error" hidden></span>
+              </div>
 
-          <div class="lightbox-dots" id="lightbox-dots" role="tablist" aria-label="Artwork slides">
-            <button type="button" class="lightbox-dot is-active" data-slide-index="0" aria-label="Show artwork 1" aria-selected="true"></button>
-            <button type="button" class="lightbox-dot" data-slide-index="1" aria-label="Show artwork 2" aria-selected="false"></button>
-            <button type="button" class="lightbox-dot" data-slide-index="2" aria-label="Show artwork 3" aria-selected="false"></button>
-            <button type="button" class="lightbox-dot" data-slide-index="3" aria-label="Show artwork 4" aria-selected="false"></button>
-            <button type="button" class="lightbox-dot" data-slide-index="4" aria-label="Show artwork 5" aria-selected="false"></button>
-          </div>
+              <div class="inquiry-field">
+                <span id="inquiry-turnaround-label" class="inquiry-label">Turnaround</span>
+                <div class="inquiry-dropdown" id="inquiry-turnaround-wrap">
+                  <button
+                    id="inquiry-turnaround-trigger"
+                    type="button"
+                    class="inquiry-dropdown-trigger"
+                    role="combobox"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="inquiry-turnaround-listbox"
+                    aria-labelledby="inquiry-turnaround-label"
+                  >
+                    <span class="inquiry-dropdown-value" id="inquiry-turnaround-value">Standard (24–48h)</span>
+                    <svg
+                      class="inquiry-dropdown-chevron"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+
+                  <div
+                    id="inquiry-turnaround-listbox"
+                    role="listbox"
+                    aria-labelledby="inquiry-turnaround-label"
+                    aria-hidden="true"
+                    class="inquiry-dropdown-menu"
+                  >
+                    <button type="button" role="option" aria-selected="true" tabindex="-1" class="inquiry-dropdown-option is-selected" data-turnaround-choice="Standard (24–48h)">
+                      <span class="inquiry-dropdown-option-label">Standard (24–48h)</span>
+                      <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    </button>
+                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Rush (Under 24h)">
+                      <span class="inquiry-dropdown-option-label">Rush (Under 24h)</span>
+                      <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="20 6 9 17 4 12" /></svg>
+                    </button>
+                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Flexible / Ongoing">
+                      <span class="inquiry-dropdown-option-label">Flexible / Ongoing</span>
+                      <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="20 6 9 17 4 12" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inquiry-field">
+              <label for="inquiry-video-title-input" class="inquiry-label">
+                Video Title / Working Hook <span class="inquiry-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inquiry-video-title-input"
+                type="text"
+                class="inquiry-input"
+                placeholder="e.g. 100 Days Surviving Inside a Frozen Fortress"
+                aria-invalid="false"
+              />
+              <span class="inquiry-error" id="inquiry-video-title-error" hidden></span>
+            </div>
+
+            <div class="inquiry-field">
+              <label for="inquiry-description-input" class="inquiry-label">
+                What is the video about? <span class="inquiry-req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="inquiry-description-input"
+                rows="3"
+                class="inquiry-input inquiry-textarea"
+                placeholder="Describe the focal subject, emotion, text angle, or scene direction..."
+                aria-invalid="false"
+              ></textarea>
+              <span class="inquiry-error" id="inquiry-description-error" hidden></span>
+            </div>
+
+            <!-- Reference Images -->
+            <div class="inquiry-field">
+              <label for="inquiry-file-upload" class="inquiry-label">
+                Reference Images (Optional, up to 6)
+              </label>
+              <div class="inquiry-dropzone" id="inquiry-dropzone">
+                <input
+                  id="inquiry-file-upload"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  class="sr-only"
+                />
+                <div class="inquiry-dropzone-copy">
+                  <span class="inquiry-dropzone-title">Drop, browse, or paste (Ctrl+V) reference images</span>
+                  <span class="inquiry-dropzone-sub">
+                    Uploaded automatically when hosted or kept ready to attach directly inside Discord
+                  </span>
+                </div>
+                <button type="button" class="inquiry-upload-btn" id="inquiry-browse-btn">Browse files</button>
+              </div>
+              <div class="inquiry-attachments" id="inquiry-attachments" aria-label="Attached references" hidden></div>
+            </div>
+
+            <!-- Minecraft Skin Attachment -->
+            <div class="inquiry-field">
+              <div class="inquiry-skin-card">
+                <div class="inquiry-skin-top">
+                  <label for="inquiry-mc-username-input" class="inquiry-label" id="inquiry-mc-label">
+                    Minecraft Skin (Optional)
+                  </label>
+                  <div class="inquiry-skin-tabs" role="tablist" aria-label="Minecraft skin input mode">
+                    <span class="inquiry-skin-tab-indicator" id="inquiry-skin-tab-indicator" aria-hidden="true"></span>
+                    <button type="button" role="tab" aria-selected="true" class="inquiry-skin-tab is-selected" data-mc-tab="username">
+                      Username
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" class="inquiry-skin-tab" data-mc-tab="upload">
+                      Upload .png
+                    </button>
+                  </div>
+                </div>
+
+                <div class="inquiry-skin-row" id="inquiry-mc-row-username">
+                  <input
+                    id="inquiry-mc-username-input"
+                    type="text"
+                    class="inquiry-input"
+                    placeholder="Minecraft Java username (e.g. Wisp)"
+                    maxlength="16"
+                  />
+                  <div class="inquiry-skin-preview" id="inquiry-mc-preview" data-testid="mc-skin-preview" hidden>
+                    <img id="inquiry-mc-avatar" alt="Minecraft skin preview" class="inquiry-skin-avatar" width="28" height="28" hidden />
+                    <div class="inquiry-skin-preview-meta">
+                      <span class="inquiry-skin-preview-name" id="inquiry-mc-preview-name"></span>
+                      <span class="inquiry-skin-preview-state" id="inquiry-mc-preview-state"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="inquiry-skin-row" id="inquiry-mc-row-upload" hidden>
+                  <input id="inquiry-mc-skin-upload" type="file" accept="image/png,image/*" class="sr-only" />
+                  <button type="button" class="inquiry-upload-btn" id="inquiry-mc-upload-btn">Upload skin .png</button>
+                  <div class="inquiry-attachment-chip" id="inquiry-mc-upload-chip" hidden>
+                    <img id="inquiry-mc-upload-img" alt="Uploaded skin" class="inquiry-skin-avatar" width="28" height="28" />
+                    <div class="inquiry-attachment-meta">
+                      <span class="inquiry-attachment-name" id="inquiry-mc-upload-name"></span>
+                      <span class="inquiry-attachment-size" id="inquiry-mc-upload-state"></span>
+                    </div>
+                    <button type="button" class="inquiry-attachment-remove" id="inquiry-mc-upload-remove" aria-label="Remove uploaded skin">✕</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite" hidden></p>
+
+            <div class="inquiry-field" id="inquiry-fallback-wrap" hidden>
+              <label for="inquiry-fallback-brief" class="inquiry-label">Formatted Brief (Ready to Copy)</label>
+              <textarea
+                id="inquiry-fallback-brief"
+                readonly
+                rows="6"
+                class="inquiry-input inquiry-textarea inquiry-brief-fallback"
+              ></textarea>
+            </div>
+
+            <div class="inquiry-footer">
+              <button type="button" class="inquiry-secondary-btn" id="inquiry-copy-btn">
+                Copy Inquiry Brief
+              </button>
+
+              <a
+                href="https://discord.com/users/1071929676223762452"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-discord-btn inquiry-primary-btn"
+                id="inquiry-send-discord-btn"
+              >
+                Send on Discord ↗
+              </a>
+            </div>
+          </form>
         </div>
       </div>
-    </dialog>
+    </div>
 
     <script src="./config.js"></script>
     <script src="./script.js"></script>
