@@ -21,12 +21,10 @@
     { src: 'thumbnails/thumb4.jpg', alt: 'Selected artwork 04', title: '04' },
     { src: 'thumbnails/thumb5.jpg', alt: 'Selected artwork 05', title: '05' },
     { src: 'thumbnails/thumb6.jpg', alt: 'Selected artwork 06', title: '06' },
-    { src: 'thumbnails/thumb7.jpg', alt: 'Selected artwork 07', title: '07' },
     { src: 'thumbnails/thumb8.jpg', alt: 'Selected artwork 08', title: '08' },
     { src: 'thumbnails/thumb9.jpg', alt: 'Selected artwork 09', title: '09' },
     { src: 'thumbnails/thumb10.jpg', alt: 'Selected artwork 10', title: '10' },
     { src: 'thumbnails/thumb11.jpg', alt: 'Selected artwork 11', title: '11' },
-    { src: 'thumbnails/thumb12.jpg', alt: 'Selected artwork 12', title: '12' },
   ];
 
   const FALLBACK_EDIT_VIDEOS = [
