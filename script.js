@@ -15,9 +15,9 @@
     /^(?:file\.garden|kappalol\.com|kappa\.lol|i\.imgur\.com|cdn\.discordapp\.com|media\.discordapp\.net)\//i;
 
   const FALLBACK_WORK_ITEMS = [
-    { src: 'thumbnails/thumb1.jpg', alt: 'Selected artwork 01', title: '01' },
-    { src: 'thumbnails/thumb2.jpg', alt: 'Selected artwork 02', title: '02' },
-    { src: 'thumbnails/thumb3.jpg', alt: 'Selected artwork 03', title: '03' },
+    { src: 'thumbnails/thumb2.jpg', alt: 'Selected artwork 01', title: '01' },
+    { src: 'thumbnails/thumb3.jpg', alt: 'Selected artwork 02', title: '02' },
+    { src: 'thumbnails/thumb1.jpg', alt: 'Selected artwork 03', title: '03' },
     { src: 'thumbnails/thumb4.jpg', alt: 'Selected artwork 04', title: '04' },
     { src: 'thumbnails/thumb5.jpg', alt: 'Selected artwork 05', title: '05' },
     { src: 'thumbnails/thumb6.jpg', alt: 'Selected artwork 06', title: '06' },
@@ -27,6 +27,89 @@
     { src: 'thumbnails/thumb10.jpg', alt: 'Selected artwork 10', title: '10' },
     { src: 'thumbnails/thumb11.jpg', alt: 'Selected artwork 11', title: '11' },
     { src: 'thumbnails/thumb12.jpg', alt: 'Selected artwork 12', title: '12' },
+  ];
+
+  const FALLBACK_EDIT_VIDEOS = [
+    {
+      id: 'edit-1zqth0lnwkg',
+      url: 'https://youtu.be/1zQTh0lnWKg',
+      title: 'The H0nri 3k Pack',
+      creator: 'H0nri',
+      category: 'montage',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'The H0nri 3k Pack — Minecraft pack release & montage edit.',
+    },
+    {
+      id: 'edit-g-faghmmcfm',
+      url: 'https://youtu.be/G-FagHMMcfM',
+      title: 'H0nri 2k Pack Release.',
+      creator: 'H0nri',
+      category: 'montage',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'H0nri 2k Pack Release — Minecraft pack release & montage edit.',
+    },
+    {
+      id: 'edit-b0pv3vhc4ga',
+      url: 'https://youtu.be/B0pv3vhc4GA',
+      title: 'Hive MACHO Pack Folder',
+      creator: 'jze',
+      category: 'long-form',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'Hive MACHO Pack Folder — YouTube showcase edit.',
+    },
+    {
+      id: 'edit-z5geimqfssg',
+      url: 'https://youtu.be/z5geIMQfSsg',
+      title: 'Hive FINEST Pack Folder',
+      creator: 'jze',
+      category: 'motion',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'Hive FINEST Pack Folder — YouTube showcase & motion edit.',
+    },
+    {
+      id: 'edit-du0ltq63480',
+      url: 'https://youtu.be/Du0LtQ63480',
+      title: 'MT3',
+      creator: 'timeski',
+      category: 'montage',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'MT3 — Montage edit for timeski.',
+    },
+    {
+      id: 'edit-0fcnuwkituk',
+      url: 'https://youtu.be/0fcNuWkITuk',
+      title: 'Ultimate Jz',
+      creator: 'jze',
+      category: 'advertising',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'Ultimate Jz — Featured pack release & channel trailer edit.',
+    },
+    {
+      id: 'edit-wvwupi3zo0k',
+      url: 'https://youtu.be/WVWUPI3Zo0k',
+      title: 'Hive A-TIER Pack Folder',
+      creator: 'jze',
+      category: 'long-form',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'Hive A-TIER Pack Folder — YouTube showcase edit.',
+    },
+    {
+      id: 'edit-w5xpk_uyf5y',
+      url: 'https://youtu.be/w5xPk_uYf5Y',
+      title: 'Hive ABSOLUTELY NO CAP Pack Folder (10+)',
+      creator: 'jze',
+      category: 'advertising',
+      platform: 'YouTube',
+      aspectRatio: '16:9',
+      caption: 'Hive ABSOLUTELY NO CAP Pack Folder (10+) — YouTube showcase edit.',
+    },
   ];
 
   const CLIENT_PROFILE_ITEMS = [
@@ -198,6 +281,55 @@
     { value: 'Flexible / Staggered', label: 'Flexible / Staggered', rushFee: 0 },
   ];
   const TURNAROUND_CHOICES = SINGLE_TURNAROUND_OPTIONS.map((o) => o.value);
+  const EDITS_BUDGET_MAX = 5000;
+  const EDITS_RUSH_FEE = 20;
+  const EDITS_SLIDER_CURVE_EXPONENT = 2.2;
+  const EDIT_FORMAT_OPTIONS = [
+    {
+      id: 'Long-Form',
+      minBudget: 120,
+      defaultBudget: 200,
+      maxBudget: EDITS_BUDGET_MAX,
+      turnarounds: [
+        { value: 'Standard (5–7 days)', label: 'Standard (5–7 days)', rushFee: 0 },
+        { value: 'Rush (Up to 48h · +$20)', label: 'Rush (Up to 48h · +$20)', rushFee: EDITS_RUSH_FEE },
+        { value: 'Flexible / No rush', label: 'Flexible / No rush', rushFee: 0 },
+      ],
+    },
+    {
+      id: 'Short-Form',
+      minBudget: 35,
+      defaultBudget: 55,
+      maxBudget: EDITS_BUDGET_MAX,
+      turnarounds: [
+        { value: 'Standard (48h)', label: 'Standard (48h)', rushFee: 0 },
+        { value: 'Rush (Under 24h · +$20)', label: 'Rush (Under 24h · +$20)', rushFee: EDITS_RUSH_FEE },
+        { value: 'Flexible / No rush', label: 'Flexible / No rush', rushFee: 0 },
+      ],
+    },
+    {
+      id: 'Montage',
+      minBudget: 50,
+      defaultBudget: 85,
+      maxBudget: EDITS_BUDGET_MAX,
+      turnarounds: [
+        { value: 'Standard (3 days)', label: 'Standard (3 days)', rushFee: 0 },
+        { value: 'Rush (Up to 48h · +$20)', label: 'Rush (Up to 48h · +$20)', rushFee: EDITS_RUSH_FEE },
+        { value: 'Flexible / No rush', label: 'Flexible / No rush', rushFee: 0 },
+      ],
+    },
+    {
+      id: 'Other',
+      minBudget: 75,
+      defaultBudget: 125,
+      maxBudget: EDITS_BUDGET_MAX,
+      turnarounds: [
+        { value: 'Standard (3–5 days)', label: 'Standard (3–5 days)', rushFee: 0 },
+        { value: 'Rush (Up to 48h · +$20)', label: 'Rush (Up to 48h · +$20)', rushFee: EDITS_RUSH_FEE },
+        { value: 'Flexible / No rush', label: 'Flexible / No rush', rushFee: 0 },
+      ],
+    },
+  ];
   const PAYMENT_METHODS = ['Wise', 'Remitly'];
   const PAYMENT_TERMS = ['Full Upfront', '50% Upfront'];
 
@@ -209,6 +341,29 @@
 
   function getTurnaroundRushFee(packageId, turnaround) {
     const opts = getTurnaroundOptionsForPackage(packageId);
+    const match = opts.find((o) => o.value === turnaround);
+    return match ? match.rushFee : 0;
+  }
+
+  function resolveEditFormatId(editFormat) {
+    const raw = (editFormat || '').trim().toLowerCase();
+    if (!raw || raw === 'long-form') return 'Long-Form';
+    if (raw === 'short-form') return 'Short-Form';
+    if (raw === 'montage') return 'Montage';
+    return 'Other';
+  }
+
+  function getEditFormatOption(editFormat) {
+    const id = resolveEditFormatId(editFormat);
+    return EDIT_FORMAT_OPTIONS.find((opt) => opt.id === id) || EDIT_FORMAT_OPTIONS[0];
+  }
+
+  function getEditTurnaroundOptions(editFormat) {
+    return getEditFormatOption(editFormat).turnarounds;
+  }
+
+  function getEditTurnaroundRushFee(editFormat, turnaround) {
+    const opts = getEditTurnaroundOptions(editFormat);
     const match = opts.find((o) => o.value === turnaround);
     return match ? match.rushFee : 0;
   }
@@ -539,9 +694,366 @@
     return isTrustedHostedImageUrl(candidate) ? candidate : null;
   }
 
+  /* ==========================================================================
+     Video Edits Gallery Pure Helpers (Multi-Platform + Original Resolution)
+     ========================================================================== */
+  const EDIT_VIDEO_CATEGORIES = [
+    { id: 'all', label: 'All' },
+    { id: 'long-form', label: 'Long-Form' },
+    { id: 'short-form', label: 'Short-Form' },
+    { id: 'montage', label: 'Montage' },
+    { id: 'motion', label: 'Motion' },
+    { id: 'advertising', label: 'Advertising' },
+  ];
+
+  function normalizeEditCategory(raw) {
+    const val = String(raw || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[_\s]+/g, '-');
+    if (!val) return 'long-form';
+    if (val === 'all') return 'all';
+    if (
+      val === 'short' ||
+      val === 'shorts' ||
+      val === 'short-form' ||
+      val === 'shortform' ||
+      val === 'reel' ||
+      val === 'reels' ||
+      val === 'tiktok'
+    ) {
+      return 'short-form';
+    }
+    if (val === 'long' || val === 'longform' || val === 'long-form' || val === '100-days' || val === 'smp') {
+      return 'long-form';
+    }
+    if (val === 'montage' || val === 'pvp' || val === 'bedwars' || val === 'sync') {
+      return 'montage';
+    }
+    if (val === 'motion' || val === 'motion-graphics' || val === 'mograph' || val === 'vfx' || val === '3d') {
+      return 'motion';
+    }
+    if (
+      val === 'advertising' ||
+      val === 'ad' ||
+      val === 'ads' ||
+      val === 'promo' ||
+      val === 'commercial' ||
+      val === 'trailer'
+    ) {
+      return 'advertising';
+    }
+    return 'long-form';
+  }
+
+  function getEditCategoryLabel(categoryId) {
+    const norm = normalizeEditCategory(categoryId);
+    const match = EDIT_VIDEO_CATEGORIES.find((c) => c.id === norm);
+    return match ? match.label : 'Long-Form';
+  }
+
+  function clampVideoAspectRatio(ratio) {
+    if (!Number.isFinite(ratio) || ratio <= 0) return null;
+    return Math.max(0.4, Math.min(3.0, Number(ratio.toFixed(4))));
+  }
+
+  function parseAspectRatioValue(input) {
+    if (typeof input === 'number') {
+      return clampVideoAspectRatio(input);
+    }
+    if (input && typeof input === 'object') {
+      const w = Number(input.width || input.w);
+      const h = Number(input.height || input.h);
+      if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
+        return clampVideoAspectRatio(w / h);
+      }
+      return null;
+    }
+    const str = String(input || '').trim();
+    if (!str) return null;
+    const pairMatch = /^(\d+(?:\.\d+)?)\s*[:/xX×]\s*(\d+(?:\.\d+)?)$/.exec(str);
+    if (pairMatch) {
+      const w = Number(pairMatch[1]);
+      const h = Number(pairMatch[2]);
+      if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
+        return clampVideoAspectRatio(w / h);
+      }
+      return null;
+    }
+    const numeric = Number(str);
+    return Number.isFinite(numeric) && numeric > 0 ? clampVideoAspectRatio(numeric) : null;
+  }
+
+  function formatAspectRatioLabel(ratio) {
+    const safe = clampVideoAspectRatio(ratio);
+    if (!safe) return '16:9';
+    const known = [
+      { ratio: 16 / 9, label: '16:9' },
+      { ratio: 9 / 16, label: '9:16' },
+      { ratio: 4 / 5, label: '4:5' },
+      { ratio: 1, label: '1:1' },
+      { ratio: 4 / 3, label: '4:3' },
+      { ratio: 3 / 4, label: '3:4' },
+      { ratio: 21 / 9, label: '21:9' },
+    ];
+    for (const item of known) {
+      if (Math.abs(safe - item.ratio) < 0.04) return item.label;
+    }
+    return safe >= 1 ? `${safe.toFixed(2)}:1` : `1:${(1 / safe).toFixed(2)}`;
+  }
+
+  function isSafeVideoSrc(rawUrl) {
+    if (typeof rawUrl !== 'string') return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    const lower = trimmed.toLowerCase();
+    if (
+      lower.startsWith('javascript:') ||
+      lower.startsWith('vbscript:') ||
+      lower.startsWith('data:')
+    ) {
+      return false;
+    }
+    if (lower.startsWith('https://') || lower.startsWith('http://')) {
+      return true;
+    }
+    return /^[A-Za-z0-9_./-]+$/.test(trimmed);
+  }
+
+  function parseVideoSource(entry, fallbackIndex = 0) {
+    const obj =
+      typeof entry === 'string'
+        ? { url: entry }
+        : entry && typeof entry === 'object'
+          ? entry
+          : {};
+    const rawUrl = String(obj.url || obj.src || obj.link || '').trim();
+    const safeUrl = isSafeVideoSrc(rawUrl) ? rawUrl : '';
+    const customPoster = resolveCloudImageSrc(String(obj.poster || obj.thumbnail || ''));
+    const explicitAspect =
+      parseAspectRatioValue(obj.aspectRatio || obj.ratio || obj.resolution) ||
+      parseAspectRatioValue({ width: obj.width, height: obj.height });
+
+    let provider = 'showcase';
+    let platform = String(obj.platform || '').trim();
+    let videoId = '';
+    let embedUrl = '';
+    let defaultAspectRatio = 16 / 9;
+    let inferredCategory = '';
+    let posterUrl = customPoster;
+    let fallbackPosterUrl = customPoster;
+
+    if (safeUrl) {
+      let parsed = null;
+      try {
+        parsed = new URL(safeUrl, 'https://jze.example/');
+      } catch {
+        parsed = null;
+      }
+
+      const host = parsed ? parsed.hostname.toLowerCase().replace(/^www\./, '') : '';
+      const pathname = parsed ? parsed.pathname : safeUrl;
+      const isRelativeOrDirectVideo =
+        /\.(mp4|webm|mov|m4v|ogv)(?:$|\?|#)/i.test(safeUrl) ||
+        String(obj.type || '').toLowerCase() === 'video';
+
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+        const shortsMatch = /^\/shorts\/([A-Za-z0-9_-]{6,15})/.exec(pathname);
+        const embedMatch = /^\/embed\/([A-Za-z0-9_-]{6,15})/.exec(pathname);
+        const liveMatch = /^\/live\/([A-Za-z0-9_-]{6,15})/.exec(pathname);
+        const watchId = parsed ? parsed.searchParams.get('v') : '';
+        if (shortsMatch) {
+          provider = 'youtube-shorts';
+          platform = platform || 'YouTube Shorts';
+          videoId = shortsMatch[1];
+          defaultAspectRatio = 9 / 16;
+          inferredCategory = 'short-form';
+        } else {
+          provider = 'youtube';
+          platform = platform || 'YouTube';
+          videoId = (embedMatch && embedMatch[1]) || (liveMatch && liveMatch[1]) || watchId || '';
+          defaultAspectRatio = 16 / 9;
+          inferredCategory = 'long-form';
+        }
+        if (videoId) {
+          embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
+          if (!posterUrl) {
+            posterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
+            fallbackPosterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+          }
+        }
+      } else if (host === 'youtu.be') {
+        const shortPath = /^\/([A-Za-z0-9_-]{6,15})/.exec(pathname);
+        if (shortPath) {
+          provider = 'youtube';
+          platform = platform || 'YouTube';
+          videoId = shortPath[1];
+          defaultAspectRatio = 16 / 9;
+          inferredCategory = 'long-form';
+          embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
+          if (!posterUrl) {
+            posterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
+            fallbackPosterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+          }
+        }
+      } else if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) {
+        provider = 'tiktok';
+        platform = platform || 'TikTok';
+        defaultAspectRatio = 9 / 16;
+        inferredCategory = 'short-form';
+        const ttMatch = /\/video\/(\d+)/.exec(pathname);
+        if (ttMatch) {
+          videoId = ttMatch[1];
+          embedUrl = `https://www.tiktok.com/player/v1/${encodeURIComponent(videoId)}?autoplay=1`;
+        }
+      } else if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
+        provider = 'instagram';
+        const igMatch = /^\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/.exec(pathname);
+        const kind = igMatch ? (igMatch[1] === 'reels' ? 'reel' : igMatch[1]) : 'reel';
+        videoId = igMatch ? igMatch[2] : '';
+        platform = platform || (kind === 'p' ? 'Instagram' : 'Instagram Reels');
+        defaultAspectRatio = kind === 'p' ? 4 / 5 : 9 / 16;
+        inferredCategory = 'short-form';
+        if (videoId) {
+          embedUrl = `https://www.instagram.com/${kind}/${encodeURIComponent(videoId)}/embed/`;
+        }
+      } else if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+        const vmMatch = /\/(?:video\/)?(\d+)/.exec(pathname);
+        if (vmMatch) {
+          provider = 'vimeo';
+          platform = platform || 'Vimeo';
+          videoId = vmMatch[1];
+          defaultAspectRatio = 16 / 9;
+          inferredCategory = 'long-form';
+          embedUrl = `https://player.vimeo.com/video/${encodeURIComponent(videoId)}?autoplay=1`;
+        }
+      } else if (host === 'streamable.com') {
+        const stMatch = /^\/(?:e\/)?([A-Za-z0-9]+)/.exec(pathname);
+        if (stMatch) {
+          provider = 'streamable';
+          platform = platform || 'Streamable';
+          videoId = stMatch[1];
+          defaultAspectRatio = 16 / 9;
+          inferredCategory = 'long-form';
+          embedUrl = `https://streamable.com/e/${encodeURIComponent(videoId)}?autoplay=1`;
+        }
+      } else if (isRelativeOrDirectVideo || host === 'file.garden' || host === 'kappalol.com' || host === 'kappa.lol') {
+        provider = 'video';
+        platform = platform || 'Direct Video';
+        defaultAspectRatio = 16 / 9;
+        inferredCategory = 'long-form';
+      } else {
+        provider = 'external';
+        platform = platform || (host || 'External Link');
+        defaultAspectRatio = 16 / 9;
+      }
+    }
+
+    const aspectRatio = explicitAspect || defaultAspectRatio;
+    const category = normalizeEditCategory(obj.category || inferredCategory || 'long-form');
+    const padded = String(fallbackIndex + 1).padStart(2, '0');
+    const title = String(obj.title || '').trim() || `Selected Edit ${padded}`;
+    const creator = String(obj.creator || '').trim();
+    const duration = String(obj.duration || '').trim();
+    const caption = String(obj.caption || obj.description || '').trim();
+    const resolutionText = String(obj.resolution || '').trim() || formatAspectRatioLabel(aspectRatio);
+
+    return {
+      index: fallbackIndex,
+      id: String(obj.id || `edit-${padded}`),
+      url: safeUrl,
+      provider,
+      platform: platform || 'Showcase',
+      videoId,
+      embedUrl,
+      posterUrl,
+      fallbackPosterUrl,
+      aspectRatio,
+      resolutionLabel: resolutionText,
+      isVertical: aspectRatio < 0.92,
+      category: category === 'all' ? 'long-form' : category,
+      categoryLabel: getEditCategoryLabel(category === 'all' ? 'long-form' : category),
+      title,
+      creator,
+      duration,
+      caption,
+    };
+  }
+
+  function normalizeEditVideos(rawVideos, fallbackVideos = []) {
+    const normalizeList = (list) =>
+      Array.isArray(list)
+        ? list
+            .map((entry, idx) => parseVideoSource(entry, idx))
+            .filter((item) => Boolean(item && (item.url || item.posterUrl)))
+        : [];
+
+    const primary = normalizeList(rawVideos);
+    if (primary.length > 0) return primary;
+    return normalizeList(fallbackVideos);
+  }
+
+  function filterEditVideos(items, activeCategory = 'all') {
+    if (!Array.isArray(items)) return [];
+    const target = normalizeEditCategory(activeCategory);
+    if (target === 'all') return items.slice();
+    return items.filter((item) => item && normalizeEditCategory(item.category) === target);
+  }
+
+  function computeMasonryColumnCount(viewportWidth, itemCount) {
+    const safeCount = Math.max(0, Number(itemCount) || 0);
+    const safeW = Number.isFinite(viewportWidth) && viewportWidth > 0 ? viewportWidth : 1280;
+    if (safeW <= 640) return 1;
+    if (safeW <= 1024) return Math.min(2, Math.max(1, safeCount));
+    return Math.min(3, Math.max(1, safeCount));
+  }
+
+  function assignMasonryColumns(items, columnCount) {
+    const cols = Math.max(1, Math.min(4, Math.round(Number(columnCount) || 1)));
+    const heights = new Array(cols).fill(0);
+    const assignments = [];
+    if (!Array.isArray(items)) return assignments;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      let bestCol = 0;
+      for (let c = 1; c < cols; c++) {
+        if (heights[c] < heights[bestCol] - 0.0001) {
+          bestCol = c;
+        }
+      }
+      const ratio = clampVideoAspectRatio(item && item.aspectRatio) || 16 / 9;
+      heights[bestCol] += 1 / ratio + 0.24;
+      assignments.push({ columnIndex: bestCol, item, visibleIndex: i });
+    }
+    return assignments;
+  }
+
+  function computeContainedMediaBox({
+    aspectRatio = 16 / 9,
+    maxWidth = 1080,
+    maxHeight = 680,
+  } = {}) {
+    const ratio = clampVideoAspectRatio(aspectRatio) || 16 / 9;
+    const safeMaxW = Math.max(180, Number.isFinite(maxWidth) && maxWidth > 0 ? maxWidth : 1080);
+    const safeMaxH = Math.max(180, Number.isFinite(maxHeight) && maxHeight > 0 ? maxHeight : 680);
+    let width = safeMaxW;
+    let height = width / ratio;
+    if (height > safeMaxH) {
+      height = safeMaxH;
+      width = height * ratio;
+    }
+    return {
+      width: Math.round(width),
+      height: Math.round(height),
+      aspectRatio: ratio,
+    };
+  }
+
   if (typeof module === 'object' && module.exports) {
     module.exports = {
       SHOWCASE_AUTOPLAY_INTERVAL_MS,
+      EDIT_VIDEO_CATEGORIES,
       normalizeWheelDelta,
       clampTarget,
       computeCenteredScrollTarget,
@@ -564,7 +1076,34 @@
       getTurnaroundOptionsForPackage,
       getTurnaroundRushFee,
       formatBudgetLabel,
+      EDIT_FORMAT_OPTIONS,
+      resolveEditFormatId,
+      getEditFormatOption,
+      getEditTurnaroundOptions,
+      getEditTurnaroundRushFee,
+      getEditsBudgetStep,
+      clampBudgetForEditFormat,
+      formatEditBudgetLabel,
+      getEditBudgetProgressPercent,
+      editBudgetFromProgressRatio,
+      stepEditBudget,
       formatInquiryBrief,
+      computeInitialWorkOffset,
+      shouldInterceptPageTransition,
+      resolvePageEntryTransition,
+      computeNavGlideDeltas,
+      normalizeEditCategory,
+      getEditCategoryLabel,
+      parseAspectRatioValue,
+      formatAspectRatioLabel,
+      parseVideoSource,
+      normalizeEditVideos,
+      filterEditVideos,
+      computeMasonryColumnCount,
+      assignMasonryColumns,
+      computeContainedMediaBox,
+      shouldFloatEditsFilterDock,
+      computeFlipDelta,
     };
   }
 
@@ -789,6 +1328,11 @@
     return results;
   }
 
+  function computeInitialWorkOffset(stridePx) {
+    const safeStride = Number.isFinite(stridePx) && stridePx > 0 ? stridePx : 0;
+    return safeStride > 0 ? -0.5 * safeStride : 0;
+  }
+
   function stepCarouselVelocity(input) {
     const curr = Number.isFinite(input.currentVelocity) ? input.currentVelocity : 0;
     const target = Number.isFinite(input.targetVelocity) ? input.targetVelocity : 0;
@@ -860,6 +1404,61 @@
     return clampBudgetForPackage(packageId, stepped, bundleCount);
   }
 
+  function getEditsBudgetStep(value) {
+    if (!Number.isFinite(value) || value < 250) return 5;
+    if (value < 1000) return 10;
+    if (value < 2500) return 25;
+    return 50;
+  }
+
+  function clampBudgetForEditFormat(editFormat, value) {
+    const spec = getEditFormatOption(editFormat);
+    const safeVal = Number.isFinite(value) ? value : spec.defaultBudget;
+    return Math.min(spec.maxBudget, Math.max(spec.minBudget, safeVal));
+  }
+
+  function formatEditBudgetLabel(editFormat, budget, rushFee = 0) {
+    const spec = getEditFormatOption(editFormat);
+    const clamped = clampBudgetForEditFormat(editFormat, budget);
+    const atTop = clamped >= spec.maxBudget;
+    const safeRush = Number.isFinite(rushFee) && rushFee > 0 ? Math.round(rushFee) : 0;
+    const total = clamped + safeRush;
+    return `$${total.toLocaleString('en-US')}${atTop ? '+' : ''}`;
+  }
+
+  function getEditBudgetProgressPercent(editFormat, budget) {
+    const spec = getEditFormatOption(editFormat);
+    const clamped = clampBudgetForEditFormat(editFormat, budget);
+    const span = spec.maxBudget - spec.minBudget;
+    if (span <= 0) return 0;
+    const linearRatio = (clamped - spec.minBudget) / span;
+    const curvedRatio = Math.pow(linearRatio, 1 / EDITS_SLIDER_CURVE_EXPONENT);
+    return Number((curvedRatio * 100).toFixed(2));
+  }
+
+  function editBudgetFromProgressRatio(editFormat, ratio) {
+    const spec = getEditFormatOption(editFormat);
+    const safeRatio = Math.min(1, Math.max(0, Number.isFinite(ratio) ? ratio : 0));
+    const curved = Math.pow(safeRatio, EDITS_SLIDER_CURVE_EXPONENT);
+    const raw = spec.minBudget + (spec.maxBudget - spec.minBudget) * curved;
+    const step = getEditsBudgetStep(raw);
+    const snapped = Math.round(raw / step) * step;
+    return clampBudgetForEditFormat(editFormat, snapped);
+  }
+
+  function stepEditBudget(editFormat, currentBudget, direction, multiplier = 1) {
+    const spec = getEditFormatOption(editFormat);
+    const clamped = clampBudgetForEditFormat(editFormat, currentBudget);
+    const ref = direction > 0 ? clamped : Math.max(spec.minBudget, clamped - 1);
+    const step = getEditsBudgetStep(ref);
+    const nextRaw = clamped + direction * step * Math.max(1, Math.round(multiplier));
+    if (multiplier > 1) {
+      const snapStep = getEditsBudgetStep(nextRaw);
+      return clampBudgetForEditFormat(editFormat, Math.round(nextRaw / snapStep) * snapStep);
+    }
+    return clampBudgetForEditFormat(editFormat, nextRaw);
+  }
+
   function resolveCadenceText(retainerCadence, customCadence) {
     if (retainerCadence === 'Custom') {
       const trimmed = (customCadence || '').trim();
@@ -886,17 +1485,32 @@
   }
 
   function formatInquiryBrief(fields) {
+    const isEditsMode = fields.inquiryMode === 'edits';
     const count = clampBundleCount(fields.bundleCount);
     const pkg = getPackageOption(fields.packageId, count);
-    const rushFee = getTurnaroundRushFee(fields.packageId, fields.turnaround);
-    const budgetText = formatBudgetLabel(fields.packageId, fields.budget, count, rushFee);
+    const rushFee = isEditsMode
+      ? getEditTurnaroundRushFee(fields.editFormat, fields.turnaround)
+      : getTurnaroundRushFee(fields.packageId, fields.turnaround);
+    const budgetText = isEditsMode
+      ? formatEditBudgetLabel(fields.editFormat, fields.budget, rushFee)
+      : formatBudgetLabel(fields.packageId, fields.budget, count, rushFee);
+    const unitNoun = isEditsMode ? 'edits' : 'thumbnails';
+    const packageTitle =
+      isEditsMode && fields.packageId === 'single'
+        ? 'Single Edit'
+        : isEditsMode && fields.packageId === 'bundle'
+          ? 'Multi-Edit Pack'
+          : pkg.title;
     const packageSummary =
-      fields.packageId === 'bundle' ? `${pkg.title} (${count} thumbnails)` : pkg.title;
+      fields.packageId === 'bundle' ? `${packageTitle} (${count} ${unitNoun})` : packageTitle;
     const lines = [
-      '## :splatter: Jz Commission Inquiry',
+      isEditsMode ? '## :splatter: Jz Video Edit Inquiry' : '## :splatter: Jz Commission Inquiry',
       '----------------------',
       `**Package:** ${packageSummary}`,
     ];
+    if (isEditsMode && fields.editFormat) {
+      lines.push(`**Video Format:** ${fields.editFormat}`);
+    }
     if (pkg.isMonthly && fields.retainerCadence) {
       lines.push(`**Cadence:** ${resolveCadenceText(fields.retainerCadence, fields.customCadence)}`);
     }
@@ -908,7 +1522,7 @@
       lines.push(`**Turnaround:** ${fields.turnaround}`);
     }
     lines.push(`**Channel:** ${fields.channel.trim()}`);
-    lines.push(`**Video Title:** ${fields.videoTitle.trim()}`);
+    lines.push(`**${isEditsMode ? 'Project / Footage' : 'Video Title'}:** ${fields.videoTitle.trim()}`);
     lines.push('**Concept:**');
     const conceptLines = fields.description
       .trim()
@@ -977,6 +1591,70 @@
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
+  function shouldInterceptPageTransition(opts) {
+    if (!opts || !opts.href) return false;
+    if (opts.metaKey || opts.ctrlKey || opts.shiftKey || opts.altKey) return false;
+    if (typeof opts.button === 'number' && opts.button !== 0) return false;
+    const target = String(opts.target || '').trim().toLowerCase();
+    if (target === '_blank') return false;
+    try {
+      const base = opts.baseHref || 'https://example.com/';
+      const nextUrl = new URL(String(opts.href), base);
+      const currUrl = new URL(base);
+      if (nextUrl.origin !== currUrl.origin) return false;
+      if (nextUrl.pathname === currUrl.pathname && nextUrl.hash === currUrl.hash) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function resolvePageEntryTransition(opts) {
+    if (!opts || opts.prefersReducedMotion) return false;
+    if (opts.isEditsPage) return true;
+    return Boolean(opts.hasValidToken);
+  }
+
+  function computeNavGlideDeltas(firstLefts, lastLefts) {
+    const out = {};
+    if (!firstLefts || !lastLefts) return out;
+    for (const key of Object.keys(firstLefts)) {
+      const f = Number(firstLefts[key]);
+      const l = Number(lastLefts[key]);
+      out[key] = Number.isFinite(f) && Number.isFinite(l) ? f - l : 0;
+    }
+    return out;
+  }
+
+  function shouldFloatEditsFilterDock(input) {
+    const navH = Number.isFinite(input.navHeight) && input.navHeight > 0 ? input.navHeight : 70;
+    const top = Number.isFinite(input.shellTop) ? input.shellTop : navH + 100;
+    if (input.currentlyFloating) {
+      return top <= navH + 16;
+    }
+    return top <= navH + 8;
+  }
+
+  function computeFlipDelta(firstRect, lastRect) {
+    const firstW = Number.isFinite(firstRect.width) && firstRect.width > 0 ? firstRect.width : 0;
+    const firstH = Number.isFinite(firstRect.height) && firstRect.height > 0 ? firstRect.height : 0;
+    const lastW = Number.isFinite(lastRect.width) && lastRect.width > 0 ? lastRect.width : 0;
+    const lastH = Number.isFinite(lastRect.height) && lastRect.height > 0 ? lastRect.height : 0;
+    if (firstW === 0 || firstH === 0 || lastW === 0 || lastH === 0) {
+      return { dx: 0, dy: 0, sx: 1, sy: 1 };
+    }
+    const firstCx = (Number.isFinite(firstRect.left) ? firstRect.left : 0) + firstW / 2;
+    const firstCy = (Number.isFinite(firstRect.top) ? firstRect.top : 0) + firstH / 2;
+    const lastCx = (Number.isFinite(lastRect.left) ? lastRect.left : 0) + lastW / 2;
+    const lastCy = (Number.isFinite(lastRect.top) ? lastRect.top : 0) + lastH / 2;
+    return {
+      dx: Number((firstCx - lastCx).toFixed(2)),
+      dy: Number((firstCy - lastCy).toFixed(2)),
+      sx: Number((firstW / lastW).toFixed(4)),
+      sy: Number((firstH / lastH).toFixed(4)),
+    };
+  }
+
   /* ==========================================================================
      Main Static Runtime Initialization
      ========================================================================== */
@@ -997,6 +1675,7 @@
 
     let isLightboxOpen = false;
     let isInquiryOpen = false;
+    let syncEditsFilterDockHook = null;
 
     function getNavHeight() {
       if (siteHeader) {
@@ -1035,6 +1714,23 @@
         let isPageVisible = !document.hidden;
         let lastDrawMs = 0;
         let simTime = 1.4;
+        try {
+          const rawTransition = sessionStorage.getItem('jze:pageTransition');
+          if (rawTransition) {
+            const parsedTransition = JSON.parse(rawTransition);
+            if (
+              parsedTransition &&
+              typeof parsedTransition.ts === 'number' &&
+              Date.now() - parsedTransition.ts < 5000 &&
+              Number.isFinite(parsedTransition.chromeTime)
+            ) {
+              simTime = parsedTransition.chromeTime;
+            }
+          }
+        } catch {
+          // ignore storage errors
+        }
+        window.__jzeGetChromeTime = () => simTime;
         let pointerTargetX = 0;
         let pointerTargetY = 0;
         let pointerX = 0;
@@ -1061,7 +1757,7 @@
 
         drawFrame(simTime);
 
-        const canRunChrome = () => !prefersReducedMotion && isPageVisible && !isInquiryOpen;
+        const canRunChrome = () => !prefersReducedMotion && isPageVisible && !isInquiryOpen && !isLightboxOpen;
 
         const tickChrome = (now) => {
           chromeRafId = null;
@@ -1324,12 +2020,36 @@
     }
 
     function syncPageFocus() {
+      const vh = window.innerHeight || 900;
+      const contactRect = contactSection ? contactSection.getBoundingClientRect() : null;
+      const contactOffScreen = Boolean(
+        contactRect && (contactRect.top > vh * 0.94 || contactRect.bottom < 0)
+      );
+
+      if (contactOffScreen && !isProgrammaticScroll && contactFocusIntent !== 'contact') {
+        isContactHovered = false;
+        if (isContactFocusedWithin) {
+          isContactFocusedWithin = false;
+          if (
+            contactSection &&
+            document.activeElement &&
+            typeof document.activeElement.blur === 'function' &&
+            contactSection.contains(document.activeElement)
+          ) {
+            document.activeElement.blur();
+          }
+        }
+        if (navFocusSection === 'contact') {
+          navFocusSection = null;
+        }
+      }
+
       const focused = computeSectionFocusState({
         navFocusSection,
         scrollY: window.scrollY || 0,
         maxScrollY: getMaxScrollY(),
-        viewportHeight: window.innerHeight || 900,
-        contactTop: contactSection ? contactSection.getBoundingClientRect().top : Infinity,
+        viewportHeight: vh,
+        contactTop: contactRect ? contactRect.top : Infinity,
         explicitIntent: contactFocusIntent,
         isContactHovered,
         isContactFocusedWithin,
@@ -1343,6 +2063,7 @@
       document.body.classList.toggle('is-contact-focused', focused === 'contact');
       syncActiveNav();
       syncStickyCta();
+      if (syncEditsFilterDockHook) syncEditsFilterDockHook();
     }
 
     function clearNavFocusFromUserScroll() {
@@ -1476,7 +2197,7 @@
       });
     }
 
-    if (homeBtn) {
+    if (homeBtn && !homeBtn.hasAttribute('data-page-transition')) {
       homeBtn.addEventListener('click', () => {
         closeCommissionInquiry();
         navFocusSection = null;
@@ -1497,7 +2218,7 @@
       });
     });
 
-    if (hireBtn) {
+    if (hireBtn && !hireBtn.hasAttribute('data-page-transition')) {
       hireBtn.addEventListener('click', () => {
         closeCommissionInquiry();
         scrollToCenteredElement(contactSection, 'contact');
@@ -1507,6 +2228,368 @@
           }, prefersReducedMotion ? 0 : 620);
         }
       });
+    }
+
+    /* Smooth Cross-Page Navigation Transition (index <-> edits) */
+    const rootDocEl = document.documentElement;
+    const isEditsPage = rootDocEl.classList.contains('page-edits');
+    const headerNavEl = document.querySelector('.header-nav');
+    const workNavLink = headerNavEl ? headerNavEl.querySelector('[data-scroll-target="work"]') : null;
+    const clientsNavLink = headerNavEl ? headerNavEl.querySelector('[data-scroll-target="clients"]') : null;
+    const shopNavLink = document.getElementById('shop-btn');
+    const thumbnailsNavLink = document.getElementById('thumbnails-btn');
+    const editsNavLink = document.getElementById('edits-btn');
+
+    let parsedEntryData = null;
+    let hasValidEntryToken = false;
+    try {
+      const rawEntry = sessionStorage.getItem('jze:pageTransition');
+      if (rawEntry) {
+        parsedEntryData = JSON.parse(rawEntry);
+        hasValidEntryToken = Boolean(
+          parsedEntryData && typeof parsedEntryData.ts === 'number' && Date.now() - parsedEntryData.ts < 5000
+        );
+        sessionStorage.removeItem('jze:pageTransition');
+      }
+    } catch {
+      parsedEntryData = null;
+      hasValidEntryToken = false;
+    }
+
+    const shouldPlayEntry = resolvePageEntryTransition({
+      prefersReducedMotion,
+      isEditsPage,
+      hasValidToken: hasValidEntryToken,
+    });
+
+    if (shouldPlayEntry) {
+      if (
+        !isEditsPage &&
+        parsedEntryData &&
+        parsedEntryData.fromEdits &&
+        shopNavLink &&
+        editsNavLink &&
+        Number.isFinite(parsedEntryData.prevShopLeft) &&
+        Number.isFinite(parsedEntryData.prevEditsLeft)
+      ) {
+        const currShopLeft = shopNavLink.getBoundingClientRect().left;
+        const currEditsLeft = editsNavLink.getBoundingClientRect().left;
+        const deltas = computeNavGlideDeltas(
+          { shop: parsedEntryData.prevShopLeft, edits: parsedEntryData.prevEditsLeft },
+          { shop: currShopLeft, edits: currEditsLeft }
+        );
+        if (Math.abs(deltas.shop) > 2 || Math.abs(deltas.edits) > 2) {
+          shopNavLink.style.transition = 'none';
+          editsNavLink.style.transition = 'none';
+          shopNavLink.style.transform = `translate3d(${deltas.shop}px, 0, 0)`;
+          editsNavLink.style.transform = `translate3d(${deltas.edits}px, 0, 0)`;
+          if (workNavLink) workNavLink.classList.add('is-nav-link-appearing-init');
+          if (clientsNavLink) clientsNavLink.classList.add('is-nav-link-appearing-init');
+          void shopNavLink.offsetWidth;
+        }
+      }
+
+      rootDocEl.classList.add('is-page-entering');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          rootDocEl.classList.add('is-page-entering-active');
+          rootDocEl.classList.remove('is-page-entering');
+
+          if (shopNavLink && editsNavLink && shopNavLink.style.transform) {
+            shopNavLink.style.transition = '';
+            editsNavLink.style.transition = '';
+            shopNavLink.classList.add('is-nav-link-gliding');
+            editsNavLink.classList.add('is-nav-link-gliding');
+            shopNavLink.style.transform = 'translate3d(0, 0, 0)';
+            editsNavLink.style.transform = 'translate3d(0, 0, 0)';
+            if (workNavLink) {
+              workNavLink.classList.remove('is-nav-link-appearing-init');
+              workNavLink.classList.add('is-nav-link-appearing');
+            }
+            if (clientsNavLink) {
+              clientsNavLink.classList.remove('is-nav-link-appearing-init');
+              clientsNavLink.classList.add('is-nav-link-appearing');
+            }
+            setTimeout(() => {
+              shopNavLink.classList.remove('is-nav-link-gliding');
+              editsNavLink.classList.remove('is-nav-link-gliding');
+              shopNavLink.style.transform = '';
+              editsNavLink.style.transform = '';
+              if (workNavLink) workNavLink.classList.remove('is-nav-link-appearing');
+              if (clientsNavLink) clientsNavLink.classList.remove('is-nav-link-appearing');
+            }, 600);
+          }
+
+          setTimeout(() => {
+            rootDocEl.classList.remove('is-page-entering-active');
+          }, 820);
+        });
+      });
+    } else {
+      rootDocEl.classList.remove('is-page-entering', 'is-page-entering-active');
+    }
+
+    const resetPageTransitionVisuals = () => {
+      rootDocEl.classList.remove('is-page-leaving', 'is-page-entering', 'is-page-entering-active');
+      ['thumbnails-ghost-btn', 'work-ghost-btn', 'clients-ghost-btn'].forEach((ghostId) => {
+        const ghostEl = document.getElementById(ghostId);
+        if (ghostEl && ghostEl.parentNode) {
+          ghostEl.parentNode.removeChild(ghostEl);
+        }
+      });
+      [workNavLink, clientsNavLink, shopNavLink, thumbnailsNavLink, editsNavLink].forEach((el) => {
+        if (!el) return;
+        el.classList.remove(
+          'is-nav-link-vanishing',
+          'is-nav-link-gliding',
+          'is-nav-link-appearing-init',
+          'is-nav-link-appearing'
+        );
+        el.style.position = '';
+        el.style.left = '';
+        el.style.top = '';
+        el.style.width = '';
+        el.style.height = '';
+        el.style.margin = '';
+        el.style.pointerEvents = '';
+        el.style.transition = '';
+        el.style.transform = '';
+      });
+    };
+
+    window.addEventListener('pageshow', resetPageTransitionVisuals);
+
+    let isPageNavigating = false;
+    const pageTransitionLinks = Array.from(document.querySelectorAll('a[data-page-transition]'));
+    pageTransitionLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (
+          !shouldInterceptPageTransition({
+            href: link.getAttribute('href'),
+            target: link.getAttribute('target'),
+            button: e.button,
+            metaKey: e.metaKey,
+            ctrlKey: e.ctrlKey,
+            shiftKey: e.shiftKey,
+            altKey: e.altKey,
+            baseHref: window.location.href,
+          })
+        ) {
+          return;
+        }
+        e.preventDefault();
+        if (isPageNavigating) return;
+        isPageNavigating = true;
+
+        const transitionTarget = link.getAttribute('data-page-transition') || '';
+        document.querySelectorAll('.header-nav .nav-link.is-active').forEach((activeEl) => {
+          activeEl.classList.remove('is-active');
+        });
+        if (link.classList.contains('nav-link')) {
+          link.classList.add('is-active');
+        }
+
+        const prevShopLeft = shopNavLink ? shopNavLink.getBoundingClientRect().left : null;
+        const prevEditsLeft = editsNavLink ? editsNavLink.getBoundingClientRect().left : null;
+
+        try {
+          const chromeTime =
+            typeof window.__jzeGetChromeTime === 'function' ? window.__jzeGetChromeTime() : 1.4;
+          sessionStorage.setItem(
+            'jze:pageTransition',
+            JSON.stringify({
+              ts: Date.now(),
+              target: transitionTarget,
+              chromeTime,
+              fromEdits: isEditsPage,
+              prevShopLeft,
+              prevEditsLeft,
+            })
+          );
+        } catch {
+          // ignore storage errors
+        }
+
+        const nextHref = link.href;
+        if (prefersReducedMotion) {
+          window.location.assign(nextHref);
+          return;
+        }
+
+        const canFlipToEdits =
+          transitionTarget === 'edits' &&
+          headerNavEl &&
+          workNavLink &&
+          clientsNavLink &&
+          shopNavLink &&
+          editsNavLink &&
+          siteHeader;
+
+        if (canFlipToEdits) {
+          const headerRect = siteHeader.getBoundingClientRect();
+          const workRect = workNavLink.getBoundingClientRect();
+          const clientsRect = clientsNavLink.getBoundingClientRect();
+          const shopFirstLeft = shopNavLink.getBoundingClientRect().left;
+          const editsFirstLeft = editsNavLink.getBoundingClientRect().left;
+
+          [
+            [workNavLink, workRect],
+            [clientsNavLink, clientsRect],
+          ].forEach(([el, rect]) => {
+            el.style.position = 'fixed';
+            el.style.left = `${rect.left - headerRect.left}px`;
+            el.style.top = `${rect.top - headerRect.top}px`;
+            el.style.width = `${rect.width}px`;
+            el.style.height = `${rect.height}px`;
+            el.style.margin = '0';
+            el.style.pointerEvents = 'none';
+          });
+
+          const thumbsGhost = document.createElement('span');
+          thumbsGhost.id = 'thumbnails-ghost-btn';
+          thumbsGhost.className = 'nav-link is-nav-link-appearing-init';
+          thumbsGhost.textContent = 'Thumbnails';
+          thumbsGhost.setAttribute('aria-hidden', 'true');
+          headerNavEl.insertBefore(thumbsGhost, editsNavLink);
+
+          const shopLastLeft = shopNavLink.getBoundingClientRect().left;
+          const editsLastLeft = editsNavLink.getBoundingClientRect().left;
+          const deltas = computeNavGlideDeltas(
+            { shop: shopFirstLeft, edits: editsFirstLeft },
+            { shop: shopLastLeft, edits: editsLastLeft }
+          );
+
+          shopNavLink.style.transition = 'none';
+          editsNavLink.style.transition = 'none';
+          shopNavLink.style.transform = `translate3d(${deltas.shop}px, 0, 0)`;
+          editsNavLink.style.transform = `translate3d(${deltas.edits}px, 0, 0)`;
+          void shopNavLink.offsetWidth;
+
+          requestAnimationFrame(() => {
+            workNavLink.classList.add('is-nav-link-vanishing');
+            clientsNavLink.classList.add('is-nav-link-vanishing');
+
+            thumbsGhost.classList.remove('is-nav-link-appearing-init');
+            thumbsGhost.classList.add('is-nav-link-appearing');
+
+            shopNavLink.style.transition = '';
+            editsNavLink.style.transition = '';
+            shopNavLink.classList.add('is-nav-link-gliding');
+            editsNavLink.classList.add('is-nav-link-gliding');
+            shopNavLink.style.transform = 'translate3d(0, 0, 0)';
+            editsNavLink.style.transform = 'translate3d(0, 0, 0)';
+
+            rootDocEl.classList.remove('is-page-entering', 'is-page-entering-active');
+            rootDocEl.classList.add('is-page-leaving');
+          });
+
+          setTimeout(() => {
+            window.location.assign(nextHref);
+          }, 480);
+          return;
+        }
+
+        if (isEditsPage && headerNavEl && thumbnailsNavLink && shopNavLink && editsNavLink && siteHeader) {
+          const headerRect = siteHeader.getBoundingClientRect();
+          const thumbsRect = thumbnailsNavLink.getBoundingClientRect();
+          const shopFirstLeft = shopNavLink.getBoundingClientRect().left;
+          const editsFirstLeft = editsNavLink.getBoundingClientRect().left;
+
+          thumbnailsNavLink.style.position = 'fixed';
+          thumbnailsNavLink.style.left = `${thumbsRect.left - headerRect.left}px`;
+          thumbnailsNavLink.style.top = `${thumbsRect.top - headerRect.top}px`;
+          thumbnailsNavLink.style.width = `${thumbsRect.width}px`;
+          thumbnailsNavLink.style.height = `${thumbsRect.height}px`;
+          thumbnailsNavLink.style.margin = '0';
+          thumbnailsNavLink.style.pointerEvents = 'none';
+
+          const workGhost = document.createElement('span');
+          workGhost.id = 'work-ghost-btn';
+          workGhost.className = 'nav-link is-nav-link-appearing-init';
+          workGhost.textContent = 'Work';
+          workGhost.setAttribute('aria-hidden', 'true');
+
+          const clientsGhost = document.createElement('span');
+          clientsGhost.id = 'clients-ghost-btn';
+          clientsGhost.className = 'nav-link is-nav-link-appearing-init';
+          clientsGhost.textContent = 'Clients';
+          clientsGhost.setAttribute('aria-hidden', 'true');
+
+          headerNavEl.insertBefore(workGhost, shopNavLink);
+          headerNavEl.insertBefore(clientsGhost, shopNavLink);
+
+          const shopLastLeft = shopNavLink.getBoundingClientRect().left;
+          const editsLastLeft = editsNavLink.getBoundingClientRect().left;
+          const deltas = computeNavGlideDeltas(
+            { shop: shopFirstLeft, edits: editsFirstLeft },
+            { shop: shopLastLeft, edits: editsLastLeft }
+          );
+
+          try {
+            const chromeTime =
+              typeof window.__jzeGetChromeTime === 'function' ? window.__jzeGetChromeTime() : 1.4;
+            sessionStorage.setItem(
+              'jze:pageTransition',
+              JSON.stringify({
+                ts: Date.now(),
+                target: transitionTarget,
+                chromeTime,
+                fromEdits: true,
+                prevShopLeft: shopLastLeft,
+                prevEditsLeft: editsLastLeft,
+              })
+            );
+          } catch {
+            // ignore storage errors
+          }
+
+          shopNavLink.style.transition = 'none';
+          editsNavLink.style.transition = 'none';
+          shopNavLink.style.transform = `translate3d(${deltas.shop}px, 0, 0)`;
+          editsNavLink.style.transform = `translate3d(${deltas.edits}px, 0, 0)`;
+          void shopNavLink.offsetWidth;
+
+          requestAnimationFrame(() => {
+            thumbnailsNavLink.classList.add('is-nav-link-vanishing');
+
+            workGhost.classList.remove('is-nav-link-appearing-init');
+            workGhost.classList.add('is-nav-link-appearing');
+            clientsGhost.classList.remove('is-nav-link-appearing-init');
+            clientsGhost.classList.add('is-nav-link-appearing');
+
+            shopNavLink.style.transition = '';
+            editsNavLink.style.transition = '';
+            shopNavLink.classList.add('is-nav-link-gliding');
+            editsNavLink.classList.add('is-nav-link-gliding');
+            shopNavLink.style.transform = 'translate3d(0, 0, 0)';
+            editsNavLink.style.transform = 'translate3d(0, 0, 0)';
+
+            rootDocEl.classList.remove('is-page-entering', 'is-page-entering-active');
+            rootDocEl.classList.add('is-page-leaving');
+          });
+
+          setTimeout(() => {
+            window.location.assign(nextHref);
+          }, 480);
+          return;
+        }
+
+        rootDocEl.classList.remove('is-page-entering', 'is-page-entering-active');
+        rootDocEl.classList.add('is-page-leaving');
+        setTimeout(() => {
+          window.location.assign(nextHref);
+        }, 320);
+      });
+    });
+
+    const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+    if (initialHash === 'work' || initialHash === 'clients' || initialHash === 'contact') {
+      const hashEl = document.getElementById(initialHash);
+      if (hashEl) {
+        requestAnimationFrame(() => {
+          scrollToCenteredElement(hashEl, initialHash);
+        });
+      }
     }
 
     if (!prefersReducedMotion) {
@@ -1778,11 +2861,14 @@
       const fullHeights = new Array(slottedCards.length);
 
       let offset = 0;
-      let velocity = prefersReducedMotion ? 0 : WORK_CAROUSEL_SPEED_PX;
+      let velocity = 0;
       let glideDeltaRemaining = 0;
       let isHovered = false;
       let isFocused = false;
-      let isInView = true;
+      const initialWorkRect = workStage.getBoundingClientRect();
+      let isInView =
+        initialWorkRect.bottom > 0 &&
+        initialWorkRect.top < (window.innerHeight || 900) * 0.92;
       let dragActive = false;
       let dragMoved = false;
       let dragStartX = 0;
@@ -1926,7 +3012,7 @@
       };
 
       measureWorkGeometry();
-      offset = -Math.floor(workItems.length / 2) * stridePx;
+      offset = computeInitialWorkOffset(stridePx);
       layoutWorkCards();
 
       if (!prefersReducedMotion) {
@@ -2287,6 +3373,874 @@
     }
 
     /* ----------------------------------------------------------------------
+       05B. Video Edits Adaptive Masonry Gallery & Multi-Platform Lightbox
+       ---------------------------------------------------------------------- */
+    const editsWorkSection = document.getElementById('edits-work');
+    const editsCategoryBar = document.getElementById('edits-category-bar');
+    const editsFilterIndicator = document.getElementById('edits-filter-indicator');
+    const editsFilterBtns = Array.from(
+      document.querySelectorAll('.edits-filter-btn[data-edit-category]')
+    );
+    const editsMasonryGrid = document.getElementById('edits-masonry-grid');
+    const editsEmptyState = document.getElementById('edits-empty-state');
+    const editsResetFilterBtn = document.getElementById('edits-reset-filter-btn');
+
+    const videoLightboxEl = document.getElementById('video-lightbox');
+    const videoLightboxShell = document.getElementById('video-lightbox-shell');
+    const videoLightboxFrame = document.getElementById('video-lightbox-frame');
+    const videoLightboxTitleEl = document.getElementById('video-lightbox-title');
+    const videoLightboxMetaEl = document.getElementById('video-lightbox-meta');
+    const videoLightboxCaptionEl = document.getElementById('video-lightbox-caption');
+    const videoLightboxCounterEl = document.getElementById('video-lightbox-counter');
+    const videoLightboxPrevBtn = document.getElementById('video-lightbox-prev');
+    const videoLightboxNextBtn = document.getElementById('video-lightbox-next');
+    const videoLightboxCloseBtn = document.getElementById('video-lightbox-close');
+    const videoLightboxExtLink = document.getElementById('video-lightbox-ext-link');
+    const videoLightboxBookBtn = document.getElementById('video-lightbox-book-btn');
+
+    let setActiveEditFormat = null;
+
+    if (editsWorkSection && editsMasonryGrid) {
+      const editsSiteCfg = window.JZE_SITE_CONFIG || {};
+      const editVideos = normalizeEditVideos(editsSiteCfg.editVideos, FALLBACK_EDIT_VIDEOS);
+      let activeEditCategory = 'all';
+      let currentFilteredEdits = editVideos.slice();
+      let activeVideoLightboxIndex = null;
+      let lastVideoTriggerEl = null;
+      let showcasePreviewRaf = null;
+      let showcasePreviewPlaying = true;
+      let lastMasonryCols = 0;
+      let closeVideoTimer = null;
+      let closeVideoTransitionHandler = null;
+
+      const editsFilterShell = editsCategoryBar ? editsCategoryBar.parentElement : null;
+      let isFilterBarFloating = false;
+      let filterFlipAnim = null;
+
+      function syncFilterIndicator(instant = false) {
+        if (!editsFilterIndicator) return;
+        const selectedBtn = editsFilterBtns.find(
+          (btn) => btn.getAttribute('data-edit-category') === activeEditCategory
+        );
+        if (!selectedBtn || !selectedBtn.offsetWidth || !selectedBtn.offsetHeight) {
+          editsFilterIndicator.hidden = true;
+          return;
+        }
+        if (instant) {
+          editsFilterIndicator.style.transition = 'none';
+        }
+        editsFilterIndicator.hidden = false;
+        editsFilterIndicator.style.width = `${selectedBtn.offsetWidth}px`;
+        editsFilterIndicator.style.height = `${selectedBtn.offsetHeight}px`;
+        editsFilterIndicator.style.transform = `translate3d(${selectedBtn.offsetLeft}px, ${selectedBtn.offsetTop}px, 0)`;
+        if (instant) {
+          void editsFilterIndicator.offsetWidth;
+          editsFilterIndicator.style.transition = '';
+        }
+      }
+
+      function setEditsFilterFloating(nextFloating) {
+        if (!editsCategoryBar || !editsFilterShell || nextFloating === isFilterBarFloating) return;
+
+        // Capture visual bounding box while any in-flight WAAPI morph is still active
+        // so reversing scroll mid-animation picks up smoothly from the exact current pixel.
+        const firstRect = editsCategoryBar.getBoundingClientRect();
+        if (filterFlipAnim) {
+          filterFlipAnim.cancel();
+          filterFlipAnim = null;
+        }
+        editsCategoryBar.style.transition = '';
+        editsCategoryBar.style.transform = '';
+
+        const activeInside =
+          document.activeElement && editsCategoryBar.contains(document.activeElement)
+            ? document.activeElement
+            : null;
+        const dockHost = (siteHeader && siteHeader.parentElement) || document.querySelector('.site-stage') || document.body;
+
+        const mountForState = (floating) => {
+          if (floating) {
+            const shellRect = editsFilterShell.getBoundingClientRect();
+            editsFilterShell.style.width = `${shellRect.width}px`;
+            editsFilterShell.style.height = `${shellRect.height}px`;
+            if (siteHeader && siteHeader.parentElement === dockHost) {
+              siteHeader.insertAdjacentElement('afterend', editsCategoryBar);
+            } else {
+              dockHost.appendChild(editsCategoryBar);
+            }
+          } else {
+            editsFilterShell.appendChild(editsCategoryBar);
+            editsFilterShell.style.width = '';
+            editsFilterShell.style.height = '';
+          }
+          editsCategoryBar.classList.toggle('is-floating-island', floating);
+          if (activeInside && typeof activeInside.focus === 'function') {
+            activeInside.focus({ preventScroll: true });
+          }
+        };
+
+        isFilterBarFloating = nextFloating;
+        mountForState(nextFloating);
+        syncFilterIndicator(true);
+
+        if (prefersReducedMotion || typeof editsCategoryBar.animate !== 'function') {
+          return;
+        }
+
+        const lastRect = editsCategoryBar.getBoundingClientRect();
+        const delta = computeFlipDelta(firstRect, lastRect);
+
+        if (
+          Math.abs(delta.dx) > 0.5 ||
+          Math.abs(delta.dy) > 0.5 ||
+          Math.abs(delta.sx - 1) > 0.01 ||
+          Math.abs(delta.sy - 1) > 0.01
+        ) {
+          const anim = editsCategoryBar.animate(
+            [
+              {
+                transform: `translate3d(${delta.dx}px, ${delta.dy}px, 0) scale(${delta.sx}, ${delta.sy})`,
+              },
+              {
+                transform: 'translate3d(0px, 0px, 0) scale(1, 1)',
+              },
+            ],
+            {
+              duration: 520,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'none',
+            }
+          );
+          filterFlipAnim = anim;
+          anim.onfinish = () => {
+            if (filterFlipAnim === anim) filterFlipAnim = null;
+          };
+          anim.oncancel = () => {
+            if (filterFlipAnim === anim) filterFlipAnim = null;
+          };
+        }
+      }
+
+      function syncEditsFilterDock() {
+        if (!editsCategoryBar || !editsFilterShell) return;
+        const shellRect = editsFilterShell.getBoundingClientRect();
+        const nextFloating = shouldFloatEditsFilterDock({
+          shellTop: shellRect.top,
+          navHeight: getNavHeight(),
+          currentlyFloating: isFilterBarFloating,
+        });
+        setEditsFilterFloating(nextFloating);
+      }
+
+      syncEditsFilterDockHook = syncEditsFilterDock;
+
+      function applyResolvedVideoAspect(item, nextRatio, metaLabelEl, cardStageEl, resText) {
+        const clamped = clampVideoAspectRatio(nextRatio);
+        if (!clamped) return;
+        const changed = Math.abs(clamped - item.aspectRatio) > 0.025;
+        item.aspectRatio = clamped;
+        item.isVertical = clamped < 0.92;
+        item.resolutionLabel = resText || formatAspectRatioLabel(clamped);
+        if (cardStageEl) {
+          cardStageEl.style.aspectRatio = String(clamped);
+        }
+        if (metaLabelEl) {
+          metaLabelEl.textContent = item.creator || '';
+          metaLabelEl.hidden = !item.creator;
+        }
+        if (changed) {
+          balanceMasonryColumns(true);
+          if (activeVideoLightboxIndex !== null) {
+            const openItem = currentFilteredEdits[activeVideoLightboxIndex];
+            if (openItem && openItem.id === item.id) {
+              resizeVideoLightboxFrame(item);
+            }
+          }
+        }
+      }
+
+      function tryHydrateOEmbedMetadata(item, onUpdate) {
+        if (!item || !item.url) return;
+        let oembedEndpoint = '';
+        if (item.provider === 'youtube' || item.provider === 'youtube-shorts') {
+          oembedEndpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(item.url)}&format=json`;
+        } else if (item.provider === 'tiktok') {
+          oembedEndpoint = `https://www.tiktok.com/oembed?url=${encodeURIComponent(item.url)}`;
+        } else if (item.provider === 'vimeo') {
+          oembedEndpoint = `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(item.url)}`;
+        }
+        if (!oembedEndpoint || typeof fetch !== 'function') return;
+
+        fetch(oembedEndpoint)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (!data || typeof data !== 'object') return;
+            if (typeof data.title === 'string' && data.title.trim() && item.title.startsWith('Selected Edit ')) {
+              item.title = data.title.trim();
+            }
+            if (typeof data.author_name === 'string' && data.author_name.trim() && !item.creator) {
+              item.creator = data.author_name.trim();
+            }
+            if (!item.posterUrl && typeof data.thumbnail_url === 'string' && isSafeWorkImageSrc(data.thumbnail_url)) {
+              item.posterUrl = data.thumbnail_url;
+            }
+            const tw = Number(data.thumbnail_width || data.width);
+            const th = Number(data.thumbnail_height || data.height);
+            if (Number.isFinite(tw) && Number.isFinite(th) && tw > 0 && th > 0) {
+              const inferred = tw / th;
+              if (item.provider === 'tiktok' || item.provider === 'vimeo') {
+                item.aspectRatio = clampVideoAspectRatio(inferred) || item.aspectRatio;
+                item.resolutionLabel = formatAspectRatioLabel(item.aspectRatio);
+              }
+            }
+            onUpdate();
+          })
+          .catch(() => {
+            // Optional metadata enrichment fails silently when offline or blocked
+          });
+      }
+
+      function createCardElement(item, visibleIndex) {
+        const article = document.createElement('article');
+        article.className = 'edit-video-card';
+        article.style.setProperty('--edit-stagger', `${Math.min(visibleIndex, 7) * 38}ms`);
+
+        const triggerBtn = document.createElement('button');
+        triggerBtn.type = 'button';
+        triggerBtn.className = 'edit-video-trigger';
+        triggerBtn.setAttribute('aria-label', `Play ${item.title} (${item.categoryLabel}, ${item.platform})`);
+
+        const stageEl = document.createElement('div');
+        stageEl.className = `edit-video-stage${item.isVertical ? ' is-vertical' : ''}`;
+        stageEl.style.aspectRatio = String(item.aspectRatio);
+
+        const infoEl = document.createElement('div');
+        infoEl.className = 'edit-video-info';
+
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'edit-video-title';
+        titleEl.textContent = item.title;
+
+        const metaEl = document.createElement('p');
+        metaEl.className = 'edit-video-meta';
+        metaEl.textContent = item.creator || '';
+        metaEl.hidden = !item.creator;
+
+        const renderPosterImg = (srcUrl, fallbackUrl) => {
+          const imgEl = document.createElement('img');
+          imgEl.src = srcUrl;
+          imgEl.alt = `${item.title} preview`;
+          imgEl.className = 'edit-video-media';
+          imgEl.decoding = 'async';
+          imgEl.loading = visibleIndex < 4 ? 'eager' : 'lazy';
+          imgEl.referrerPolicy = 'no-referrer';
+          imgEl.draggable = false;
+
+          let triedFallback = false;
+          imgEl.addEventListener('error', () => {
+            if (!triedFallback && fallbackUrl && fallbackUrl !== srcUrl) {
+              triedFallback = true;
+              imgEl.src = fallbackUrl;
+              return;
+            }
+            imgEl.remove();
+            stageEl.classList.add('has-fallback-surface');
+          });
+          imgEl.addEventListener('load', () => {
+            if (
+              (item.provider === 'external' || item.provider === 'vimeo' || item.provider === 'streamable') &&
+              imgEl.naturalWidth > 0 &&
+              imgEl.naturalHeight > 0
+            ) {
+              applyResolvedVideoAspect(
+                item,
+                imgEl.naturalWidth / imgEl.naturalHeight,
+                metaEl,
+                stageEl,
+                `${imgEl.naturalWidth}×${imgEl.naturalHeight}`
+              );
+            }
+          });
+          stageEl.appendChild(imgEl);
+        };
+
+        if (item.provider === 'video' && item.url) {
+          const videoEl = document.createElement('video');
+          videoEl.className = 'edit-video-media';
+          videoEl.src = item.url;
+          if (item.posterUrl) videoEl.poster = item.posterUrl;
+          videoEl.muted = true;
+          videoEl.playsInline = true;
+          videoEl.loop = true;
+          videoEl.preload = 'metadata';
+
+          videoEl.addEventListener('loadedmetadata', () => {
+            if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+              applyResolvedVideoAspect(
+                item,
+                videoEl.videoWidth / videoEl.videoHeight,
+                metaEl,
+                stageEl,
+                `${videoEl.videoWidth}×${videoEl.videoHeight}`
+              );
+            }
+          });
+          videoEl.addEventListener('error', () => {
+            videoEl.remove();
+            if (item.posterUrl) {
+              renderPosterImg(item.posterUrl, item.fallbackPosterUrl);
+            } else {
+              stageEl.classList.add('has-fallback-surface');
+            }
+          });
+          triggerBtn.addEventListener('pointerenter', () => {
+            if (!prefersReducedMotion) {
+              videoEl.play().catch(() => {});
+            }
+          });
+          triggerBtn.addEventListener('pointerleave', () => {
+            videoEl.pause();
+          });
+          stageEl.appendChild(videoEl);
+        } else if (item.posterUrl) {
+          renderPosterImg(item.posterUrl, item.fallbackPosterUrl);
+        } else {
+          stageEl.classList.add('has-fallback-surface');
+        }
+
+        const fallbackBackdrop = document.createElement('div');
+        fallbackBackdrop.className = 'edit-video-fallback';
+        fallbackBackdrop.setAttribute('aria-hidden', 'true');
+        const fallbackLabel = document.createElement('span');
+        fallbackLabel.className = 'edit-video-fallback-platform';
+        fallbackLabel.textContent = item.platform;
+        fallbackBackdrop.appendChild(fallbackLabel);
+        stageEl.appendChild(fallbackBackdrop);
+
+        const scrimEl = document.createElement('div');
+        scrimEl.className = 'edit-video-scrim';
+        scrimEl.setAttribute('aria-hidden', 'true');
+
+        const playBtnIcon = document.createElement('span');
+        playBtnIcon.className = 'edit-video-play';
+        playBtnIcon.setAttribute('aria-hidden', 'true');
+        playBtnIcon.innerHTML =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>';
+        stageEl.appendChild(scrimEl);
+        stageEl.appendChild(playBtnIcon);
+
+        if (item.duration) {
+          const durationEl = document.createElement('span');
+          durationEl.className = 'edit-video-duration';
+          durationEl.textContent = item.duration;
+          stageEl.appendChild(durationEl);
+        }
+
+        infoEl.appendChild(titleEl);
+        infoEl.appendChild(metaEl);
+
+        triggerBtn.appendChild(stageEl);
+        triggerBtn.appendChild(infoEl);
+        triggerBtn.addEventListener('click', () => {
+          openVideoLightbox(visibleIndex, triggerBtn);
+        });
+
+        article.appendChild(triggerBtn);
+
+        if (
+          (!item.posterUrl || item.title.startsWith('Selected Edit ') || !item.creator) &&
+          (item.provider === 'tiktok' || item.provider === 'vimeo' || item.provider === 'youtube' || item.provider === 'youtube-shorts')
+        ) {
+          tryHydrateOEmbedMetadata(item, () => {
+            titleEl.textContent = item.title;
+            metaEl.textContent = item.creator || '';
+            metaEl.hidden = !item.creator;
+            stageEl.style.aspectRatio = String(item.aspectRatio);
+            if (item.posterUrl && !stageEl.querySelector('.edit-video-media')) {
+              renderPosterImg(item.posterUrl, item.fallbackPosterUrl);
+              stageEl.classList.remove('has-fallback-surface');
+            }
+            balanceMasonryColumns(true);
+          });
+        }
+
+        return article;
+      }
+
+      let renderedCardNodes = [];
+
+      function balanceMasonryColumns(forceRebuild = false) {
+        if (!editsMasonryGrid) return;
+        const count = currentFilteredEdits.length;
+        if (count === 0) {
+          editsMasonryGrid.replaceChildren();
+          if (editsEmptyState) editsEmptyState.hidden = false;
+          return;
+        }
+        if (editsEmptyState) editsEmptyState.hidden = true;
+
+        const colCount = computeMasonryColumnCount(
+          editsMasonryGrid.clientWidth || window.innerWidth || 1280,
+          count
+        );
+        if (!forceRebuild && colCount === lastMasonryCols && editsMasonryGrid.children.length === colCount) {
+          return;
+        }
+        lastMasonryCols = colCount;
+
+        const colElements = [];
+        for (let c = 0; c < colCount; c++) {
+          const col = document.createElement('div');
+          col.className = 'edits-masonry-col';
+          colElements.push(col);
+        }
+
+        const assignments = assignMasonryColumns(currentFilteredEdits, colCount);
+        assignments.forEach((entry) => {
+          const node = renderedCardNodes[entry.visibleIndex];
+          if (node && colElements[entry.columnIndex]) {
+            colElements[entry.columnIndex].appendChild(node);
+          }
+        });
+
+        editsMasonryGrid.style.setProperty('--edits-cols', String(colCount));
+        editsMasonryGrid.replaceChildren(...colElements);
+      }
+
+      function renderEditsGallery(nextCategory) {
+        activeEditCategory = normalizeEditCategory(nextCategory || 'all');
+        currentFilteredEdits = filterEditVideos(editVideos, activeEditCategory);
+        renderedCardNodes = currentFilteredEdits.map((item, idx) => createCardElement(item, idx));
+
+        editsFilterBtns.forEach((btn) => {
+          const selected = btn.getAttribute('data-edit-category') === activeEditCategory;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+
+        balanceMasonryColumns(true);
+        requestAnimationFrame(() => {
+          syncFilterIndicator();
+          syncEditsFilterDock();
+        });
+      }
+
+      function stopShowcasePreviewLoop() {
+        if (showcasePreviewRaf !== null) {
+          cancelAnimationFrame(showcasePreviewRaf);
+          showcasePreviewRaf = null;
+        }
+      }
+
+      function resizeVideoLightboxFrame(item) {
+        if (!videoLightboxFrame || !item) return;
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 900;
+        const maxW = Math.max(260, Math.min(1180, vw - (vw <= 640 ? 32 : 88)));
+        const maxH = Math.max(240, vh - (vw <= 640 ? 140 : 164));
+        const box = computeContainedMediaBox({
+          aspectRatio: item.aspectRatio,
+          maxWidth: maxW,
+          maxHeight: maxH,
+        });
+        videoLightboxFrame.style.width = `${box.width}px`;
+        videoLightboxFrame.style.height = `${box.height}px`;
+      }
+
+      function mountShowcaseCanvasPlayer(item) {
+        stopShowcasePreviewLoop();
+        const wrap = document.createElement('div');
+        wrap.className = 'video-showcase-player';
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'video-showcase-canvas';
+        wrap.appendChild(canvas);
+
+        const bar = document.createElement('div');
+        bar.className = 'video-showcase-controls';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'video-showcase-toggle';
+        toggleBtn.setAttribute('aria-label', 'Pause preview');
+        toggleBtn.textContent = 'Pause';
+
+        const progressWrap = document.createElement('div');
+        progressWrap.className = 'video-showcase-track';
+        const progressFill = document.createElement('div');
+        progressFill.className = 'video-showcase-fill';
+        progressWrap.appendChild(progressFill);
+
+        const timeLabel = document.createElement('span');
+        timeLabel.className = 'video-showcase-time';
+        timeLabel.textContent = `0:00 / ${item.duration || '0:30'}`;
+
+        bar.appendChild(toggleBtn);
+        bar.appendChild(progressWrap);
+        bar.appendChild(timeLabel);
+        wrap.appendChild(bar);
+        videoLightboxFrame.replaceChildren(wrap);
+
+        const posterImg = new Image();
+        posterImg.decoding = 'async';
+        if (item.posterUrl) posterImg.src = item.posterUrl;
+
+        showcasePreviewPlaying = true;
+        let simProgress = 0;
+        let lastFrameTs = 0;
+
+        toggleBtn.addEventListener('click', () => {
+          showcasePreviewPlaying = !showcasePreviewPlaying;
+          toggleBtn.textContent = showcasePreviewPlaying ? 'Pause' : 'Play';
+          toggleBtn.setAttribute('aria-label', showcasePreviewPlaying ? 'Pause preview' : 'Play preview');
+        });
+
+        const drawFrame = (now) => {
+          if (activeVideoLightboxIndex === null) return;
+          const dt = lastFrameTs ? Math.min((now - lastFrameTs) / 1000, 0.05) : 1 / 60;
+          lastFrameTs = now;
+          if (showcasePreviewPlaying && !prefersReducedMotion) {
+            simProgress = (simProgress + dt / 12) % 1;
+          }
+
+          const cw = Math.max(320, videoLightboxFrame.clientWidth || 720);
+          const ch = Math.max(240, videoLightboxFrame.clientHeight || 405);
+          if (canvas.width !== cw || canvas.height !== ch) {
+            canvas.width = cw;
+            canvas.height = ch;
+          }
+
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = '#0c0d10';
+            ctx.fillRect(0, 0, cw, ch);
+
+            if (posterImg.complete && posterImg.naturalWidth > 0) {
+              const iw = posterImg.naturalWidth;
+              const ih = posterImg.naturalHeight;
+              const baseScale = Math.max(cw / iw, ch / ih);
+              const zoom = 1.03 + 0.07 * Math.sin(simProgress * Math.PI * 2);
+              const panX = Math.sin(simProgress * Math.PI * 2) * 14;
+              const panY = Math.cos(simProgress * Math.PI * 2) * 8;
+              const drawW = iw * baseScale * zoom;
+              const drawH = ih * baseScale * zoom;
+              ctx.save();
+              ctx.drawImage(
+                posterImg,
+                (cw - drawW) * 0.5 + panX,
+                (ch - drawH) * 0.5 + panY,
+                drawW,
+                drawH
+              );
+              ctx.restore();
+            }
+
+            const grad = ctx.createLinearGradient(0, ch * 0.52, 0, ch);
+            grad.addColorStop(0, 'rgba(8, 9, 12, 0)');
+            grad.addColorStop(1, 'rgba(8, 9, 12, 0.72)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, cw, ch);
+          }
+
+          progressFill.style.width = `${(simProgress * 100).toFixed(2)}%`;
+          const secs = Math.floor(simProgress * 30);
+          timeLabel.textContent = `0:${String(secs).padStart(2, '0')} / ${item.duration || '0:30'}`;
+          showcasePreviewRaf = requestAnimationFrame(drawFrame);
+        };
+
+        showcasePreviewRaf = requestAnimationFrame(drawFrame);
+      }
+
+      function renderVideoLightboxItem(visibleIdx) {
+        if (!videoLightboxFrame || currentFilteredEdits.length === 0) return;
+        const wrappedIdx = stepLightboxIndex(visibleIdx, 0, currentFilteredEdits.length);
+        activeVideoLightboxIndex = wrappedIdx;
+        const item = currentFilteredEdits[wrappedIdx];
+        stopShowcasePreviewLoop();
+
+        if (videoLightboxCounterEl) {
+          videoLightboxCounterEl.textContent = formatExhibitCounter(
+            wrappedIdx,
+            currentFilteredEdits.length
+          );
+        }
+        if (videoLightboxTitleEl) videoLightboxTitleEl.textContent = item.title;
+        if (videoLightboxMetaEl) {
+          videoLightboxMetaEl.textContent = [
+            item.creator,
+            item.categoryLabel,
+            item.platform,
+            item.resolutionLabel,
+            item.duration,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+        }
+        if (videoLightboxCaptionEl) {
+          videoLightboxCaptionEl.textContent =
+            item.caption || `${item.categoryLabel} Minecraft edit formatted for ${item.platform}.`;
+        }
+        if (videoLightboxExtLink) {
+          if (item.url) {
+            videoLightboxExtLink.href = item.url;
+            videoLightboxExtLink.hidden = false;
+          } else {
+            videoLightboxExtLink.hidden = true;
+          }
+        }
+
+        resizeVideoLightboxFrame(item);
+
+        if (item.provider === 'video' && item.url) {
+          const videoEl = document.createElement('video');
+          videoEl.className = 'video-lightbox-player';
+          videoEl.src = item.url;
+          if (item.posterUrl) videoEl.poster = item.posterUrl;
+          videoEl.controls = true;
+          videoEl.autoplay = true;
+          videoEl.playsInline = true;
+          videoEl.addEventListener('loadedmetadata', () => {
+            if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+              item.aspectRatio = clampVideoAspectRatio(videoEl.videoWidth / videoEl.videoHeight) || item.aspectRatio;
+              item.resolutionLabel = `${videoEl.videoWidth}×${videoEl.videoHeight}`;
+              resizeVideoLightboxFrame(item);
+              if (videoLightboxMetaEl) {
+                videoLightboxMetaEl.textContent = [
+                  item.creator,
+                  item.categoryLabel,
+                  item.platform,
+                  item.resolutionLabel,
+                  item.duration,
+                ]
+                  .filter(Boolean)
+                  .join(' · ');
+              }
+            }
+          });
+          videoLightboxFrame.replaceChildren(videoEl);
+        } else if (item.embedUrl) {
+          const iframeEl = document.createElement('iframe');
+          iframeEl.className = 'video-lightbox-iframe';
+          iframeEl.src = item.embedUrl;
+          iframeEl.title = `${item.title} — ${item.platform}`;
+          iframeEl.allow =
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframeEl.allowFullscreen = true;
+          iframeEl.referrerPolicy = 'strict-origin-when-cross-origin';
+          videoLightboxFrame.replaceChildren(iframeEl);
+        } else {
+          mountShowcaseCanvasPlayer(item);
+        }
+      }
+
+      let closeVideoRaf = null;
+
+      function cancelPendingVideoClose() {
+        if (closeVideoRaf !== null) {
+          cancelAnimationFrame(closeVideoRaf);
+          closeVideoRaf = null;
+        }
+        if (closeVideoTimer !== null) {
+          clearTimeout(closeVideoTimer);
+          closeVideoTimer = null;
+        }
+        if (closeVideoTransitionHandler && videoLightboxEl) {
+          videoLightboxEl.removeEventListener('transitionend', closeVideoTransitionHandler);
+          closeVideoTransitionHandler = null;
+        }
+      }
+
+      function openVideoLightbox(visibleIdx, triggerEl) {
+        if (!videoLightboxEl || currentFilteredEdits.length === 0) return;
+        cancelPendingVideoClose();
+        lastVideoTriggerEl = triggerEl || null;
+        isLightboxOpen = true;
+        document.body.classList.add('is-work-lightbox-open');
+        videoLightboxEl.hidden = false;
+        renderVideoLightboxItem(visibleIdx);
+        syncStickyCta();
+        if (window.syncChromeLoop) window.syncChromeLoop();
+        if (prefersReducedMotion) {
+          videoLightboxEl.classList.add('is-visible');
+          videoLightboxEl.focus({ preventScroll: true });
+        } else {
+          void videoLightboxEl.offsetWidth;
+          requestAnimationFrame(() => {
+            if (isLightboxOpen && videoLightboxEl) {
+              videoLightboxEl.classList.add('is-visible');
+              videoLightboxEl.focus({ preventScroll: true });
+            }
+          });
+        }
+      }
+
+      function closeVideoLightbox(options) {
+        if (!videoLightboxEl || activeVideoLightboxIndex === null) return;
+        const restoreFocus = !options || options.restoreFocus !== false;
+        cancelPendingVideoClose();
+        stopShowcasePreviewLoop();
+        const videoEl = videoLightboxFrame ? videoLightboxFrame.querySelector('video') : null;
+        if (videoEl && typeof videoEl.pause === 'function') {
+          videoEl.pause();
+        }
+        isLightboxOpen = false;
+        activeVideoLightboxIndex = null;
+        videoLightboxEl.classList.remove('is-visible');
+        document.body.classList.remove('is-work-lightbox-open');
+        syncStickyCta();
+
+        let didFinish = false;
+        const finishClose = () => {
+          if (didFinish) return;
+          didFinish = true;
+          cancelPendingVideoClose();
+          if (!isLightboxOpen && videoLightboxEl) {
+            if (videoLightboxFrame) videoLightboxFrame.replaceChildren();
+            videoLightboxEl.hidden = true;
+          }
+          if (window.syncChromeLoop) window.syncChromeLoop();
+          if (restoreFocus && lastVideoTriggerEl && lastVideoTriggerEl.isConnected) {
+            lastVideoTriggerEl.focus({ preventScroll: true });
+          }
+        };
+
+        if (prefersReducedMotion) {
+          finishClose();
+        } else {
+          closeVideoTransitionHandler = (e) => {
+            if (e.target === videoLightboxEl && e.propertyName === 'opacity') {
+              finishClose();
+            }
+          };
+          videoLightboxEl.addEventListener('transitionend', closeVideoTransitionHandler);
+          closeVideoRaf = requestAnimationFrame(() => {
+            closeVideoRaf = null;
+            if (!isLightboxOpen && !didFinish) {
+              closeVideoTimer = setTimeout(finishClose, 360);
+            }
+          });
+        }
+      }
+
+      editsFilterBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-edit-category') || 'all';
+          renderEditsGallery(cat);
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const delta = e.key === 'ArrowRight' ? 1 : -1;
+            const nextBtn = editsFilterBtns[(idx + delta + editsFilterBtns.length) % editsFilterBtns.length];
+            if (nextBtn) {
+              nextBtn.focus();
+              renderEditsGallery(nextBtn.getAttribute('data-edit-category') || 'all');
+            }
+          }
+        });
+      });
+
+      if (editsResetFilterBtn) {
+        editsResetFilterBtn.addEventListener('click', () => {
+          renderEditsGallery('all');
+        });
+      }
+
+      if (videoLightboxCloseBtn) {
+        videoLightboxCloseBtn.addEventListener('click', () => closeVideoLightbox());
+      }
+      if (videoLightboxPrevBtn) {
+        videoLightboxPrevBtn.addEventListener('click', () => {
+          if (activeVideoLightboxIndex !== null) {
+            renderVideoLightboxItem(stepLightboxIndex(activeVideoLightboxIndex, -1, currentFilteredEdits.length));
+          }
+        });
+      }
+      if (videoLightboxNextBtn) {
+        videoLightboxNextBtn.addEventListener('click', () => {
+          if (activeVideoLightboxIndex !== null) {
+            renderVideoLightboxItem(stepLightboxIndex(activeVideoLightboxIndex, 1, currentFilteredEdits.length));
+          }
+        });
+      }
+      if (videoLightboxEl) {
+        videoLightboxEl.addEventListener('click', (e) => {
+          const targetEl = e.target;
+          if (
+            targetEl instanceof Element &&
+            !targetEl.closest('#video-lightbox-frame') &&
+            !targetEl.closest('#video-lightbox-book-btn')
+          ) {
+            closeVideoLightbox();
+          }
+        });
+      }
+      if (videoLightboxBookBtn) {
+        videoLightboxBookBtn.addEventListener('click', () => {
+          const currentItem =
+            activeVideoLightboxIndex !== null ? currentFilteredEdits[activeVideoLightboxIndex] : null;
+          closeVideoLightbox({ restoreFocus: false });
+          if (currentItem && typeof setActiveEditFormat === 'function') {
+            setActiveEditFormat(currentItem.categoryLabel);
+          }
+          if (contactDiscordBtn) contactDiscordBtn.click();
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (activeVideoLightboxIndex === null) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeVideoLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderVideoLightboxItem(stepLightboxIndex(activeVideoLightboxIndex, -1, currentFilteredEdits.length));
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          renderVideoLightboxItem(stepLightboxIndex(activeVideoLightboxIndex, 1, currentFilteredEdits.length));
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          balanceMasonryColumns(false);
+          if (isFilterBarFloating && editsCategoryBar && editsFilterShell) {
+            const dockHost = (siteHeader && siteHeader.parentElement) || document.querySelector('.site-stage') || document.body;
+            editsFilterShell.appendChild(editsCategoryBar);
+            editsFilterShell.style.width = '';
+            editsFilterShell.style.height = '';
+            editsCategoryBar.classList.remove('is-floating-island');
+            const freshShellRect = editsFilterShell.getBoundingClientRect();
+            editsFilterShell.style.width = `${freshShellRect.width}px`;
+            editsFilterShell.style.height = `${freshShellRect.height}px`;
+            if (siteHeader && siteHeader.parentElement === dockHost) {
+              siteHeader.insertAdjacentElement('afterend', editsCategoryBar);
+            } else {
+              dockHost.appendChild(editsCategoryBar);
+            }
+            editsCategoryBar.classList.add('is-floating-island');
+          }
+          syncEditsFilterDock();
+          syncFilterIndicator(true);
+          if (activeVideoLightboxIndex !== null && currentFilteredEdits[activeVideoLightboxIndex]) {
+            resizeVideoLightboxFrame(currentFilteredEdits[activeVideoLightboxIndex]);
+          }
+        },
+        { passive: true }
+      );
+
+      if (typeof ResizeObserver === 'function' && editsCategoryBar) {
+        new ResizeObserver(() => {
+          syncFilterIndicator();
+        }).observe(editsCategoryBar);
+      }
+
+      renderEditsGallery('all');
+      syncEditsFilterDock();
+    }
+
+    /* ----------------------------------------------------------------------
        06. Payment Disclosure Drawer
        ---------------------------------------------------------------------- */
     const paymentToggleBtn = document.getElementById('payment-toggle-btn');
@@ -2392,26 +4346,157 @@
     const fallbackTextareaEl = document.getElementById('inquiry-fallback-brief');
     const copyBriefBtn = document.getElementById('inquiry-copy-btn');
     const sendDiscordBtn = document.getElementById('inquiry-send-discord-btn');
+    const isEditsInquiryMode = Boolean(
+      inquiryOverlay && inquiryOverlay.getAttribute('data-inquiry-mode') === 'edits'
+    );
+    const editFormatOptions = document.getElementById('inquiry-edit-format-options');
+    const editFormatIndicator = document.getElementById('inquiry-format-indicator');
+    const editFormatBtns = Array.from(
+      document.querySelectorAll('.inquiry-format-btn[data-edit-format]')
+    );
 
     let inquiryTriggerEl = null;
     let closeModalTimer = null;
     let packageId = 'single';
     let bundleCount = BUNDLE_DEFAULT_COUNT;
-    let retainerCadence = 'Weekly (4 thumbnails / mo)';
-    let budget = getPackageOption('single').defaultBudget;
-    let currentPct = getBudgetProgressPercent('single', budget, bundleCount);
+    let retainerCadence = isEditsInquiryMode
+      ? 'Weekly (4 edits / mo)'
+      : 'Weekly (4 thumbnails / mo)';
+    let editFormat = 'Long-Form';
+    let hasUserAdjustedEditsBudget = false;
+    let budget = isEditsInquiryMode
+      ? getEditFormatOption(editFormat).defaultBudget
+      : getPackageOption('single').defaultBudget;
+    let currentPct = isEditsInquiryMode
+      ? getEditBudgetProgressPercent(editFormat, budget)
+      : getBudgetProgressPercent('single', budget, bundleCount);
     let targetPct = currentPct;
     let displayBudget = budget;
     let sliderAnimId = null;
     let isSliderDragging = false;
     let paymentMethod = 'Wise';
     let paymentTerms = 'Full Upfront';
-    let turnaround = TURNAROUND_CHOICES[0];
+    let turnaround = isEditsInquiryMode
+      ? getEditTurnaroundOptions(editFormat)[0].value
+      : TURNAROUND_CHOICES[0];
     let isTurnaroundOpen = false;
     let mcMode = 'username';
     let mcLookupState = 'idle';
     let mcResolvedSkin = null;
     let mcLookupTimer = null;
+
+    const customFormatDrawer = document.getElementById('inquiry-custom-format-drawer');
+    const customFormatInput = document.getElementById('inquiry-custom-format-input');
+
+    function getActiveBudgetBounds() {
+      if (isEditsInquiryMode) {
+        const spec = getEditFormatOption(editFormat);
+        return {
+          minBudget: spec.minBudget,
+          maxBudget: spec.maxBudget,
+          isMonthly: false,
+        };
+      }
+      const pkg = getPackageOption(packageId, bundleCount);
+      return {
+        minBudget: pkg.minBudget,
+        maxBudget: pkg.maxBudget,
+        isMonthly: pkg.isMonthly,
+      };
+    }
+
+    function getActiveTurnaroundOptions() {
+      return isEditsInquiryMode
+        ? getEditTurnaroundOptions(editFormat)
+        : getTurnaroundOptionsForPackage(packageId);
+    }
+
+    function getActiveRushFee() {
+      return isEditsInquiryMode
+        ? getEditTurnaroundRushFee(editFormat, turnaround)
+        : getTurnaroundRushFee(packageId, turnaround);
+    }
+
+    function clampActiveBudget(val) {
+      return isEditsInquiryMode
+        ? clampBudgetForEditFormat(editFormat, val)
+        : clampBudgetForPackage(packageId, val, bundleCount);
+    }
+
+    function formatActiveBudget(val, rushFee) {
+      return isEditsInquiryMode
+        ? formatEditBudgetLabel(editFormat, val, rushFee)
+        : formatBudgetLabel(packageId, val, bundleCount, rushFee);
+    }
+
+    function getActiveProgressPercent(val) {
+      return isEditsInquiryMode
+        ? getEditBudgetProgressPercent(editFormat, val)
+        : getBudgetProgressPercent(packageId, val, bundleCount);
+    }
+
+    function budgetFromActiveRatio(ratio) {
+      return isEditsInquiryMode
+        ? editBudgetFromProgressRatio(editFormat, ratio)
+        : budgetFromProgressRatio(packageId, ratio, bundleCount);
+    }
+
+    setActiveEditFormat = (nextFormat) => {
+      if (!editFormatBtns.length) return;
+      const rawTarget = String(nextFormat || '').trim() || 'Long-Form';
+      const exactMatch = editFormatBtns.find(
+        (b) => (b.getAttribute('data-edit-format') || '').toLowerCase() === rawTarget.toLowerCase()
+      );
+      const otherBtn = editFormatBtns.find(
+        (b) => (b.getAttribute('data-edit-format') || '').toLowerCase() === 'other'
+      );
+      const matchBtn = exactMatch || otherBtn || editFormatBtns[0];
+      editFormat = matchBtn.getAttribute('data-edit-format') || 'Long-Form';
+      editFormatBtns.forEach((b) => {
+        const active = b === matchBtn;
+        b.classList.toggle('is-selected', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const isOther = editFormat.toLowerCase() === 'other';
+      if (customFormatDrawer) {
+        customFormatDrawer.classList.toggle('is-open', isOther);
+        customFormatDrawer.setAttribute('aria-hidden', isOther ? 'false' : 'true');
+      }
+      if (customFormatInput) {
+        customFormatInput.tabIndex = isOther ? 0 : -1;
+        if (!exactMatch && isOther && rawTarget.toLowerCase() !== 'other') {
+          customFormatInput.value = rawTarget;
+        }
+      }
+
+      if (isEditsInquiryMode) {
+        const spec = getEditFormatOption(editFormat);
+        budget = hasUserAdjustedEditsBudget
+          ? clampBudgetForEditFormat(editFormat, budget)
+          : spec.defaultBudget;
+        if (typeof renderTurnaroundOptionsForEditFormat === 'function') {
+          renderTurnaroundOptionsForEditFormat(editFormat);
+        }
+        if (typeof syncInquiryPackageUI === 'function') {
+          syncInquiryPackageUI();
+        }
+        if (typeof springSliderTo === 'function') {
+          springSliderTo(getActiveProgressPercent(budget));
+        }
+      }
+      syncInquiryIndicators();
+    };
+
+    editFormatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-edit-format') || 'Long-Form';
+        setActiveEditFormat(chosen);
+        if (chosen.toLowerCase() === 'other' && customFormatInput) {
+          setTimeout(() => customFormatInput.focus({ preventScroll: true }), 80);
+        }
+      });
+    });
     let mcLookupController = null;
     let mcSkinUpload = null;
     const attachments = [];
@@ -2437,10 +4522,18 @@
         indicatorEl.hidden = true;
         return;
       }
+      const wasHidden = indicatorEl.hidden || !indicatorEl.style.width;
+      if (wasHidden) {
+        indicatorEl.style.transition = 'none';
+      }
       indicatorEl.hidden = false;
       indicatorEl.style.width = `${targetBtn.offsetWidth}px`;
       indicatorEl.style.height = `${targetBtn.offsetHeight}px`;
       indicatorEl.style.transform = `translate3d(${targetBtn.offsetLeft}px, ${targetBtn.offsetTop}px, 0)`;
+      if (wasHidden) {
+        void indicatorEl.offsetWidth;
+        indicatorEl.style.transition = '';
+      }
     }
 
     function syncInquiryIndicators() {
@@ -2464,10 +4557,17 @@
       } else if (cadenceIndicator) {
         cadenceIndicator.hidden = true;
       }
+
+      if (editFormatIndicator && editFormatBtns.length) {
+        const selectedFormatBtn = editFormatBtns.find(
+          (btn) => (btn.getAttribute('data-edit-format') || '').toLowerCase() === editFormat.toLowerCase()
+        );
+        positionIndicator(editFormatIndicator, selectedFormatBtn);
+      }
     }
 
     function renderBudgetSliderVisual() {
-      const rushFee = getTurnaroundRushFee(packageId, turnaround);
+      const rushFee = getActiveRushFee();
       const clampedPct = Math.max(0, Math.min(100, currentPct));
       if (rangeFillEl) rangeFillEl.style.width = `${clampedPct}%`;
       if (rangeThumbEl) rangeThumbEl.style.left = `${clampedPct}%`;
@@ -2476,44 +4576,44 @@
         if (rushFee > 0) rushNoteEl.textContent = `+$${rushFee} rush`;
       }
       if (budgetReadoutEl) {
-        budgetReadoutEl.textContent = formatBudgetLabel(
-          packageId,
-          clampBudgetForPackage(packageId, displayBudget, bundleCount),
-          bundleCount,
+        budgetReadoutEl.textContent = formatActiveBudget(
+          clampActiveBudget(displayBudget),
           rushFee
         );
       }
       if (sliderEl) {
-        const activePkg = getPackageOption(packageId, bundleCount);
-        const clampedVal = clampBudgetForPackage(packageId, budget, bundleCount);
-        const totalMin = activePkg.minBudget + rushFee;
-        const totalMax = activePkg.maxBudget + rushFee;
+        const bounds = getActiveBudgetBounds();
+        const clampedVal = clampActiveBudget(budget);
+        const totalMin = bounds.minBudget + rushFee;
+        const totalMax = bounds.maxBudget + rushFee;
         const totalNow = clampedVal + rushFee;
         sliderEl.setAttribute('aria-valuemin', String(totalMin));
         sliderEl.setAttribute('aria-valuemax', String(totalMax));
         sliderEl.setAttribute('aria-valuenow', String(totalNow));
         sliderEl.setAttribute(
           'aria-valuetext',
-          formatBudgetLabel(packageId, clampedVal, bundleCount, rushFee)
+          formatActiveBudget(clampedVal, rushFee)
         );
       }
     }
 
     function syncBudgetScaleLabels() {
-      const activePkg = getPackageOption(packageId, bundleCount);
-      const rushFee = getTurnaroundRushFee(packageId, turnaround);
+      const bounds = getActiveBudgetBounds();
+      const rushFee = getActiveRushFee();
       if (sliderLabelEl) {
-        sliderLabelEl.textContent = activePkg.isMonthly
+        sliderLabelEl.textContent = bounds.isMonthly
           ? 'Monthly Retainer Budget'
           : 'Estimated Budget';
       }
       if (budgetMinLabelEl) {
-        budgetMinLabelEl.textContent = `$${(activePkg.minBudget + rushFee).toLocaleString('en-US')}${activePkg.isMonthly ? ' / mo' : ''}`;
+        budgetMinLabelEl.textContent = `$${(bounds.minBudget + rushFee).toLocaleString('en-US')}${bounds.isMonthly ? ' / mo' : ''}`;
       }
       if (budgetMaxLabelEl) {
-        budgetMaxLabelEl.textContent = `$${(activePkg.maxBudget + rushFee).toLocaleString('en-US')}+${activePkg.isMonthly ? ' / mo' : ''}`;
+        budgetMaxLabelEl.textContent = `$${(bounds.maxBudget + rushFee).toLocaleString('en-US')}+${bounds.isMonthly ? ' / mo' : ''}`;
       }
     }
+
+    let sliderLastMs = 0;
 
     function springSliderTo(nextPct) {
       targetPct = Math.min(100, Math.max(0, Number.isFinite(nextPct) ? nextPct : 0));
@@ -2523,24 +4623,28 @@
           sliderAnimId = null;
         }
         currentPct = targetPct;
-        displayBudget = budgetFromProgressRatio(packageId, targetPct / 100, bundleCount);
+        displayBudget = budget;
         renderBudgetSliderVisual();
         return;
       }
       if (sliderAnimId !== null) return;
 
-      const tickSlider = () => {
+      sliderLastMs = performance.now();
+      const tickSlider = (now) => {
+        const dt = Math.min(0.08, Math.max(0.008, (now - sliderLastMs) / 1000));
+        sliderLastMs = now;
         const delta = targetPct - currentPct;
-        if (Math.abs(delta) <= 0.04) {
+        if (Math.abs(delta) <= 0.08) {
           currentPct = targetPct;
-          displayBudget = budgetFromProgressRatio(packageId, targetPct / 100, bundleCount);
+          displayBudget = budget;
           renderBudgetSliderVisual();
           sliderAnimId = null;
           return;
         }
-        const damping = isSliderDragging ? 0.36 : 0.22;
-        currentPct += delta * damping;
-        displayBudget = budgetFromProgressRatio(packageId, currentPct / 100, bundleCount);
+        const rate = isSliderDragging ? 32 : 18;
+        const alpha = 1 - Math.exp(-rate * dt);
+        currentPct += delta * alpha;
+        displayBudget = budgetFromActiveRatio(currentPct / 100);
         renderBudgetSliderVisual();
         sliderAnimId = requestAnimationFrame(tickSlider);
       };
@@ -2550,7 +4654,11 @@
     function syncInquiryPackageUI() {
       const activePkg = getPackageOption(packageId, bundleCount);
       if (bundlePriceEl) bundlePriceEl.textContent = getPackageOption('bundle', bundleCount).priceTag;
-      if (bundleSubEl) bundleSubEl.textContent = getPackageOption('bundle', bundleCount).subtitle;
+      if (bundleSubEl) {
+        bundleSubEl.textContent = isEditsInquiryMode
+          ? `${bundleCount} edits · Priority queue · Consistent pacing`
+          : getPackageOption('bundle', bundleCount).subtitle;
+      }
 
       pkgCards.forEach((btn) => {
         const selected = btn.getAttribute('data-pkg-id') === packageId;
@@ -2569,7 +4677,9 @@
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
       }
-      if (bundleReadout) bundleReadout.textContent = `${bundleCount} thumbnails`;
+      if (bundleReadout) {
+        bundleReadout.textContent = `${bundleCount} ${isEditsInquiryMode ? 'edits' : 'thumbnails'}`;
+      }
 
       if (cadenceDrawer) {
         const isRetainer = activePkg.isMonthly;
@@ -2613,6 +4723,7 @@
       isInquiryOpen = true;
       document.body.classList.add('is-inquiry-open');
       inquiryOverlay.hidden = false;
+      syncInquiryIndicators();
       if (contactDiscordBtn) contactDiscordBtn.setAttribute('aria-expanded', 'true');
       if (stickyCtaBtn) stickyCtaBtn.setAttribute('aria-expanded', 'true');
       syncStickyCta();
@@ -2720,8 +4831,7 @@
       });
     }
 
-    function renderTurnaroundOptionsForPackage(nextPackageId) {
-      const options = getTurnaroundOptionsForPackage(nextPackageId);
+    function renderTurnaroundMenu(options, preserveTier) {
       if (!turnaroundMenu || options.length === 0) {
         turnaround = '';
         setTurnaroundOpen(false);
@@ -2729,7 +4839,14 @@
       }
 
       const validValues = options.map((o) => o.value);
-      const nextChoice = validValues.includes(turnaround) ? turnaround : options[0].value;
+      let nextChoice = validValues.includes(turnaround) ? turnaround : options[0].value;
+      if (preserveTier && !validValues.includes(turnaround)) {
+        if (/rush/i.test(turnaround)) {
+          nextChoice = (options.find((o) => o.rushFee > 0) || options[0]).value;
+        } else if (/flexible/i.test(turnaround)) {
+          nextChoice = (options.find((o) => /flexible/i.test(o.value)) || options[0]).value;
+        }
+      }
       turnaround = nextChoice;
       if (turnaroundValueEl) turnaroundValueEl.textContent = nextChoice;
 
@@ -2780,10 +4897,18 @@
       );
     }
 
+    function renderTurnaroundOptionsForPackage(nextPackageId) {
+      renderTurnaroundMenu(getTurnaroundOptionsForPackage(nextPackageId), false);
+    }
+
+    function renderTurnaroundOptionsForEditFormat(nextFormat) {
+      renderTurnaroundMenu(getEditTurnaroundOptions(nextFormat), true);
+    }
+
     if (turnaroundTrigger) {
       turnaroundTrigger.addEventListener('click', () => setTurnaroundOpen(!isTurnaroundOpen));
       turnaroundTrigger.addEventListener('keydown', (e) => {
-        const pkgOpts = getTurnaroundOptionsForPackage(packageId).map((o) => o.value);
+        const pkgOpts = getActiveTurnaroundOptions().map((o) => o.value);
         if (pkgOpts.length === 0) return;
         const idx = Math.max(0, pkgOpts.indexOf(turnaround));
         if (e.key === 'ArrowDown') {
@@ -2872,10 +4997,12 @@
       });
     });
 
-    if (typeof ResizeObserver === 'function' && pkgContainer) {
-      new ResizeObserver(syncInquiryIndicators).observe(pkgContainer);
-      if (bundleOptions) new ResizeObserver(syncInquiryIndicators).observe(bundleOptions);
-      if (cadenceOptions) new ResizeObserver(syncInquiryIndicators).observe(cadenceOptions);
+    if (typeof ResizeObserver === 'function') {
+      const indicatorObserver = new ResizeObserver(syncInquiryIndicators);
+      if (pkgContainer) indicatorObserver.observe(pkgContainer);
+      if (bundleOptions) indicatorObserver.observe(bundleOptions);
+      if (cadenceOptions) indicatorObserver.observe(cadenceOptions);
+      if (editFormatOptions) indicatorObserver.observe(editFormatOptions);
     }
 
     // Fluid Slider
@@ -2884,7 +5011,7 @@
       const rect = sliderEl.getBoundingClientRect();
       if (rect.width <= 0) return;
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      budget = budgetFromProgressRatio(packageId, ratio, bundleCount);
+      budget = budgetFromActiveRatio(ratio);
       springSliderTo(ratio * 100);
     }
 
@@ -2895,6 +5022,7 @@
         sliderEl.focus({ preventScroll: true });
         sliderEl.setPointerCapture(e.pointerId);
         isSliderDragging = true;
+        if (isEditsInquiryMode) hasUserAdjustedEditsBudget = true;
         if (sliderBox) sliderBox.classList.add('is-dragging');
         applySliderClientX(e.clientX);
       });
@@ -2906,11 +5034,29 @@
         if (!isSliderDragging) return;
         isSliderDragging = false;
         if (sliderBox) sliderBox.classList.remove('is-dragging');
-        springSliderTo(getBudgetProgressPercent(packageId, budget, bundleCount));
+        springSliderTo(getActiveProgressPercent(budget));
       };
       sliderEl.addEventListener('pointerup', finishSliderDrag);
       sliderEl.addEventListener('pointercancel', finishSliderDrag);
       sliderEl.addEventListener('keydown', (e) => {
+        if (isEditsInquiryMode) {
+          const spec = getEditFormatOption(editFormat);
+          let nextVal = budget;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') nextVal = stepEditBudget(editFormat, budget, 1, 1);
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') nextVal = stepEditBudget(editFormat, budget, -1, 1);
+          else if (e.key === 'PageUp') nextVal = stepEditBudget(editFormat, budget, 1, 3);
+          else if (e.key === 'PageDown') nextVal = stepEditBudget(editFormat, budget, -1, 3);
+          else if (e.key === 'Home') nextVal = spec.minBudget;
+          else if (e.key === 'End') nextVal = spec.maxBudget;
+          else return;
+
+          e.preventDefault();
+          hasUserAdjustedEditsBudget = true;
+          budget = clampBudgetForEditFormat(editFormat, nextVal);
+          springSliderTo(getEditBudgetProgressPercent(editFormat, budget));
+          return;
+        }
+
         const pkg = getPackageOption(packageId, bundleCount);
         let nextVal = budget;
         const bigStep = pkg.step * 3;
@@ -3563,12 +5709,23 @@
         }
       }
 
+      const resolvedEditFormat = (() => {
+        if (!isEditsInquiryMode) return '';
+        const customVal = customFormatInput ? customFormatInput.value.trim() : '';
+        if (editFormat.toLowerCase() === 'other' && customVal) {
+          return `Other (${customVal})`;
+        }
+        return editFormat;
+      })();
+
       return formatInquiryBrief({
+        inquiryMode: isEditsInquiryMode ? 'edits' : 'thumbnails',
+        editFormat: resolvedEditFormat,
         packageId,
         bundleCount,
         retainerCadence,
         customCadence: customCadenceInput ? customCadenceInput.value : '',
-        budget: clampBudgetForPackage(packageId, budget, bundleCount),
+        budget: clampActiveBudget(budget),
         paymentMethod,
         paymentTerms,
         channel,
@@ -3663,6 +5820,9 @@
       fallbackTextareaEl.addEventListener('focus', () => fallbackTextareaEl.select());
     }
 
+    if (isEditsInquiryMode) {
+      renderTurnaroundOptionsForEditFormat(editFormat);
+    }
     syncInquiryPackageUI();
 
     /* ----------------------------------------------------------------------

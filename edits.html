@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en" class="page-edits">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edits — Jz</title>
+    <meta
+      name="description"
+      content="Jze Minecraft video editing showcase across YouTube long-form, Shorts, TikTok, Instagram Reels, montages, motion graphics, and advertising."
+    />
+    <meta property="og:title" content="Edits — Jz" />
+    <meta property="og:description" content="Jz | Video Edits & Motion Showcase" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Jz" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      (function () {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          document.documentElement.classList.add('is-page-entering');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="page-edits-body">
+    <div class="site-stage">
+      <!-- Full-Page Animated Liquid-Chrome & Grain Backdrop -->
+      <div
+        class="hero-chrome-layer"
+        id="hero-chrome-backdrop"
+        data-testid="hero-chrome-backdrop"
+        aria-hidden="true"
+      >
+        <canvas class="hero-chrome-canvas" id="hero-chrome-canvas" width="224" height="160"></canvas>
+        <div class="hero-chrome-grain" id="hero-chrome-grain"></div>
+      </div>
+
+      <!-- Top Navigation Bar (3-Zone Editorial Header) -->
+      <header class="site-header" id="site-header">
+        <div class="header-inner">
+          <a
+            href="./index.html"
+            class="brand-btn"
+            id="home-btn"
+            data-page-transition="home"
+            aria-label="Jze home"
+          >
+            <img
+              src="./assets/brand-logo.webp"
+              alt="Jze"
+              class="brand-logo-img"
+              width="35"
+              height="22"
+              decoding="async"
+            />
+          </a>
+
+          <nav class="header-nav" aria-label="Primary Navigation">
+            <a
+              href="https://jze.gumroad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-link"
+              id="shop-btn"
+            >
+              Shop
+            </a>
+            <a
+              href="./index.html"
+              class="nav-link"
+              id="thumbnails-btn"
+              data-page-transition="thumbnails"
+            >
+              Thumbnails
+            </a>
+            <a
+              href="./edits.html"
+              class="nav-link is-active"
+              id="edits-btn"
+              aria-current="page"
+            >
+              Edits
+            </a>
+          </nav>
+
+          <button type="button" class="nav-cta" id="hire-btn">
+            <span class="sticky-cta-sheen" aria-hidden="true"></span>
+            <span class="nav-cta-label">Hire me</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-main edits-page-main" id="edits-stage">
+        <!-- Work Video Gallery -->
+        <section class="edits-work-section" id="edits-work" aria-label="Video Editing Work">
+          <div class="edits-intro-bar">
+            <div class="edits-heading-group">
+              <h1 class="edits-headline">
+                Selected <em class="hero-italic">edits.</em>
+              </h1>
+            </div>
+
+            <div class="edits-filter-shell">
+              <div
+                class="edits-filter-bar"
+                id="edits-category-bar"
+                role="tablist"
+                aria-label="Filter edits by category"
+              >
+                <span class="edits-filter-indicator" id="edits-filter-indicator" aria-hidden="true" hidden></span>
+                <button type="button" role="tab" aria-selected="true" class="edits-filter-btn is-selected" data-edit-category="all">
+                  All
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="edits-filter-btn" data-edit-category="long-form">
+                  Long-Form
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="edits-filter-btn" data-edit-category="short-form">
+                  Short-Form
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="edits-filter-btn" data-edit-category="montage">
+                  Montage
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="edits-filter-btn" data-edit-category="motion">
+                  Motion
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="edits-filter-btn" data-edit-category="advertising">
+                  Advertising
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="edits-masonry-grid"
+            id="edits-masonry-grid"
+            data-testid="edits-gallery"
+            aria-live="polite"
+          ></div>
+
+          <div class="edits-empty-state" id="edits-empty-state" hidden>
+            <p class="edits-empty-title">No edits in this category yet.</p>
+            <button type="button" class="edits-reset-btn" id="edits-reset-filter-btn">Show all edits</button>
+          </div>
+        </section>
+
+        <!-- Contact / Reachout -->
+        <section class="contact-section" id="contact" data-reveal="" aria-label="Contact">
+          <div class="section-bar">
+            <h2 class="section-title">Contact</h2>
+            <button
+              type="button"
+              class="payment-toggle-btn"
+              id="payment-toggle-btn"
+              aria-expanded="false"
+              aria-controls="payment-drawer"
+            >
+              Payment
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-statement">
+              <p class="contact-headline">
+                Start an <em class="hero-italic">edit.</em>
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="contact-discord-btn"
+              id="contact-discord-btn"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+            >
+              Let's Work Together
+            </button>
+          </div>
+
+          <div class="payment-drawer" id="payment-drawer" aria-hidden="true">
+            <div class="payment-drawer-inner">
+              <div class="payment-strip" role="region" aria-label="Accepted payment methods">
+                <img
+                  src="./assets/wise-logo.webp"
+                  alt="Wise"
+                  width="140"
+                  height="32"
+                  class="payment-logo-img payment-logo-wise"
+                  decoding="async"
+                />
+                <img
+                  src="./assets/remitly-logo.webp"
+                  alt="Remitly"
+                  width="134"
+                  height="32"
+                  class="payment-logo-img payment-logo-remitly"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Minimal Architectural Footer -->
+      <footer class="site-footer" data-reveal="" aria-label="Site Footer">
+        <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true">
+          <defs>
+            <linearGradient id="footer-frosted-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#111111" stop-opacity="0.56" />
+              <stop offset="48%" stop-color="#111111" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#111111" stop-opacity="0.48" />
+            </linearGradient>
+            <linearGradient id="footer-frosted-glass-hover" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#111111" stop-opacity="0.78" />
+              <stop offset="48%" stop-color="#111111" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#111111" stop-opacity="0.70" />
+            </linearGradient>
+            <linearGradient id="footer-shine-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.75" />
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+
+            <g id="glyph-behance">
+              <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+            </g>
+            <g id="glyph-discord">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+            </g>
+            <g id="glyph-youtube">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </g>
+            <g
+              id="glyph-instagram"
+              fill="none"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </g>
+            <g
+              id="glyph-linkme"
+              fill="none"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </g>
+
+            <mask id="mask-behance">
+              <use href="#glyph-behance" fill="#ffffff" />
+            </mask>
+            <mask id="mask-discord">
+              <use href="#glyph-discord" fill="#ffffff" />
+            </mask>
+            <mask id="mask-youtube">
+              <use href="#glyph-youtube" fill="#ffffff" />
+            </mask>
+            <mask id="mask-instagram">
+              <use href="#glyph-instagram" stroke="#ffffff" />
+            </mask>
+            <mask id="mask-linkme">
+              <use href="#glyph-linkme" stroke="#ffffff" />
+            </mask>
+          </defs>
+        </svg>
+
+        <div class="footer-inner">
+          <nav class="footer-links" aria-label="Social and portfolio links">
+            <a
+              href="https://be.net/jzfe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--fill"
+              aria-label="Behance"
+              title="Behance"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-behance" class="footer-glyph" />
+                <g mask="url(#mask-behance)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://discord.com/users/1071929676223762452"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--fill"
+              aria-label="Discord"
+              title="Discord"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-discord" class="footer-glyph" />
+                <g mask="url(#mask-discord)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@jzfeu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--fill"
+              aria-label="YouTube"
+              title="YouTube"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-youtube" class="footer-glyph" />
+                <g mask="url(#mask-youtube)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/jzfeu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--stroke"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-instagram" class="footer-glyph" />
+                <g mask="url(#mask-instagram)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+            <a
+              href="https://link.me/jze"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link footer-icon-link footer-icon-link--stroke"
+              aria-label="Link.me"
+              title="Link.me"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-linkme" class="footer-glyph" />
+                <g mask="url(#mask-linkme)">
+                  <rect
+                    class="footer-shine-bar"
+                    x="-14"
+                    y="-6"
+                    width="14"
+                    height="36"
+                    fill="url(#footer-shine-beam)"
+                  />
+                </g>
+              </svg>
+            </a>
+          </nav>
+
+          <span class="footer-copy">&copy; <span id="footer-year">2026</span> Jze</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Adaptive Multi-Resolution Video Lightbox -->
+    <div
+      class="video-lightbox"
+      id="video-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video preview"
+      tabindex="-1"
+      hidden
+    >
+      <div class="video-lightbox-stage" id="video-lightbox-stage">
+        <div class="video-lightbox-frame" id="video-lightbox-frame"></div>
+
+        <button
+          type="button"
+          id="video-lightbox-book-btn"
+          class="video-lightbox-plane-btn"
+          aria-label="Request similar edit"
+          title="Request similar edit"
+        >
+          <span class="sticky-cta-sheen" aria-hidden="true"></span>
+          <svg
+            class="sticky-cta-icon"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M21.45 2.55a1.15 1.15 0 0 1 .29 1.24l-6.48 16.92a1.15 1.15 0 0 1-2.12.08l-3.04-6.71a.85.85 0 0 0-.39-.39L3.0 10.65a1.15 1.15 0 0 1 .08-2.12L20 2.05a1.15 1.15 0 0 1 1.45.5Zm-2.85 2.08-8.18 8.18.92.42 7.26-8.6Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Discreet Bottom-Center Sticky CTA -->
+    <button
+      type="button"
+      id="sticky-discord-btn"
+      class="sticky-cta-btn"
+      aria-label="Message on Discord"
+      title="Message on Discord"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <span class="sticky-cta-sheen" aria-hidden="true"></span>
+      <svg
+        class="sticky-cta-icon"
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M21.45 2.55a1.15 1.15 0 0 1 .29 1.24l-6.48 16.92a1.15 1.15 0 0 1-2.12.08l-3.04-6.71a.85.85 0 0 0-.39-.39L3.0 10.65a1.15 1.15 0 0 1 .08-2.12L20 2.05a1.15 1.15 0 0 1 1.45.5Zm-2.85 2.08-8.18 8.18.92.42 7.26-8.6Z"
+        />
+      </svg>
+    </button>
+
+    <!-- Video Editing Reachout / Commission Inquiry Window -->
+    <div
+      class="inquiry-overlay"
+      id="commission-inquiry-overlay"
+      data-inquiry-mode="edits"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inquiry-title"
+      hidden
+    >
+      <div class="inquiry-shell" id="inquiry-shell">
+        <div class="inquiry-window">
+          <div class="inquiry-topbar">
+            <a
+              href="https://discord.com/users/1071929676223762452"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inquiry-icon-btn"
+              aria-label="Open Jze on Discord"
+              title="Open Discord"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#glyph-discord" fill="currentColor" />
+              </svg>
+            </a>
+
+            <span class="inquiry-topbar-kicker">Jze Video Edit Reachout</span>
+
+            <button
+              type="button"
+              class="inquiry-icon-btn"
+              id="inquiry-close-btn"
+              aria-label="Close editing inquiry"
+              title="Close"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="inquiry-header">
+            <h2 id="inquiry-title" class="inquiry-headline">
+              Start an <em class="hero-italic">edit.</em>
+            </h2>
+            <p class="inquiry-subtitle">
+              Choose your video style, set your budget, and share footage details for Discord.
+            </p>
+          </div>
+
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+
+            <!-- Video Edit Style / Format -->
+            <div class="inquiry-field">
+              <span class="inquiry-label">Video Format / Style</span>
+              <div class="inquiry-format-grid" id="inquiry-edit-format-options" role="group" aria-label="Video format">
+                <span class="inquiry-format-indicator" id="inquiry-format-indicator" aria-hidden="true" hidden></span>
+                <button type="button" class="inquiry-format-btn is-selected" data-edit-format="Long-Form" aria-pressed="true">Long-Form</button>
+                <button type="button" class="inquiry-format-btn" data-edit-format="Short-Form" aria-pressed="false">Short-Form</button>
+                <button type="button" class="inquiry-format-btn" data-edit-format="Montage" aria-pressed="false">Montage</button>
+                <button type="button" class="inquiry-format-btn" data-edit-format="Other" aria-pressed="false">Other</button>
+              </div>
+              <div class="inquiry-custom-cadence-drawer inquiry-custom-format-drawer" id="inquiry-custom-format-drawer" aria-hidden="true">
+                <div class="inquiry-custom-cadence-inner">
+                  <label for="inquiry-custom-format-input" class="sr-only">Specify custom video format or style</label>
+                  <input
+                    id="inquiry-custom-format-input"
+                    type="text"
+                    tabindex="-1"
+                    class="inquiry-input"
+                    placeholder="Specify video style (e.g. Trailer, Motion Graphics, Documentary)"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Fluid Spring Pointer-Tracked Budget Slider -->
+            <div class="inquiry-group inquiry-slider-box" id="inquiry-slider-box">
+              <div class="inquiry-slider-head">
+                <span id="inquiry-budget-label" class="inquiry-label">Estimated Budget</span>
+                <span class="inquiry-budget-right">
+                  <span class="inquiry-rush-note" id="inquiry-rush-note" hidden>+$20 rush</span>
+                  <output class="inquiry-budget-readout" id="inquiry-budget-readout" data-testid="budget-readout">$200</output>
+                </span>
+              </div>
+
+              <div
+                id="inquiry-budget-slider"
+                role="slider"
+                tabindex="0"
+                class="inquiry-fluid-slider"
+                data-testid="budget-slider"
+                aria-labelledby="inquiry-budget-label"
+                aria-valuemin="120"
+                aria-valuemax="5000"
+                aria-valuenow="200"
+                aria-valuetext="$200"
+              >
+                <div class="inquiry-range-track" aria-hidden="true">
+                  <div class="inquiry-range-fill" id="inquiry-range-fill" style="width: 15.52%"></div>
+                </div>
+                <div class="inquiry-range-thumb" id="inquiry-range-thumb" aria-hidden="true" style="left: 15.52%"></div>
+              </div>
+
+              <div class="inquiry-slider-scale" aria-hidden="true">
+                <span id="inquiry-budget-min-label">$120</span>
+                <span id="inquiry-budget-max-label">$5,000+</span>
+              </div>
+            </div>
+
+            <!-- Payment Method & Upfront Schedule -->
+            <div class="inquiry-payment-grid">
+              <div class="inquiry-field">
+                <span class="inquiry-label">Payment Method</span>
+                <div class="inquiry-segment-track" id="inquiry-payment-method-track" role="group" aria-label="Payment method">
+                  <span class="inquiry-segment-indicator" id="inquiry-payment-method-indicator" aria-hidden="true"></span>
+                  <button type="button" class="inquiry-segment-btn is-selected" data-payment-method="Wise" aria-pressed="true">
+                    <span class="inquiry-segment-text">Wise</span>
+                  </button>
+                  <button type="button" class="inquiry-segment-btn" data-payment-method="Remitly" aria-pressed="false">
+                    <span class="inquiry-segment-text">Remitly</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="inquiry-field">
+                <span class="inquiry-label">Payment Schedule</span>
+                <div class="inquiry-segment-track" id="inquiry-payment-terms-track" role="group" aria-label="Payment schedule">
+                  <span class="inquiry-segment-indicator" id="inquiry-payment-terms-indicator" aria-hidden="true"></span>
+                  <button type="button" class="inquiry-segment-btn is-selected" data-payment-terms="Full Upfront" aria-pressed="true">
+                    <span class="inquiry-segment-text">Full Upfront</span>
+                  </button>
+                  <button type="button" class="inquiry-segment-btn" data-payment-terms="50% Upfront" aria-pressed="false">
+                    <span class="inquiry-segment-text">50% Upfront</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Channel & Turnaround -->
+            <div class="inquiry-grid-2" id="inquiry-channel-turnaround-grid">
+              <div class="inquiry-field">
+                <label for="inquiry-channel-input" class="inquiry-label">
+                  Channel Name or Social URL <span class="inquiry-req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="inquiry-channel-input"
+                  type="text"
+                  class="inquiry-input"
+                  placeholder="e.g. @Wisp or youtube.com/@channel"
+                  aria-invalid="false"
+                />
+                <span class="inquiry-error" id="inquiry-channel-error" hidden></span>
+              </div>
+
+              <div class="inquiry-field" id="inquiry-turnaround-field">
+                <span id="inquiry-turnaround-label" class="inquiry-label">Turnaround</span>
+                <div class="inquiry-dropdown" id="inquiry-turnaround-wrap">
+                  <button
+                    id="inquiry-turnaround-trigger"
+                    type="button"
+                    class="inquiry-dropdown-trigger"
+                    role="combobox"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="inquiry-turnaround-listbox"
+                    aria-labelledby="inquiry-turnaround-label"
+                  >
+                    <span class="inquiry-dropdown-value" id="inquiry-turnaround-value">Standard (5–7 days)</span>
+                    <svg
+                      class="inquiry-dropdown-chevron"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+
+                  <div
+                    id="inquiry-turnaround-listbox"
+                    role="listbox"
+                    aria-labelledby="inquiry-turnaround-label"
+                    aria-hidden="true"
+                    class="inquiry-dropdown-menu"
+                  >
+                    <button type="button" role="option" aria-selected="true" tabindex="-1" class="inquiry-dropdown-option is-selected" data-turnaround-choice="Standard (5–7 days)">
+                      <span class="inquiry-dropdown-option-label">Standard (5–7 days)</span>
+                      <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    </button>
+                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Rush (Up to 48h · +$20)">
+                      <span class="inquiry-dropdown-option-label">Rush (Up to 48h · +$20)</span>
+                      <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="20 6 9 17 4 12" /></svg>
+                    </button>
+                    <button type="button" role="option" aria-selected="false" tabindex="-1" class="inquiry-dropdown-option" data-turnaround-choice="Flexible / No rush">
+                      <span class="inquiry-dropdown-option-label">Flexible / No rush</span>
+                      <svg class="inquiry-dropdown-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="20 6 9 17 4 12" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inquiry-field">
+              <label for="inquiry-video-title-input" class="inquiry-label">
+                Project Title / Footage Link <span class="inquiry-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inquiry-video-title-input"
+                type="text"
+                class="inquiry-input"
+                placeholder="e.g. 100 Days Hardcore (45m raw footage) or Drive link"
+                aria-invalid="false"
+              />
+              <span class="inquiry-error" id="inquiry-video-title-error" hidden></span>
+            </div>
+
+            <div class="inquiry-field">
+              <label for="inquiry-description-input" class="inquiry-label">
+                Editing Direction &amp; Pacing Notes <span class="inquiry-req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="inquiry-description-input"
+                rows="3"
+                class="inquiry-input inquiry-textarea"
+                placeholder="Share reference pacing, subtitle/motion style, music vibe, or target length..."
+                aria-invalid="false"
+              ></textarea>
+              <span class="inquiry-error" id="inquiry-description-error" hidden></span>
+            </div>
+
+            <!-- Reference Images -->
+            <div class="inquiry-field">
+              <label for="inquiry-file-upload" class="inquiry-label">
+                Style Screenshots / Assets (Optional, up to 6)
+              </label>
+              <div class="inquiry-dropzone" id="inquiry-dropzone">
+                <input
+                  id="inquiry-file-upload"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  class="sr-only"
+                />
+                <div class="inquiry-dropzone-copy">
+                  <span class="inquiry-dropzone-title">Drop, browse, or paste (Ctrl+V) style screenshots</span>
+                  <span class="inquiry-dropzone-sub">
+                    Uploaded automatically to a shareable cloud link so you can paste straight into Discord
+                  </span>
+                </div>
+                <button type="button" class="inquiry-upload-btn" id="inquiry-browse-btn">Browse files</button>
+              </div>
+              <div class="inquiry-attachments" id="inquiry-attachments" aria-label="Attached references" hidden></div>
+            </div>
+
+            <p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite" hidden></p>
+
+            <div class="inquiry-field" id="inquiry-fallback-wrap" hidden>
+              <label for="inquiry-fallback-brief" class="inquiry-label">Formatted Brief (Ready to Copy)</label>
+              <textarea
+                id="inquiry-fallback-brief"
+                readonly
+                rows="6"
+                class="inquiry-input inquiry-textarea inquiry-brief-fallback"
+              ></textarea>
+            </div>
+
+            <div class="inquiry-footer">
+              <button type="button" class="inquiry-secondary-btn" id="inquiry-copy-btn">
+                Copy Inquiry Brief
+              </button>
+
+              <a
+                href="https://discord.com/users/1071929676223762452"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-discord-btn inquiry-primary-btn"
+                id="inquiry-send-discord-btn"
+              >
+                Send on Discord ↗
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-transition-veil" id="page-transition-veil" aria-hidden="true"></div>
+
+    <script src="./config.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

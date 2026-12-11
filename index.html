@@ -23,6 +23,19 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
+    <script>
+      (function () {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var raw = sessionStorage.getItem('jze:pageTransition');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.ts === 'number' && Date.now() - parsed.ts < 5000) {
+            document.documentElement.classList.add('is-page-entering');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div class="site-stage">
@@ -63,9 +76,20 @@
             >
               Shop
             </a>
+            <a
+              href="./edits.html"
+              class="nav-link"
+              id="edits-btn"
+              data-page-transition="edits"
+            >
+              Edits
+            </a>
           </nav>
 
-          <button type="button" class="nav-cta" id="hire-btn">Hire me</button>
+          <button type="button" class="nav-cta" id="hire-btn">
+            <span class="sticky-cta-sheen" aria-hidden="true"></span>
+            <span class="nav-cta-label">Hire me</span>
+          </button>
         </div>
       </header>
 
@@ -860,6 +884,8 @@
         </div>
       </div>
     </div>
+
+    <div class="page-transition-veil" id="page-transition-veil" aria-hidden="true"></div>
 
     <script src="./config.js"></script>
     <script src="./script.js"></script>
