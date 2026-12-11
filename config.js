@@ -19,12 +19,10 @@ window.JZE_SITE_CONFIG = Object.freeze({
     "thumbnails/thumb4.jpg",
     "thumbnails/thumb5.jpg",
     "thumbnails/thumb6.jpg",
-    "thumbnails/thumb7.jpg",
     "thumbnails/thumb8.jpg",
     "thumbnails/thumb9.jpg",
     "thumbnails/thumb10.jpg",
     "thumbnails/thumb11.jpg",
-    "thumbnails/thumb12.jpg",
   ],
 
   // =========================================================================
