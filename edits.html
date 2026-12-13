@@ -70,11 +70,10 @@
 
           <nav class="header-nav" aria-label="Primary Navigation">
             <a
-              href="https://jze.gumroad.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./shop.html"
               class="nav-link"
               id="shop-btn"
+              data-page-transition="shop"
             >
               Shop
             </a>
@@ -153,6 +152,21 @@
           <div class="edits-empty-state" id="edits-empty-state" hidden>
             <p class="edits-empty-title">No edits in this category yet.</p>
             <button type="button" class="edits-reset-btn" id="edits-reset-filter-btn">Show all edits</button>
+          </div>
+        </section>
+
+        <!-- Editing Creator Clients (Horizontal Architectural Marquee) -->
+        <section class="edits-clients-section" id="edits-clients" aria-label="Clients">
+          <div class="section-bar edits-clients-bar">
+            <h2 class="section-title">Clients</h2>
+          </div>
+
+          <div
+            class="edits-clients-marquee"
+            id="edits-clients-marquee"
+            aria-label="Featured video editing creator clients"
+          >
+            <div class="edits-clients-track" id="edits-clients-track"></div>
           </div>
         </section>
 

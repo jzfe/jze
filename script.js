@@ -15,16 +15,13 @@
     /^(?:file\.garden|kappalol\.com|kappa\.lol|i\.imgur\.com|cdn\.discordapp\.com|media\.discordapp\.net)\//i;
 
   const FALLBACK_WORK_ITEMS = [
-    { src: 'thumbnails/thumb2.jpg', alt: 'Selected artwork 01', title: '01' },
-    { src: 'thumbnails/thumb3.jpg', alt: 'Selected artwork 02', title: '02' },
-    { src: 'thumbnails/thumb1.jpg', alt: 'Selected artwork 03', title: '03' },
-    { src: 'thumbnails/thumb4.jpg', alt: 'Selected artwork 04', title: '04' },
-    { src: 'thumbnails/thumb5.jpg', alt: 'Selected artwork 05', title: '05' },
-    { src: 'thumbnails/thumb6.jpg', alt: 'Selected artwork 06', title: '06' },
-    { src: 'thumbnails/thumb8.jpg', alt: 'Selected artwork 08', title: '08' },
-    { src: 'thumbnails/thumb9.jpg', alt: 'Selected artwork 09', title: '09' },
-    { src: 'thumbnails/thumb10.jpg', alt: 'Selected artwork 10', title: '10' },
-    { src: 'thumbnails/thumb11.jpg', alt: 'Selected artwork 11', title: '11' },
+    { src: 'thumbnails/frutiger-aero.webp', alt: 'Frutiger Aero thumbnail artwork', title: 'Frutiger Aero' },
+    { src: 'thumbnails/2027.webp', alt: '2027 thumbnail artwork', title: '2027' },
+    { src: 'thumbnails/jumper-adventure.webp', alt: 'Jumper Adventure thumbnail artwork', title: 'Jumper Adventure' },
+    { src: 'thumbnails/dune-worm-boss.webp', alt: 'Dune Worm Boss thumbnail artwork', title: 'Dune Worm Boss' },
+    { src: 'thumbnails/thalassophobia.webp', alt: 'Thalassophobia thumbnail artwork', title: 'Thalassophobia' },
+    { src: 'thumbnails/searched.webp', alt: 'Searched thumbnail artwork', title: 'Searched' },
+    { src: 'thumbnails/la-peace.webp', alt: 'La Peace thumbnail artwork', title: 'La Peace' },
   ];
 
   const FALLBACK_EDIT_VIDEOS = [
@@ -220,6 +217,33 @@
       avatarSrc: 'avatars/KremiiiYT.jpg',
       theme: 'stone',
       portraitStyle: 'bleed-fade',
+    },
+  ];
+
+  const EDITS_CLIENT_ITEMS = [
+    {
+      id: 'h0nri',
+      name: 'H0nri',
+      handle: '@h0nritv',
+      subscribers: '3.52K Subscribers',
+      url: 'https://www.youtube.com/@h0nritv',
+      avatarSrc: 'avatars/h0nritv.jpg',
+    },
+    {
+      id: 'beeps',
+      name: 'Beeps',
+      handle: '@Beepstv',
+      subscribers: '62.8K Subscribers',
+      url: 'https://www.youtube.com/@Beepstv',
+      avatarSrc: 'avatars/Beepstv.jpg',
+    },
+    {
+      id: 'timeski',
+      name: 'Timeski',
+      handle: '@timeskii',
+      subscribers: '66 Subscribers',
+      url: 'https://www.youtube.com/@timeskii',
+      avatarSrc: 'avatars/timeskii.jpg',
     },
   ];
 
@@ -1003,6 +1027,9 @@
     const safeW = Number.isFinite(viewportWidth) && viewportWidth > 0 ? viewportWidth : 1280;
     if (safeW <= 640) return 1;
     if (safeW <= 1024) return Math.min(2, Math.max(1, safeCount));
+    if (safeW >= 1120 && (safeCount === 4 || (safeCount >= 8 && safeCount % 4 === 0))) {
+      return 4;
+    }
     return Math.min(3, Math.max(1, safeCount));
   }
 
@@ -1046,6 +1073,510 @@
       height: Math.round(height),
       aspectRatio: ratio,
     };
+  }
+
+  /* ==========================================================================
+     Shop Storefront Pure Helpers (Dedicated GFX Pack + Templates + Reviews)
+     ========================================================================== */
+  const SHOP_TEMPLATE_TIERS = [
+    { id: 'all', label: 'All' },
+    { id: 'tier-14-plus', label: '$14+' },
+    { id: 'tier-10-13', label: '$10–$13.99' },
+    { id: 'tier-under-10', label: 'Under $10' },
+  ];
+
+  const FALLBACK_SHOP_GFX_PACK = {
+    id: 'ultimate-jz',
+    slug: 'ultimate-jz',
+    title: 'Ultimate Jz',
+    price: 39.99,
+    currency: 'USD',
+    cover: 'assets/shop/ultimate-jz.webp',
+    trailerUrl: 'https://youtu.be/0fcNuWkITuk',
+    trailerAspectRatio: '64 / 33',
+    url: 'https://jze.gumroad.com/l/dmpcz',
+    checkoutUrl: 'https://gumroad.com/checkout?product=dmpcz&quantity=1',
+    fileSpec: '1 file · ZIP · 7.82 GB',
+    fileSize: '7.82 GB',
+    rating: 4.9,
+    ratingCount: 14,
+    description:
+      'Ultimate Jz, is a complete graphics package for Minecraft creators who want clean – cinematic thumbnails that stand out while staying on–brand.',
+  };
+
+  const FALLBACK_SHOP_REVIEW_STATS = {
+    averageRating: 4.9,
+    totalReviews: 15,
+    totalProductsRated: 2,
+    breakdown: [
+      { stars: 5, percent: 93 },
+      { stars: 4, percent: 7 },
+      { stars: 3, percent: 0 },
+      { stars: 2, percent: 0 },
+      { stars: 1, percent: 0 },
+    ],
+  };
+
+  const FALLBACK_SHOP_REVIEWS = [
+    {
+      id: 'rev-timesquare',
+      author: 'timesquare',
+      stars: 5,
+      product: 'Ultimate Jz',
+      quote:
+        "Whether you're new to thumbnails or already making them, this pack helps a ton! definitely one of the best packs I've picked up. Big W",
+    },
+    {
+      id: 'rev-detailed-anon',
+      author: 'Verified Buyer',
+      stars: 5,
+      product: 'Ultimate Jz',
+      quote:
+        "Ultimate Julio is a HQ thumbnail pack and it's looking super clean so far. lots of stuff inside and really easy to mess around with. excited to try it out more for my thumbnails!",
+    },
+    {
+      id: 'rev-fire-anon',
+      author: 'Verified Buyer',
+      stars: 5,
+      product: 'Ultimate Jz',
+      quote: "good stuff that the other pack hasn't 💪🏻🔥🔥",
+    },
+    {
+      id: 'rev-ninjanmy',
+      author: 'Ninjanmy -',
+      stars: 5,
+      product: 'Ultimate Jz',
+      quote: 'Awesome stuffs!',
+    },
+    {
+      id: 'rev-uiidb',
+      author: 'uiidb',
+      stars: 5,
+      product: 'Ultimate Jz',
+      quote: '10/10 play',
+    },
+    {
+      id: 'rev-solid-anon',
+      author: 'Verified Buyer',
+      stars: 5,
+      product: 'Ultimate Jz',
+      quote: 'solid pack i recommend it',
+    },
+  ];
+
+  const FALLBACK_SHOP_TEMPLATES = [
+    {
+      id: 'bmc',
+      title: 'Bmc',
+      price: 16.99,
+      fileSize: '87.9 MB',
+      cover: 'assets/shop/bmc.webp',
+      url: 'https://jze.gumroad.com/l/cnjzrv',
+    },
+    {
+      id: 'baller',
+      title: 'Baller',
+      price: 14.99,
+      fileSize: '222.4 MB',
+      cover: 'assets/shop/baller.webp',
+      url: 'https://jze.gumroad.com/l/umgyb',
+    },
+    {
+      id: 'nomoon',
+      title: 'NoMoon',
+      price: 14.99,
+      fileSize: '63.7 MB',
+      cover: 'assets/shop/nomoon.webp',
+      url: 'https://jze.gumroad.com/l/ncelqm',
+    },
+    {
+      id: 'shapeshift',
+      title: 'Shapeshift',
+      price: 14.99,
+      fileSize: '116.3 MB',
+      rating: 5.0,
+      ratingCount: 1,
+      cover: 'assets/shop/shapeshift.webp',
+      url: 'https://jze.gumroad.com/l/kkgmw',
+    },
+    {
+      id: 'thalassopobhia',
+      title: 'Thalassopobhia',
+      price: 13.99,
+      fileSize: '74.2 MB',
+      cover: 'assets/shop/thalassopobhia.webp',
+      url: 'https://jze.gumroad.com/l/ktsed',
+    },
+    {
+      id: '1000',
+      title: '1000',
+      price: 12.99,
+      fileSize: '80.8 MB',
+      cover: 'assets/shop/1000.webp',
+      url: 'https://jze.gumroad.com/l/dpvti',
+    },
+    {
+      id: 'greatest',
+      title: 'Greatest',
+      price: 12.99,
+      fileSize: '89.5 MB',
+      cover: 'assets/shop/greatest.webp',
+      url: 'https://jze.gumroad.com/l/dmdxqb',
+    },
+    {
+      id: 'goatest',
+      title: 'Goatest',
+      price: 12.99,
+      fileSize: '96.9 MB',
+      cover: 'assets/shop/goatest.webp',
+      url: 'https://jze.gumroad.com/l/fbyqs',
+    },
+    {
+      id: 'illager-invasion',
+      title: 'Illager Invasion',
+      price: 11.99,
+      fileSize: '34.1 MB',
+      cover: 'assets/shop/illager-invasion.webp',
+      url: 'https://jze.gumroad.com/l/whjqlp',
+    },
+    {
+      id: 'empire',
+      title: 'Empire',
+      price: 11.99,
+      fileSize: '58.8 MB',
+      cover: 'assets/shop/empire.webp',
+      url: 'https://jze.gumroad.com/l/avefa',
+    },
+    {
+      id: 'from-the-cave',
+      title: 'From the Cave',
+      price: 10.99,
+      fileSize: '41.2 MB',
+      cover: 'assets/shop/from-the-cave.webp',
+      url: 'https://jze.gumroad.com/l/ewqhj',
+    },
+    {
+      id: 'gauntlet',
+      title: 'Gauntlet',
+      price: 10.99,
+      fileSize: '62.5 MB',
+      cover: 'assets/shop/gauntlet.webp',
+      url: 'https://jze.gumroad.com/l/sxqiv',
+    },
+    {
+      id: 'jz6',
+      title: 'Jz6',
+      price: 10.99,
+      fileSize: '98.8 MB',
+      cover: 'assets/shop/jz6.webp',
+      url: 'https://jze.gumroad.com/l/dzrnrz',
+    },
+    {
+      id: 'vivi',
+      title: 'Vivi',
+      price: 10.99,
+      fileSize: '75.7 MB',
+      cover: 'assets/shop/vivi.webp',
+      url: 'https://jze.gumroad.com/l/pzzlnb',
+    },
+    {
+      id: 'dune',
+      title: 'Dune',
+      price: 9.99,
+      fileSize: '55.9 MB',
+      cover: 'assets/shop/dune.webp',
+      url: 'https://jze.gumroad.com/l/qquvvz',
+    },
+    {
+      id: 'tuffest',
+      title: 'Tuffest',
+      price: 9.99,
+      fileSize: '156.0 MB',
+      cover: 'assets/shop/tuffest.webp',
+      url: 'https://jze.gumroad.com/l/admekv',
+    },
+    {
+      id: 's-tier',
+      title: 'S-TIER',
+      price: 8.99,
+      fileSize: '175.4 MB',
+      cover: 'assets/shop/s-tier.webp',
+      url: 'https://jze.gumroad.com/l/ausvb',
+    },
+    {
+      id: 'realistic-terrain',
+      title: 'Realistic Terrain',
+      price: 3.99,
+      fileSize: '12.1 MB',
+      cover: 'assets/shop/realistic-terrain.webp',
+      url: 'https://jze.gumroad.com/l/kdvmwi',
+    },
+    {
+      id: 'egypt',
+      title: 'Egypt',
+      price: 3.99,
+      fileSize: '14.9 MB',
+      cover: 'assets/shop/egypt.webp',
+      url: 'https://jze.gumroad.com/l/cxplvw',
+    },
+    {
+      id: 'samurai',
+      title: 'Samurai',
+      price: 2.49,
+      fileSize: '19.4 MB',
+      cover: 'assets/shop/samurai.webp',
+      url: 'https://jze.gumroad.com/l/qsnnk',
+    },
+  ];
+
+  // Quadrant RGB keyframes [topLeft, topRight, bottomLeft, bottomRight] sampled from Ultimate Jz trailer frames (0fcNuWkITuk)
+  const SHOP_TRAILER_AMBIENT_KEYFRAMES = [
+    [[113, 102, 148], [62, 46, 86], [132, 125, 168], [102, 95, 138]],
+    [[96, 88, 62], [110, 92, 58], [138, 112, 64], [128, 102, 60]],
+    [[74, 58, 54], [122, 104, 98], [52, 48, 54], [116, 110, 112]],
+    [[86, 72, 64], [118, 102, 94], [124, 104, 68], [174, 154, 124]],
+  ];
+
+  function interpolateAmbientFrameColors(keyframes, progress01) {
+    const frames =
+      Array.isArray(keyframes) && keyframes.length > 0
+        ? keyframes
+        : SHOP_TRAILER_AMBIENT_KEYFRAMES;
+    if (frames.length === 1) {
+      return frames[0].map((rgb) => rgb.slice(0, 3));
+    }
+    const clamped = Math.max(0, Math.min(1, Number(progress01) || 0));
+    const scaled = clamped * frames.length;
+    const idxA = Math.floor(scaled) % frames.length;
+    const idxB = (idxA + 1) % frames.length;
+    const frac = scaled - Math.floor(scaled);
+    const smoothT = frac * frac * (3 - 2 * frac);
+    const frameA = frames[idxA];
+    const frameB = frames[idxB];
+    return [0, 1, 2, 3].map((q) => {
+      const a = frameA[q] || [110, 110, 124];
+      const b = frameB[q] || a;
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * smoothT),
+        Math.round(a[1] + (b[1] - a[1]) * smoothT),
+        Math.round(a[2] + (b[2] - a[2]) * smoothT),
+      ];
+    });
+  }
+
+  function isSafeExternalStoreUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }
+
+  function formatShopPrice(price) {
+    const num = Number(price);
+    if (!Number.isFinite(num) || num < 0) return '$0.00';
+    return `$${num.toFixed(2)}`;
+  }
+
+  function extractYouTubeEmbedUrl(rawUrl, options = {}) {
+    if (typeof rawUrl !== 'string' || !rawUrl.trim()) return '';
+    const {
+      autoplay = true,
+      mute = true,
+      loop = true,
+      controls = false,
+      enablejsapi = true,
+    } = options;
+    try {
+      const parsed = new URL(rawUrl.trim());
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+      let videoId = '';
+      if (host === 'youtu.be') {
+        const m = /^\/([A-Za-z0-9_-]{6,15})/.exec(parsed.pathname);
+        if (m) videoId = m[1];
+      } else if (host === 'youtube.com' || host === 'm.youtube.com') {
+        videoId = parsed.searchParams.get('v') || '';
+        if (!videoId) {
+          const m = /^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,15})/.exec(parsed.pathname);
+          if (m) videoId = m[1];
+        }
+      }
+      if (!videoId) return '';
+      const params = new URLSearchParams({
+        autoplay: autoplay ? '1' : '0',
+        mute: mute ? '1' : '0',
+        controls: controls ? '1' : '0',
+        rel: '0',
+        playsinline: '1',
+        iv_load_policy: '3',
+        modestbranding: '1',
+        disablekb: '1',
+        fs: '0',
+      });
+      if (loop) {
+        params.set('loop', '1');
+        params.set('playlist', videoId);
+      }
+      if (enablejsapi) {
+        params.set('enablejsapi', '1');
+        if (
+          typeof window !== 'undefined' &&
+          window.location &&
+          /^https?:$/i.test(window.location.protocol)
+        ) {
+          params.set('origin', window.location.origin);
+        }
+      }
+      return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+    } catch {
+      return '';
+    }
+  }
+
+  function resolveCssAspectRatio(rawRatio, fallback = '64 / 33') {
+    const candidate = String(rawRatio || '').trim();
+    const pairMatch = /^(\d+(?:\.\d+)?)\s*[:/xX×]\s*(\d+(?:\.\d+)?)$/.exec(candidate);
+    if (pairMatch) {
+      const w = Number(pairMatch[1]);
+      const h = Number(pairMatch[2]);
+      if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
+        return `${w} / ${h}`;
+      }
+    }
+    const parsed = parseAspectRatioValue(rawRatio);
+    if (parsed) return String(parsed);
+    return fallback;
+  }
+
+  function normalizeShopGfxPack(rawPack, fallbackPack = FALLBACK_SHOP_GFX_PACK) {
+    const src = rawPack && typeof rawPack === 'object' ? rawPack : fallbackPack;
+    const safeCover = resolveCloudImageSrc(String(src.cover || fallbackPack.cover || ''));
+    const priceNum = Number(src.price);
+    const price = Number.isFinite(priceNum) && priceNum >= 0 ? priceNum : fallbackPack.price;
+    const url = isSafeExternalStoreUrl(src.url) ? src.url.trim() : fallbackPack.url;
+    const checkoutUrl = isSafeExternalStoreUrl(src.checkoutUrl)
+      ? src.checkoutUrl.trim()
+      : fallbackPack.checkoutUrl;
+    const trailerUrl = isSafeExternalStoreUrl(src.trailerUrl)
+      ? src.trailerUrl.trim()
+      : fallbackPack.trailerUrl;
+    const trailerAspectRatioCss = resolveCssAspectRatio(
+      src.trailerAspectRatio,
+      fallbackPack.trailerAspectRatio || '64 / 33'
+    );
+    const trailerAspectRatio = parseAspectRatioValue(trailerAspectRatioCss) || 64 / 33;
+    const ratingNum = Number(src.rating);
+    const ratingCountNum = Number(src.ratingCount);
+    return {
+      id: String(src.id || fallbackPack.id),
+      slug: String(src.slug || fallbackPack.slug),
+      title: String(src.title || fallbackPack.title).trim(),
+      price,
+      priceFormatted: formatShopPrice(price),
+      currency: String(src.currency || 'USD').trim(),
+      cover: safeCover || fallbackPack.cover,
+      trailerUrl,
+      trailerAspectRatio,
+      trailerAspectRatioCss,
+      trailerEmbedUrl: extractYouTubeEmbedUrl(trailerUrl, {
+        autoplay: true,
+        mute: true,
+        loop: true,
+        controls: false,
+        enablejsapi: true,
+      }),
+      url,
+      checkoutUrl,
+      fileSpec: String(src.fileSpec || fallbackPack.fileSpec).trim(),
+      fileSize: String(src.fileSize || fallbackPack.fileSize).trim(),
+      rating: Number.isFinite(ratingNum) ? ratingNum : fallbackPack.rating,
+      ratingCount: Number.isFinite(ratingCountNum) ? ratingCountNum : fallbackPack.ratingCount,
+      description: String(src.description || fallbackPack.description).trim(),
+    };
+  }
+
+  function normalizeShopTemplates(rawTemplates, fallbackTemplates = FALLBACK_SHOP_TEMPLATES) {
+    const sourceList =
+      Array.isArray(rawTemplates) && rawTemplates.length > 0 ? rawTemplates : fallbackTemplates;
+    const seenIds = new Set();
+    const cleaned = [];
+    for (let i = 0; i < sourceList.length; i++) {
+      const entry = sourceList[i];
+      if (!entry || typeof entry !== 'object') continue;
+      const title = String(entry.title || '').trim();
+      const id = String(entry.id || `template-${i + 1}`).trim();
+      // Never mix the dedicated GFX pack into the templates list
+      if (id === 'ultimate-jz' || title.toLowerCase() === 'ultimate jz' || seenIds.has(id)) {
+        continue;
+      }
+      const cover = resolveCloudImageSrc(String(entry.cover || ''));
+      const url = isSafeExternalStoreUrl(entry.url) ? entry.url.trim() : '';
+      if (!title || !cover || !url) continue;
+      const priceNum = Number(entry.price);
+      const price = Number.isFinite(priceNum) && priceNum >= 0 ? priceNum : 0;
+      const ratingNum = Number(entry.rating);
+      const ratingCountNum = Number(entry.ratingCount);
+      const fileSize = String(entry.fileSize || '').trim();
+      seenIds.add(id);
+      cleaned.push({
+        index: cleaned.length,
+        id,
+        title,
+        price,
+        priceFormatted: formatShopPrice(price),
+        fileSize,
+        fileSpec: fileSize ? `1 file · PSD · ${fileSize}` : '1 file · PSD',
+        cover,
+        url,
+        rating: Number.isFinite(ratingNum) && ratingNum > 0 ? ratingNum : null,
+        ratingCount: Number.isFinite(ratingCountNum) && ratingCountNum > 0 ? ratingCountNum : 0,
+      });
+    }
+    return cleaned;
+  }
+
+  function normalizeShopReviews(rawReviews, fallbackReviews = FALLBACK_SHOP_REVIEWS) {
+    const list = Array.isArray(rawReviews) && rawReviews.length > 0 ? rawReviews : fallbackReviews;
+    return list
+      .filter((r) => r && typeof r === 'object' && String(r.quote || '').trim())
+      .map((r, idx) => ({
+        id: String(r.id || `review-${idx + 1}`),
+        author: String(r.author || 'Verified Buyer').trim() || 'Verified Buyer',
+        stars: Math.max(1, Math.min(5, Math.round(Number(r.stars) || 5))),
+        product: String(r.product || 'Ultimate Jz').trim(),
+        quote: String(r.quote || '').trim(),
+      }));
+  }
+
+  function filterShopTemplates(templates, tierId = 'all') {
+    if (!Array.isArray(templates)) return [];
+    const tier = String(tierId || 'all').trim().toLowerCase();
+    if (tier === 'tier-14-plus') {
+      return templates.filter((t) => Number(t.price) >= 14);
+    }
+    if (tier === 'tier-10-13') {
+      return templates.filter((t) => Number(t.price) >= 10 && Number(t.price) < 14);
+    }
+    if (tier === 'tier-under-10') {
+      return templates.filter((t) => Number(t.price) < 10);
+    }
+    return templates.slice();
+  }
+
+  function sortShopTemplates(templates, sortMode = 'featured') {
+    if (!Array.isArray(templates)) return [];
+    const list = templates.slice();
+    if (sortMode === 'price-asc') {
+      return list.sort((a, b) => a.price - b.price || a.index - b.index);
+    }
+    if (sortMode === 'price-desc') {
+      return list.sort((a, b) => b.price - a.price || a.index - b.index);
+    }
+    return list.sort((a, b) => a.index - b.index);
   }
 
   if (typeof module === 'object' && module.exports) {
@@ -1102,6 +1633,22 @@
       computeContainedMediaBox,
       shouldFloatEditsFilterDock,
       computeFlipDelta,
+      EDITS_CLIENT_ITEMS,
+      SHOP_TEMPLATE_TIERS,
+      SHOP_TRAILER_AMBIENT_KEYFRAMES,
+      FALLBACK_SHOP_GFX_PACK,
+      FALLBACK_SHOP_REVIEW_STATS,
+      FALLBACK_SHOP_REVIEWS,
+      FALLBACK_SHOP_TEMPLATES,
+      interpolateAmbientFrameColors,
+      isSafeExternalStoreUrl,
+      formatShopPrice,
+      extractYouTubeEmbedUrl,
+      normalizeShopGfxPack,
+      normalizeShopTemplates,
+      normalizeShopReviews,
+      filterShopTemplates,
+      sortShopTemplates,
     };
   }
 
@@ -1609,7 +2156,7 @@
 
   function resolvePageEntryTransition(opts) {
     if (!opts || opts.prefersReducedMotion) return false;
-    if (opts.isEditsPage) return true;
+    if (opts.isEditsPage || opts.isShopPage) return true;
     return Boolean(opts.hasValidToken);
   }
 
@@ -1680,7 +2227,7 @@
         const h = siteHeader.getBoundingClientRect().height;
         if (Number.isFinite(h) && h > 0) return h;
       }
-      return window.innerWidth <= 640 ? 65 : 70;
+      return window.innerWidth <= 640 ? 64 : 76;
     }
 
     function getMaxScrollY() {
@@ -2228,9 +2775,11 @@
       });
     }
 
-    /* Smooth Cross-Page Navigation Transition (index <-> edits) */
+    /* Smooth Cross-Page Navigation Transition (index <-> shop <-> edits) */
     const rootDocEl = document.documentElement;
     const isEditsPage = rootDocEl.classList.contains('page-edits');
+    const isShopPage = rootDocEl.classList.contains('page-shop');
+    const isSubPage = isEditsPage || isShopPage;
     const headerNavEl = document.querySelector('.header-nav');
     const workNavLink = headerNavEl ? headerNavEl.querySelector('[data-scroll-target="work"]') : null;
     const clientsNavLink = headerNavEl ? headerNavEl.querySelector('[data-scroll-target="clients"]') : null;
@@ -2257,14 +2806,15 @@
     const shouldPlayEntry = resolvePageEntryTransition({
       prefersReducedMotion,
       isEditsPage,
+      isShopPage,
       hasValidToken: hasValidEntryToken,
     });
 
     if (shouldPlayEntry) {
       if (
-        !isEditsPage &&
+        !isSubPage &&
         parsedEntryData &&
-        parsedEntryData.fromEdits &&
+        (parsedEntryData.fromEdits || parsedEntryData.fromShop) &&
         shopNavLink &&
         editsNavLink &&
         Number.isFinite(parsedEntryData.prevShopLeft) &&
@@ -2400,6 +2950,7 @@
               target: transitionTarget,
               chromeTime,
               fromEdits: isEditsPage,
+              fromShop: isShopPage,
               prevShopLeft,
               prevEditsLeft,
             })
@@ -2414,8 +2965,9 @@
           return;
         }
 
-        const canFlipToEdits =
-          transitionTarget === 'edits' &&
+        const canFlipFromIndexToSubpage =
+          !isSubPage &&
+          (transitionTarget === 'edits' || transitionTarget === 'shop') &&
           headerNavEl &&
           workNavLink &&
           clientsNavLink &&
@@ -2423,7 +2975,7 @@
           editsNavLink &&
           siteHeader;
 
-        if (canFlipToEdits) {
+        if (canFlipFromIndexToSubpage) {
           const headerRect = siteHeader.getBoundingClientRect();
           const workRect = workNavLink.getBoundingClientRect();
           const clientsRect = clientsNavLink.getBoundingClientRect();
@@ -2487,7 +3039,17 @@
           return;
         }
 
-        if (isEditsPage && headerNavEl && thumbnailsNavLink && shopNavLink && editsNavLink && siteHeader) {
+        const isReturningToIndex =
+          isSubPage &&
+          transitionTarget !== 'shop' &&
+          transitionTarget !== 'edits' &&
+          headerNavEl &&
+          thumbnailsNavLink &&
+          shopNavLink &&
+          editsNavLink &&
+          siteHeader;
+
+        if (isReturningToIndex) {
           const headerRect = siteHeader.getBoundingClientRect();
           const thumbsRect = thumbnailsNavLink.getBoundingClientRect();
           const shopFirstLeft = shopNavLink.getBoundingClientRect().left;
@@ -2532,7 +3094,8 @@
                 ts: Date.now(),
                 target: transitionTarget,
                 chromeTime,
-                fromEdits: true,
+                fromEdits: isEditsPage,
+                fromShop: isShopPage,
                 prevShopLeft: shopLastLeft,
                 prevEditsLeft: editsLastLeft,
               })
@@ -2819,11 +3382,16 @@
         imgEl.alt = slot.isClone ? '' : slot.item.alt;
         imgEl.className = 'work-arc-img';
         imgEl.decoding = 'async';
+        imgEl.loading = 'eager';
+        imgEl.fetchPriority = slot.item.index < 2 ? 'high' : 'low';
         imgEl.referrerPolicy = 'no-referrer';
         imgEl.draggable = false;
 
         imgEl.addEventListener('load', () => {
           aspectRatios[slot.item.index] = clampAspectRatio(imgEl.naturalWidth, imgEl.naturalHeight);
+          if (typeof imgEl.decode === 'function') {
+            imgEl.decode().catch(() => {});
+          }
         });
         imgEl.addEventListener('error', () => {
           const fallback = document.createElement('span');
@@ -3371,6 +3939,91 @@
     }
 
     /* ----------------------------------------------------------------------
+       05A. Edits Clients Horizontal Architectural Marquee (H0nri, Beeps, Timeski)
+       ---------------------------------------------------------------------- */
+    const editsClientsTrack = document.getElementById('edits-clients-track');
+
+    if (editsClientsTrack && EDITS_CLIENT_ITEMS.length > 0) {
+      const trackFrag = document.createDocumentFragment();
+      const REPEATS_PER_HALF = 4;
+
+      for (let halfIndex = 0; halfIndex < 2; halfIndex++) {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'edits-clients-group';
+        if (halfIndex === 1) {
+          groupEl.setAttribute('aria-hidden', 'true');
+        }
+
+        for (let repeatIdx = 0; repeatIdx < REPEATS_PER_HALF; repeatIdx++) {
+          const isPrimaryGroup = halfIndex === 0 && repeatIdx === 0;
+
+          for (const client of EDITS_CLIENT_ITEMS) {
+            const card = document.createElement('a');
+            card.href = client.url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+            card.className = 'edits-client-card';
+            card.draggable = false;
+
+            if (!isPrimaryGroup) {
+              card.setAttribute('aria-hidden', 'true');
+              card.tabIndex = -1;
+            } else {
+              card.setAttribute(
+                'aria-label',
+                `Visit ${client.name} on YouTube — ${client.subscribers}`
+              );
+            }
+
+            const avatarFrame = document.createElement('div');
+            avatarFrame.className = 'edits-client-avatar-frame';
+            avatarFrame.setAttribute('aria-hidden', 'true');
+
+            const avatarImg = document.createElement('img');
+            avatarImg.src = client.avatarSrc;
+            avatarImg.alt = isPrimaryGroup ? client.name : '';
+            avatarImg.className = 'edits-client-avatar';
+            avatarImg.width = 58;
+            avatarImg.height = 58;
+            avatarImg.loading = 'lazy';
+            avatarImg.decoding = 'async';
+            avatarImg.referrerPolicy = 'no-referrer';
+            avatarImg.draggable = false;
+            avatarFrame.appendChild(avatarImg);
+
+            const copy = document.createElement('div');
+            copy.className = 'edits-client-copy';
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'edits-client-name';
+            nameEl.textContent = client.name;
+
+            const metaEl = document.createElement('span');
+            metaEl.className = 'edits-client-meta';
+            metaEl.textContent = `${client.handle} · ${client.subscribers}`;
+
+            copy.appendChild(nameEl);
+            copy.appendChild(metaEl);
+
+            const arrowEl = document.createElement('span');
+            arrowEl.className = 'edits-client-arrow';
+            arrowEl.setAttribute('aria-hidden', 'true');
+            arrowEl.textContent = '↗';
+
+            card.appendChild(avatarFrame);
+            card.appendChild(copy);
+            card.appendChild(arrowEl);
+            groupEl.appendChild(card);
+          }
+        }
+
+        trackFrag.appendChild(groupEl);
+      }
+
+      editsClientsTrack.replaceChildren(trackFrag);
+    }
+
+    /* ----------------------------------------------------------------------
        05B. Video Edits Adaptive Masonry Gallery & Multi-Platform Lightbox
        ---------------------------------------------------------------------- */
     const editsWorkSection = document.getElementById('edits-work');
@@ -3618,6 +4271,7 @@
         const titleEl = document.createElement('h2');
         titleEl.className = 'edit-video-title';
         titleEl.textContent = item.title;
+        titleEl.title = item.title;
 
         const metaEl = document.createElement('p');
         metaEl.className = 'edit-video-meta';
@@ -3723,7 +4377,7 @@
         playBtnIcon.className = 'edit-video-play';
         playBtnIcon.setAttribute('aria-hidden', 'true');
         playBtnIcon.innerHTML =
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>';
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="9.2,7.15 17.6,12 9.2,16.85" fill="currentColor" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></svg>';
         stageEl.appendChild(scrimEl);
         stageEl.appendChild(playBtnIcon);
 
@@ -3751,6 +4405,7 @@
         ) {
           tryHydrateOEmbedMetadata(item, () => {
             titleEl.textContent = item.title;
+            titleEl.title = item.title;
             metaEl.textContent = item.creator || '';
             metaEl.hidden = !item.creator;
             stageEl.style.aspectRatio = String(item.aspectRatio);
@@ -4236,6 +4891,869 @@
 
       renderEditsGallery('all');
       syncEditsFilterDock();
+    }
+
+    /* ----------------------------------------------------------------------
+       05B. Shop Storefront (Dedicated GFX Pack Showcase, Verified Proof & PSD Templates)
+       ---------------------------------------------------------------------- */
+    const shopStageEl = document.getElementById('shop-stage');
+    if (shopStageEl) {
+      const gfxPackMount = document.getElementById('shop-gfx-showcase');
+      const proofSummaryMount = document.getElementById('shop-rating-summary');
+      const reviewsGridMount = document.getElementById('shop-reviews-grid');
+      const reviewsToggleBtn = document.getElementById('shop-reviews-toggle-btn');
+      const templatesGridMount = document.getElementById('shop-templates-grid');
+      const templatesCountEl = document.getElementById('shop-templates-count');
+      const shopFilterBar = document.getElementById('shop-tier-bar');
+      const shopFilterIndicator = document.getElementById('shop-filter-indicator');
+      const shopTierBtns = Array.from(
+        document.querySelectorAll('.shop-filter-btn[data-shop-tier]')
+      );
+      const shopSortWrap = document.getElementById('shop-sort-wrap');
+      const shopSortTrigger = document.getElementById('shop-sort-trigger');
+      const shopSortValueEl = document.getElementById('shop-sort-value');
+      const shopSortMenu = document.getElementById('shop-sort-listbox');
+      const shopSortOptionEls = Array.from(
+        document.querySelectorAll('.inquiry-dropdown-option[data-shop-sort]')
+      );
+      const shopLightboxEl = document.getElementById('shop-lightbox');
+      const shopLightboxStage = document.getElementById('shop-lightbox-stage');
+      const shopLightboxImg = document.getElementById('shop-lightbox-img');
+      const shopLightboxTitle = document.getElementById('shop-lightbox-title');
+      const shopLightboxPrice = document.getElementById('shop-lightbox-price');
+      const shopLightboxMeta = document.getElementById('shop-lightbox-meta');
+      const shopLightboxBuy = document.getElementById('shop-lightbox-buy');
+      const shopLightboxCounter = document.getElementById('shop-lightbox-counter');
+      const shopLightboxPrev = document.getElementById('shop-lightbox-prev');
+      const shopLightboxNext = document.getElementById('shop-lightbox-next');
+      const shopLightboxClose = document.getElementById('shop-lightbox-close');
+
+      const gfxPackData = normalizeShopGfxPack(siteCfg.shopGfxPack, FALLBACK_SHOP_GFX_PACK);
+      const allShopTemplates = normalizeShopTemplates(
+        siteCfg.shopTemplates,
+        FALLBACK_SHOP_TEMPLATES
+      );
+      const reviewStatsData =
+        siteCfg.shopReviewStats && typeof siteCfg.shopReviewStats === 'object'
+          ? siteCfg.shopReviewStats
+          : FALLBACK_SHOP_REVIEW_STATS;
+      const allShopReviews = normalizeShopReviews(siteCfg.shopReviews, FALLBACK_SHOP_REVIEWS);
+
+      let activeTier = 'all';
+      let activeSort = 'featured';
+      let visibleTemplates = sortShopTemplates(filterShopTemplates(allShopTemplates, activeTier), activeSort);
+      let showAllReviews = false;
+      let activeTemplateLightboxIndex = null;
+      let lastTemplateTriggerEl = null;
+      let closeShopModalTimer = null;
+
+      function createStarRow(count, sizePx = 13) {
+        const wrap = document.createElement('span');
+        wrap.className = 'shop-stars';
+        wrap.setAttribute('aria-hidden', 'true');
+        const total = 5;
+        const filled = Math.max(0, Math.min(total, Math.round(Number(count) || 5)));
+        for (let i = 0; i < total; i++) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', String(sizePx));
+          svg.setAttribute('height', String(sizePx));
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute(
+            'class',
+            i < filled ? 'shop-star-icon is-filled' : 'shop-star-icon is-empty'
+          );
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('fill', 'currentColor');
+          path.setAttribute(
+            'd',
+            'M12 2.4l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17l-5.72 3.01 1.09-6.37L2.74 9.13l6.4-.93L12 2.4z'
+          );
+          svg.appendChild(path);
+          wrap.appendChild(svg);
+        }
+        return wrap;
+      }
+
+      if (gfxPackMount) {
+        const mediaCol = document.createElement('div');
+        mediaCol.className = 'shop-gfx-media';
+
+        const ambientCanvas = document.createElement('canvas');
+        ambientCanvas.className = 'shop-gfx-ambient';
+        ambientCanvas.id = 'shop-gfx-ambient';
+        ambientCanvas.width = 64;
+        ambientCanvas.height = Math.max(20, Math.round(64 / (gfxPackData.trailerAspectRatio || 64 / 33)));
+        ambientCanvas.setAttribute('aria-hidden', 'true');
+
+        const stage = document.createElement('div');
+        stage.className = 'shop-gfx-stage';
+        stage.style.aspectRatio = gfxPackData.trailerAspectRatioCss;
+
+        const coverImg = document.createElement('img');
+        coverImg.src = gfxPackData.cover;
+        coverImg.alt = `${gfxPackData.title} graphics package cover`;
+        coverImg.className = 'shop-gfx-cover';
+        coverImg.decoding = 'async';
+        coverImg.fetchPriority = 'high';
+        coverImg.draggable = false;
+        stage.appendChild(coverImg);
+
+        let trailerIframe = null;
+        if (gfxPackData.trailerEmbedUrl) {
+          trailerIframe = document.createElement('iframe');
+          trailerIframe.className = 'shop-gfx-iframe';
+          trailerIframe.id = 'shop-gfx-trailer-iframe';
+          trailerIframe.src = gfxPackData.trailerEmbedUrl;
+          trailerIframe.title = `${gfxPackData.title} Pack Trailer`;
+          trailerIframe.allow =
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          trailerIframe.allowFullscreen = true;
+          trailerIframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          stage.appendChild(trailerIframe);
+        }
+
+        mediaCol.appendChild(ambientCanvas);
+        mediaCol.appendChild(stage);
+
+        // Live YouTube-style ambient light sampler + video sync
+        const ambientCtx = ambientCanvas.getContext('2d');
+        const ambientKeyframes = SHOP_TRAILER_AMBIENT_KEYFRAMES.map((frame) =>
+          frame.map((rgb) => rgb.slice())
+        );
+        let ytCurrentTime = 0;
+        let ytDuration = 34;
+        let ytIsPlaying = true;
+        let lastFrameTs = performance.now();
+
+        function boostAmbientRgb(rgb) {
+          const r = rgb[0];
+          const g = rgb[1];
+          const b = rgb[2];
+          const avg = (r + g + b) / 3;
+          const boost = 1.45;
+          return [
+            Math.max(0, Math.min(255, Math.round(avg + (r - avg) * boost + 18))),
+            Math.max(0, Math.min(255, Math.round(avg + (g - avg) * boost + 16))),
+            Math.max(0, Math.min(255, Math.round(avg + (b - avg) * boost + 22))),
+          ];
+        }
+
+        function sampleCoverQuadrantsIntoKeyframe() {
+          if (!coverImg.naturalWidth || !coverImg.naturalHeight) return;
+          try {
+            const sampler = document.createElement('canvas');
+            sampler.width = 16;
+            sampler.height = 9;
+            const sCtx = sampler.getContext('2d', { willReadFrequently: true });
+            if (!sCtx) return;
+            sCtx.drawImage(coverImg, 0, 0, 16, 9);
+            const pixels = sCtx.getImageData(0, 0, 16, 9).data;
+            const quadrants = [
+              [0, 8, 0, 5],
+              [8, 16, 0, 5],
+              [0, 8, 4, 9],
+              [8, 16, 4, 9],
+            ];
+            ambientKeyframes[0] = quadrants.map(([x0, x1, y0, y1]) => {
+              let sr = 0;
+              let sg = 0;
+              let sb = 0;
+              let count = 0;
+              for (let y = y0; y < y1; y++) {
+                for (let x = x0; x < x1; x++) {
+                  const idx = (y * 16 + x) * 4;
+                  sr += pixels[idx];
+                  sg += pixels[idx + 1];
+                  sb += pixels[idx + 2];
+                  count++;
+                }
+              }
+              return count
+                ? [Math.round(sr / count), Math.round(sg / count), Math.round(sb / count)]
+                : [110, 102, 136];
+            });
+          } catch {
+            // Keep pre-sampled trailer keyframes if image pixel read is blocked
+          }
+        }
+
+        function drawAmbientFrame(progress01) {
+          if (!ambientCtx) return;
+          const colors = interpolateAmbientFrameColors(ambientKeyframes, progress01).map(
+            boostAmbientRgb
+          );
+          const w = ambientCanvas.width;
+          const h = ambientCanvas.height;
+          ambientCtx.clearRect(0, 0, w, h);
+
+          const spots = [
+            [w * 0.24, h * 0.28, w * 0.65, colors[0]],
+            [w * 0.78, h * 0.26, w * 0.65, colors[1]],
+            [w * 0.26, h * 0.74, w * 0.68, colors[2]],
+            [w * 0.76, h * 0.72, w * 0.68, colors[3]],
+          ];
+          spots.forEach(([cx, cy, rad, rgb]) => {
+            const grad = ambientCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+            grad.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.92)`);
+            grad.addColorStop(0.55, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.44)`);
+            grad.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
+            ambientCtx.fillStyle = grad;
+            ambientCtx.fillRect(0, 0, w, h);
+          });
+        }
+
+        if (coverImg.complete) {
+          sampleCoverQuadrantsIntoKeyframe();
+        } else {
+          coverImg.addEventListener('load', sampleCoverQuadrantsIntoKeyframe, { once: true });
+        }
+        drawAmbientFrame(0);
+
+        if (trailerIframe) {
+          let ytPlayerState = -1;
+          let ytPlayStartedAt = 0;
+          let ytOverlayCleared = false;
+          let ytRevealTimer = 0;
+
+          const sendYtCommand = (func) => {
+            try {
+              trailerIframe.contentWindow?.postMessage(
+                JSON.stringify({ event: 'command', func, args: [] }),
+                '*'
+              );
+            } catch {}
+          };
+
+          const syncTrailerOverlayVisibility = () => {
+            if (ytPlayerState === 1) {
+              if (!ytPlayStartedAt) ytPlayStartedAt = performance.now();
+              const elapsed = performance.now() - ytPlayStartedAt;
+              if (ytOverlayCleared || elapsed >= 3200 || ytCurrentTime >= 3.2) {
+                ytOverlayCleared = true;
+                stage.classList.add('is-video-ready');
+              } else if (!ytRevealTimer) {
+                ytRevealTimer = window.setTimeout(() => {
+                  ytRevealTimer = 0;
+                  if (ytPlayerState === 1) {
+                    ytOverlayCleared = true;
+                    stage.classList.add('is-video-ready');
+                  }
+                }, Math.max(200, 3200 - elapsed));
+              }
+            } else if (ytPlayerState === 2 || ytPlayerState === -1 || ytPlayerState === 5) {
+              if (ytRevealTimer) {
+                clearTimeout(ytRevealTimer);
+                ytRevealTimer = 0;
+              }
+              ytPlayStartedAt = 0;
+              ytOverlayCleared = false;
+              stage.classList.remove('is-video-ready');
+            }
+          };
+
+          const subscribeYtEvents = () => {
+            try {
+              trailerIframe.contentWindow?.postMessage(
+                JSON.stringify({ event: 'listening', id: trailerIframe.id }),
+                '*'
+              );
+            } catch {}
+            sendYtCommand('mute');
+            sendYtCommand('playVideo');
+          };
+
+          trailerIframe.addEventListener('load', subscribeYtEvents);
+          stage.addEventListener('click', () => {
+            sendYtCommand('mute');
+            sendYtCommand('playVideo');
+          });
+
+          window.addEventListener('message', (evt) => {
+            if (!evt || typeof evt.origin !== 'string' || !evt.origin.includes('youtube')) return;
+            try {
+              const msg = typeof evt.data === 'string' ? JSON.parse(evt.data) : evt.data;
+              if (msg && msg.event === 'infoDelivery' && msg.info) {
+                if (Number.isFinite(msg.info.currentTime)) ytCurrentTime = msg.info.currentTime;
+                if (Number.isFinite(msg.info.duration) && msg.info.duration > 1) {
+                  ytDuration = msg.info.duration;
+                }
+                if (typeof msg.info.playerState === 'number') {
+                  ytPlayerState = msg.info.playerState;
+                  // YT state: 1=playing, 3=buffering, 2=paused, 0=ended
+                  ytIsPlaying = ytPlayerState === 1 || ytPlayerState === 3;
+                  syncTrailerOverlayVisibility();
+                } else if (ytPlayerState === 1 && !ytOverlayCleared) {
+                  syncTrailerOverlayVisibility();
+                }
+              }
+            } catch {}
+          });
+        }
+
+        if (!prefersReducedMotion) {
+          let ambientRafId = 0;
+          const stepAmbient = (now) => {
+            const dt = Math.min(0.1, Math.max(0, (now - lastFrameTs) / 1000));
+            lastFrameTs = now;
+            if (!document.hidden && activeTemplateLightboxIndex === null) {
+              if (ytIsPlaying) {
+                ytCurrentTime = (ytCurrentTime + dt) % Math.max(8, ytDuration);
+              }
+              const progress = (ytCurrentTime % Math.max(8, ytDuration)) / Math.max(8, ytDuration);
+              drawAmbientFrame(progress);
+            }
+            ambientRafId = requestAnimationFrame(stepAmbient);
+          };
+          ambientRafId = requestAnimationFrame(stepAmbient);
+        }
+
+        const infoCol = document.createElement('div');
+        infoCol.className = 'shop-gfx-info';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'shop-gfx-title-row';
+
+        const titleEl = document.createElement('h1');
+        titleEl.className = 'shop-gfx-title';
+        titleEl.innerHTML = 'Ultimate <em class="hero-italic">Jz.</em>';
+
+        const priceWrap = document.createElement('div');
+        priceWrap.className = 'shop-gfx-price-wrap';
+        const priceEl = document.createElement('span');
+        priceEl.className = 'shop-gfx-price';
+        priceEl.textContent = gfxPackData.priceFormatted;
+        const currencyEl = document.createElement('span');
+        currencyEl.className = 'shop-gfx-currency';
+        currencyEl.textContent = gfxPackData.currency;
+        priceWrap.appendChild(priceEl);
+        priceWrap.appendChild(currencyEl);
+
+        titleRow.appendChild(titleEl);
+        titleRow.appendChild(priceWrap);
+
+        const ratingAnchor = document.createElement('a');
+        ratingAnchor.href = '#shop-proof';
+        ratingAnchor.className = 'shop-gfx-rating-link';
+        ratingAnchor.appendChild(createStarRow(5, 14));
+        const ratingText = document.createElement('span');
+        ratingText.className = 'shop-gfx-rating-text';
+        ratingText.textContent = `${gfxPackData.rating.toFixed(1)} · ${gfxPackData.ratingCount} verified reviews`;
+        ratingAnchor.appendChild(ratingText);
+
+        const descEl = document.createElement('p');
+        descEl.className = 'shop-gfx-desc';
+        descEl.textContent = gfxPackData.description;
+
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'shop-gfx-actions';
+
+        const buyBtn = document.createElement('a');
+        buyBtn.href = gfxPackData.url;
+        buyBtn.target = '_blank';
+        buyBtn.rel = 'noopener noreferrer';
+        buyBtn.className = 'contact-discord-btn shop-gfx-buy-btn';
+        buyBtn.id = 'shop-gfx-buy-btn';
+        buyBtn.textContent = `Get Ultimate Jz — ${gfxPackData.priceFormatted} ↗`;
+
+        const checkoutLink = document.createElement('a');
+        checkoutLink.href = gfxPackData.checkoutUrl;
+        checkoutLink.target = '_blank';
+        checkoutLink.rel = 'noopener noreferrer';
+        checkoutLink.className = 'shop-gfx-secondary-btn';
+        checkoutLink.textContent = 'Direct Checkout ↗';
+
+        actionsRow.appendChild(buyBtn);
+        actionsRow.appendChild(checkoutLink);
+
+        infoCol.appendChild(titleRow);
+        infoCol.appendChild(ratingAnchor);
+        infoCol.appendChild(descEl);
+        infoCol.appendChild(actionsRow);
+
+        gfxPackMount.replaceChildren(mediaCol, infoCol);
+      }
+
+      if (proofSummaryMount) {
+        const avgNum = Number(reviewStatsData.averageRating) || 4.9;
+        const totalReviews = Number(reviewStatsData.totalReviews) || 15;
+        const productsRated = Number(reviewStatsData.totalProductsRated) || 2;
+        const breakdown = Array.isArray(reviewStatsData.breakdown)
+          ? reviewStatsData.breakdown
+          : FALLBACK_SHOP_REVIEW_STATS.breakdown;
+
+        const scoreHeader = document.createElement('div');
+        scoreHeader.className = 'shop-rating-score-block';
+
+        const scoreBig = document.createElement('span');
+        scoreBig.className = 'shop-rating-big';
+        scoreBig.textContent = avgNum.toFixed(1);
+
+        const scoreMeta = document.createElement('div');
+        scoreMeta.className = 'shop-rating-meta';
+        scoreMeta.appendChild(createStarRow(5, 15));
+        const subText = document.createElement('span');
+        subText.className = 'shop-rating-count';
+        subText.textContent = `From ${totalReviews} verified Gumroad reviews · ${productsRated} rated products`;
+        scoreMeta.appendChild(subText);
+
+        scoreHeader.appendChild(scoreBig);
+        scoreHeader.appendChild(scoreMeta);
+
+        const barsWrap = document.createElement('div');
+        barsWrap.className = 'shop-rating-bars';
+        breakdown.forEach((row) => {
+          const barRow = document.createElement('div');
+          barRow.className = 'shop-rating-bar-row';
+
+          const label = document.createElement('span');
+          label.className = 'shop-rating-bar-label';
+          label.textContent = `${row.stars} star`;
+
+          const track = document.createElement('div');
+          track.className = 'shop-rating-bar-track';
+          const fill = document.createElement('div');
+          fill.className = 'shop-rating-bar-fill';
+          const pct = Math.max(0, Math.min(100, Number(row.percent) || 0));
+          fill.style.width = `${pct}%`;
+          track.appendChild(fill);
+
+          const pctEl = document.createElement('span');
+          pctEl.className = 'shop-rating-bar-pct';
+          pctEl.textContent = `${pct}%`;
+
+          barRow.appendChild(label);
+          barRow.appendChild(track);
+          barRow.appendChild(pctEl);
+          barsWrap.appendChild(barRow);
+        });
+
+        proofSummaryMount.replaceChildren(scoreHeader, barsWrap);
+      }
+
+      function renderReviewsGrid() {
+        if (!reviewsGridMount) return;
+        const visibleCount = showAllReviews ? allShopReviews.length : Math.min(6, allShopReviews.length);
+        const list = allShopReviews.slice(0, visibleCount);
+        const frag = document.createDocumentFragment();
+        list.forEach((rev) => {
+          const card = document.createElement('article');
+          card.className = 'shop-review-card';
+
+          const head = document.createElement('div');
+          head.className = 'shop-review-head';
+          head.appendChild(createStarRow(rev.stars, 13));
+          const productEl = document.createElement('span');
+          productEl.className = 'shop-review-product';
+          productEl.textContent = rev.product;
+          head.appendChild(productEl);
+
+          const quote = document.createElement('blockquote');
+          quote.className = 'shop-review-quote';
+          quote.textContent = `"${rev.quote}"`;
+
+          const author = document.createElement('p');
+          author.className = 'shop-review-author';
+          author.textContent =
+            rev.author.toLowerCase() === 'verified buyer'
+              ? 'Verified Gumroad buyer'
+              : `${rev.author} · Verified Gumroad buyer`;
+
+          card.appendChild(head);
+          card.appendChild(quote);
+          card.appendChild(author);
+          frag.appendChild(card);
+        });
+        reviewsGridMount.replaceChildren(frag);
+
+        if (reviewsToggleBtn) {
+          if (allShopReviews.length <= 6) {
+            reviewsToggleBtn.hidden = true;
+          } else {
+            reviewsToggleBtn.hidden = false;
+            reviewsToggleBtn.setAttribute('aria-expanded', showAllReviews ? 'true' : 'false');
+            reviewsToggleBtn.textContent = showAllReviews
+              ? 'Show top 6 reviews'
+              : `View all ${allShopReviews.length} buyer reviews`;
+          }
+        }
+      }
+
+      if (reviewsToggleBtn) {
+        reviewsToggleBtn.addEventListener('click', () => {
+          showAllReviews = !showAllReviews;
+          renderReviewsGrid();
+        });
+      }
+
+      function syncShopFilterIndicator(immediate = false) {
+        if (!shopFilterIndicator || !shopFilterBar) return;
+        const selectedBtn = shopTierBtns.find((btn) => btn.classList.contains('is-selected'));
+        if (!selectedBtn || !selectedBtn.offsetWidth || !selectedBtn.offsetHeight) {
+          shopFilterIndicator.hidden = true;
+          return;
+        }
+        const wasHidden = shopFilterIndicator.hidden || !shopFilterIndicator.style.width;
+        if (wasHidden || immediate) {
+          shopFilterIndicator.style.transition = 'none';
+        }
+        shopFilterIndicator.hidden = false;
+        shopFilterIndicator.style.width = `${selectedBtn.offsetWidth}px`;
+        shopFilterIndicator.style.height = `${selectedBtn.offsetHeight}px`;
+        shopFilterIndicator.style.transform = `translate3d(${selectedBtn.offsetLeft}px, ${selectedBtn.offsetTop}px, 0)`;
+        if (wasHidden || immediate) {
+          void shopFilterIndicator.offsetWidth;
+          shopFilterIndicator.style.transition = '';
+        }
+      }
+
+      function renderTemplateLightbox(visibleIdx) {
+        if (!shopLightboxStage || visibleTemplates.length === 0) return;
+        const wrappedIdx = stepLightboxIndex(visibleIdx, 0, visibleTemplates.length);
+        activeTemplateLightboxIndex = wrappedIdx;
+        const tpl = visibleTemplates[wrappedIdx];
+
+        if (shopLightboxCounter) {
+          shopLightboxCounter.textContent = formatExhibitCounter(
+            wrappedIdx,
+            visibleTemplates.length
+          );
+        }
+        if (shopLightboxImg) {
+          shopLightboxImg.src = tpl.cover;
+          shopLightboxImg.alt = `${tpl.title} PSD template cover`;
+        }
+        if (shopLightboxTitle) shopLightboxTitle.textContent = tpl.title;
+        if (shopLightboxPrice) shopLightboxPrice.textContent = tpl.priceFormatted;
+        if (shopLightboxMeta) {
+          if (tpl.rating) {
+            shopLightboxMeta.textContent = `★ ${tpl.rating.toFixed(1)} (${tpl.ratingCount} verified review)`;
+            shopLightboxMeta.hidden = false;
+          } else {
+            shopLightboxMeta.textContent = '';
+            shopLightboxMeta.hidden = true;
+          }
+        }
+        if (shopLightboxBuy) {
+          shopLightboxBuy.href = tpl.url;
+          shopLightboxBuy.textContent = `Buy on Gumroad — ${tpl.priceFormatted} ↗`;
+        }
+      }
+
+      function openTemplateLightbox(visibleIdx, triggerEl) {
+        if (!shopLightboxEl || visibleTemplates.length === 0) return;
+        if (closeShopModalTimer !== null) {
+          clearTimeout(closeShopModalTimer);
+          closeShopModalTimer = null;
+        }
+        lastTemplateTriggerEl = triggerEl || null;
+        isLightboxOpen = true;
+        document.body.classList.add('is-work-lightbox-open');
+        shopLightboxEl.hidden = false;
+        renderTemplateLightbox(visibleIdx);
+        syncStickyCta();
+        void shopLightboxEl.offsetWidth;
+        requestAnimationFrame(() => {
+          if (isLightboxOpen && shopLightboxEl) {
+            shopLightboxEl.classList.add('is-visible');
+            shopLightboxEl.focus({ preventScroll: true });
+          }
+        });
+      }
+
+      function closeTemplateLightbox() {
+        if (!shopLightboxEl || activeTemplateLightboxIndex === null) return;
+        isLightboxOpen = false;
+        activeTemplateLightboxIndex = null;
+        shopLightboxEl.classList.remove('is-visible');
+        document.body.classList.remove('is-work-lightbox-open');
+        syncStickyCta();
+
+        const finishClose = () => {
+          if (!isLightboxOpen && shopLightboxEl) {
+            shopLightboxEl.hidden = true;
+            if (shopLightboxImg) shopLightboxImg.removeAttribute('src');
+          }
+          if (lastTemplateTriggerEl && lastTemplateTriggerEl.isConnected) {
+            lastTemplateTriggerEl.focus({ preventScroll: true });
+          }
+        };
+
+        if (prefersReducedMotion) {
+          finishClose();
+        } else {
+          closeShopModalTimer = setTimeout(finishClose, 300);
+        }
+      }
+
+      function renderTemplatesGrid() {
+        if (!templatesGridMount) return;
+        visibleTemplates = sortShopTemplates(
+          filterShopTemplates(allShopTemplates, activeTier),
+          activeSort
+        );
+
+        shopTierBtns.forEach((btn) => {
+          const selected = btn.getAttribute('data-shop-tier') === activeTier;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+
+        if (templatesCountEl) {
+          templatesCountEl.textContent = `${visibleTemplates.length} of ${allShopTemplates.length} PSD templates`;
+        }
+
+        const frag = document.createDocumentFragment();
+        visibleTemplates.forEach((tpl, idx) => {
+          const card = document.createElement('article');
+          card.className = 'shop-template-card';
+          card.style.setProperty('--shop-stagger', `${Math.min(idx * 24, 240)}ms`);
+
+          const mediaBtn = document.createElement('button');
+          mediaBtn.type = 'button';
+          mediaBtn.className = 'shop-template-media-btn';
+          mediaBtn.setAttribute('aria-label', `Preview ${tpl.title} PSD template cover`);
+
+          const img = document.createElement('img');
+          img.src = tpl.cover;
+          img.alt = `${tpl.title} PSD template thumbnail`;
+          img.className = 'shop-template-cover';
+          img.loading = idx < 12 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          img.draggable = false;
+          mediaBtn.appendChild(img);
+
+          mediaBtn.addEventListener('click', () => {
+            openTemplateLightbox(idx, mediaBtn);
+          });
+
+          const body = document.createElement('div');
+          body.className = 'shop-template-body';
+
+          const headRow = document.createElement('div');
+          headRow.className = 'shop-template-head';
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'shop-template-title';
+          titleEl.textContent = tpl.title;
+
+          const priceEl = document.createElement('span');
+          priceEl.className = 'shop-template-price';
+          priceEl.textContent = tpl.priceFormatted;
+
+          headRow.appendChild(titleEl);
+          headRow.appendChild(priceEl);
+
+          const actionsRow = document.createElement('div');
+          actionsRow.className = 'shop-template-actions';
+
+          const buyLink = document.createElement('a');
+          buyLink.href = tpl.url;
+          buyLink.target = '_blank';
+          buyLink.rel = 'noopener noreferrer';
+          buyLink.className = 'shop-template-buy-btn';
+          buyLink.setAttribute('aria-label', `Buy ${tpl.title} on Gumroad for ${tpl.priceFormatted}`);
+          buyLink.textContent = 'Buy on Gumroad ↗';
+
+          actionsRow.appendChild(buyLink);
+
+          body.appendChild(headRow);
+          if (tpl.rating) {
+            const metaRow = document.createElement('p');
+            metaRow.className = 'shop-template-meta';
+            metaRow.textContent = `★ ${tpl.rating.toFixed(1)} (${tpl.ratingCount})`;
+            body.appendChild(metaRow);
+          }
+          body.appendChild(actionsRow);
+
+          card.appendChild(mediaBtn);
+          card.appendChild(body);
+          frag.appendChild(card);
+        });
+
+        templatesGridMount.replaceChildren(frag);
+        requestAnimationFrame(() => syncShopFilterIndicator());
+      }
+
+      shopTierBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          activeTier = btn.getAttribute('data-shop-tier') || 'all';
+          renderTemplatesGrid();
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const delta = e.key === 'ArrowRight' ? 1 : -1;
+            const nextBtn = shopTierBtns[(idx + delta + shopTierBtns.length) % shopTierBtns.length];
+            if (nextBtn) {
+              nextBtn.focus();
+              activeTier = nextBtn.getAttribute('data-shop-tier') || 'all';
+              renderTemplatesGrid();
+            }
+          }
+        });
+      });
+
+      let isShopSortOpen = false;
+      function setShopSortMenuOpen(nextOpen, { focusTrigger = false } = {}) {
+        if (!shopSortWrap || !shopSortTrigger || !shopSortMenu) return;
+        isShopSortOpen = Boolean(nextOpen);
+        shopSortWrap.classList.toggle('is-open', isShopSortOpen);
+        shopSortTrigger.classList.toggle('is-open', isShopSortOpen);
+        shopSortMenu.classList.toggle('is-open', isShopSortOpen);
+        shopSortTrigger.setAttribute('aria-expanded', isShopSortOpen ? 'true' : 'false');
+        shopSortMenu.setAttribute('aria-hidden', isShopSortOpen ? 'false' : 'true');
+        shopSortOptionEls.forEach((opt) => {
+          opt.tabIndex = isShopSortOpen ? 0 : -1;
+        });
+        if (focusTrigger) {
+          shopSortTrigger.focus();
+        }
+      }
+
+      function applyShopSortChoice(sortKey, closeAfter = true) {
+        const matchedOpt =
+          shopSortOptionEls.find((opt) => opt.getAttribute('data-shop-sort') === sortKey) ||
+          shopSortOptionEls[0];
+        if (!matchedOpt) return;
+        activeSort = matchedOpt.getAttribute('data-shop-sort') || 'featured';
+        if (shopSortValueEl) {
+          const labelSpan = matchedOpt.querySelector('.inquiry-dropdown-option-label');
+          shopSortValueEl.textContent = labelSpan ? labelSpan.textContent : matchedOpt.textContent.trim();
+        }
+        shopSortOptionEls.forEach((opt) => {
+          const selected = opt === matchedOpt;
+          opt.classList.toggle('is-selected', selected);
+          opt.setAttribute('aria-selected', selected ? 'true' : 'false');
+          const checkIcon = opt.querySelector('.inquiry-dropdown-check');
+          if (checkIcon) checkIcon.hidden = !selected;
+        });
+        renderTemplatesGrid();
+        if (closeAfter) {
+          setShopSortMenuOpen(false, { focusTrigger: true });
+        }
+      }
+
+      if (shopSortTrigger && shopSortMenu && shopSortOptionEls.length > 0) {
+        shopSortTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setShopSortMenuOpen(!isShopSortOpen);
+          if (isShopSortOpen) {
+            const activeOpt =
+              shopSortOptionEls.find((opt) => opt.classList.contains('is-selected')) ||
+              shopSortOptionEls[0];
+            if (activeOpt) requestAnimationFrame(() => activeOpt.focus());
+          }
+        });
+
+        shopSortTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setShopSortMenuOpen(true);
+            const activeOpt =
+              shopSortOptionEls.find((opt) => opt.classList.contains('is-selected')) ||
+              shopSortOptionEls[0];
+            if (activeOpt) requestAnimationFrame(() => activeOpt.focus());
+          }
+        });
+
+        shopSortOptionEls.forEach((opt, idx) => {
+          opt.addEventListener('click', () => {
+            applyShopSortChoice(opt.getAttribute('data-shop-sort') || 'featured', true);
+          });
+          opt.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              shopSortOptionEls[(idx + 1) % shopSortOptionEls.length].focus();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              shopSortOptionEls[(idx - 1 + shopSortOptionEls.length) % shopSortOptionEls.length].focus();
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              shopSortOptionEls[0].focus();
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              shopSortOptionEls[shopSortOptionEls.length - 1].focus();
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              setShopSortMenuOpen(false, { focusTrigger: true });
+            } else if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              applyShopSortChoice(opt.getAttribute('data-shop-sort') || 'featured', true);
+            }
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (isShopSortOpen && shopSortWrap && e.target instanceof Node && !shopSortWrap.contains(e.target)) {
+            setShopSortMenuOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (isShopSortOpen && e.key === 'Escape') {
+            e.preventDefault();
+            setShopSortMenuOpen(false, { focusTrigger: true });
+          }
+        });
+      }
+
+      if (shopLightboxClose) {
+        shopLightboxClose.addEventListener('click', closeTemplateLightbox);
+      }
+      if (shopLightboxPrev) {
+        shopLightboxPrev.addEventListener('click', () => {
+          if (activeTemplateLightboxIndex !== null) {
+            renderTemplateLightbox(
+              stepLightboxIndex(activeTemplateLightboxIndex, -1, visibleTemplates.length)
+            );
+          }
+        });
+      }
+      if (shopLightboxNext) {
+        shopLightboxNext.addEventListener('click', () => {
+          if (activeTemplateLightboxIndex !== null) {
+            renderTemplateLightbox(
+              stepLightboxIndex(activeTemplateLightboxIndex, 1, visibleTemplates.length)
+            );
+          }
+        });
+      }
+      if (shopLightboxEl) {
+        shopLightboxEl.addEventListener('click', (e) => {
+          if (e.target instanceof Element && !e.target.closest('#shop-lightbox-stage')) {
+            closeTemplateLightbox();
+          }
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (activeTemplateLightboxIndex === null) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeTemplateLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderTemplateLightbox(
+            stepLightboxIndex(activeTemplateLightboxIndex, -1, visibleTemplates.length)
+          );
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          renderTemplateLightbox(
+            stepLightboxIndex(activeTemplateLightboxIndex, 1, visibleTemplates.length)
+          );
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          syncShopFilterIndicator(true);
+        },
+        { passive: true }
+      );
+
+      renderReviewsGrid();
+      renderTemplatesGrid();
     }
 
     /* ----------------------------------------------------------------------
