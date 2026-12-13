@@ -58,7 +58,7 @@ window.JZE_SITE_CONFIG = Object.freeze({
       category: "montage",
       platform: "YouTube",
       aspectRatio: "16:9",
-      caption: "",
+      caption: "Hive MACHO Pack Folder",
     },
     {
       id: "edit-z5geimqfssg",
@@ -68,7 +68,7 @@ window.JZE_SITE_CONFIG = Object.freeze({
       category: "montage",
       platform: "YouTube",
       aspectRatio: "16:9",
-      caption: "",
+      caption: "Hive FINEST Pack Folder",
     },
     {
       id: "edit-du0ltq63480",
@@ -98,7 +98,7 @@ window.JZE_SITE_CONFIG = Object.freeze({
       category: "montage",
       platform: "YouTube",
       aspectRatio: "16:9",
-      caption: "",
+      caption: "Hive A-TIER Pack Folder",
     },
     {
       id: "edit-w5xpk_uyf5y",
@@ -108,7 +108,7 @@ window.JZE_SITE_CONFIG = Object.freeze({
       category: "montage",
       platform: "YouTube",
       aspectRatio: "16:9",
-      caption: "",
+      caption: "Hive ABSOLUTELY NO CAP Pack Folder",
     },
   ],
 
