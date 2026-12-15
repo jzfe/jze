@@ -1,6 +1,9 @@
 import express from 'express';
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { extractClientsFromScript, fetchAllClientStats } from './lib/youtube-subs.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,14 +19,149 @@ const ALLOWED_ROOT_FILES = new Set([
   'config.js',
   'script.js',
   'style.css',
-  'bg1.png',
+  'bg1.webp',
   'new_bg.jpg',
   'favicon.svg',
+  'client-subs.json',
 ]);
 
-for (const dir of ['assets', 'avatars', 'fonts', 'thumbnails']) {
-  app.use(`/${dir}`, express.static(path.join(__dirname, dir)));
+const SUBS_CACHE_TTL_MS = 15 * 60 * 1000;
+let subsCache = null;
+let subsInFlight = null;
+
+async function readStaticSubsSnapshot() {
+  try {
+    const raw = await fs.readFile(path.join(__dirname, 'client-subs.json'), 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return { updatedAt: null, clients: {} };
+  }
 }
+
+async function getLiveYouTubeSubs() {
+  const now = Date.now();
+  if (subsCache && now - subsCache.fetchedAt < SUBS_CACHE_TTL_MS) {
+    return subsCache.payload;
+  }
+
+  if (subsInFlight) {
+    return subsInFlight;
+  }
+
+  subsInFlight = (async () => {
+    const [scriptContent, snapshot] = await Promise.all([
+      fs.readFile(path.join(__dirname, 'script.js'), 'utf8'),
+      readStaticSubsSnapshot(),
+    ]);
+    const clients = extractClientsFromScript(scriptContent);
+    const live = await fetchAllClientStats(clients);
+
+    const merged = {};
+    for (const client of clients) {
+      if (live.clients[client.id]) {
+        merged[client.id] = live.clients[client.id];
+      } else if (snapshot?.clients?.[client.id]) {
+        merged[client.id] = snapshot.clients[client.id];
+      }
+    }
+
+    const payload = {
+      source: Object.keys(live.clients).length > 0 ? 'youtube-live' : 'snapshot',
+      updatedAt: live.updatedAt,
+      clients: merged,
+    };
+    subsCache = { fetchedAt: Date.now(), payload };
+    return payload;
+  })();
+
+  try {
+    return await subsInFlight;
+  } finally {
+    subsInFlight = null;
+  }
+}
+
+for (const dir of ['assets', 'avatars', 'fonts', 'thumbnails']) {
+  app.use(
+    `/${dir}`,
+    express.static(path.join(__dirname, dir), {
+      maxAge: '7d',
+      immutable: dir === 'fonts',
+    })
+  );
+}
+
+app.get('/api/youtube-subs', async (_req, res) => {
+  try {
+    const payload = await getLiveYouTubeSubs();
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(payload);
+  } catch {
+    const snapshot = await readStaticSubsSnapshot();
+    res.json({ source: 'snapshot', ...snapshot });
+  }
+});
+
+const MAX_REF_UPLOAD_BYTES = 8 * 1024 * 1024;
+const ALLOWED_REF_EXT_RE = /\.(pdf|docx?|txt|png|jpe?g|webp|gif)$/i;
+const uploadedReferences = new Map();
+
+function sanitizeUploadName(rawName, contentType) {
+  let decoded = '';
+  try {
+    decoded = decodeURIComponent(String(rawName || '')).trim();
+  } catch {
+    decoded = String(rawName || '').trim();
+  }
+  const base = path.basename(decoded).replace(/[^A-Za-z0-9._-]/g, '_');
+  if (base && ALLOWED_REF_EXT_RE.test(base)) return base.slice(0, 96);
+  const ct = String(contentType || '').toLowerCase();
+  if (ct.includes('pdf')) return 'nda-document.pdf';
+  if (ct.includes('wordprocessingml')) return 'nda-document.docx';
+  if (ct.includes('msword')) return 'nda-document.doc';
+  if (ct.includes('text/plain')) return 'nda-document.txt';
+  if (ct.includes('png')) return 'reference.png';
+  if (ct.includes('jpeg') || ct.includes('jpg')) return 'reference.jpg';
+  if (ct.includes('webp')) return 'reference.webp';
+  return 'attachment.pdf';
+}
+
+app.post(
+  '/api/references',
+  express.raw({ type: '*/*', limit: '8mb' }),
+  (req, res) => {
+    const buf = Buffer.isBuffer(req.body) ? req.body : null;
+    if (!buf || buf.length === 0 || buf.length > MAX_REF_UPLOAD_BYTES) {
+      return res.status(400).json({ error: 'Invalid upload size' });
+    }
+    const contentType = String(req.headers['content-type'] || 'application/octet-stream');
+    const safeName = sanitizeUploadName(req.headers['x-file-name'], contentType);
+    const id = crypto.randomBytes(10).toString('hex');
+
+    if (uploadedReferences.size >= 60) {
+      const oldestKey = uploadedReferences.keys().next().value;
+      if (oldestKey) uploadedReferences.delete(oldestKey);
+    }
+    uploadedReferences.set(id, { buffer: buf, name: safeName, contentType });
+
+    return res.json({
+      id,
+      name: safeName,
+      path: `/api/references/${id}/${encodeURIComponent(safeName)}`,
+    });
+  }
+);
+
+app.get('/api/references/:id/:name', (req, res) => {
+  const entry = uploadedReferences.get(req.params.id);
+  if (!entry) {
+    return res.status(404).send('Not Found');
+  }
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Disposition', `attachment; filename="${entry.name}"`);
+  res.setHeader('Content-Type', entry.contentType || 'application/octet-stream');
+  return res.send(entry.buffer);
+});
 
 app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));

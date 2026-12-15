@@ -45,7 +45,7 @@
         data-testid="hero-chrome-backdrop"
         aria-hidden="true"
       >
-        <canvas class="hero-chrome-canvas" id="hero-chrome-canvas" width="224" height="160"></canvas>
+        <canvas class="hero-chrome-canvas" id="hero-chrome-canvas" width="144" height="104"></canvas>
         <div class="hero-chrome-grain" id="hero-chrome-grain"></div>
       </div>
 
@@ -649,7 +649,7 @@
               </svg>
             </a>
 
-            <span class="inquiry-topbar-kicker">Jze Commission Inquiry</span>
+            <span class="inquiry-topbar-kicker">Thumbnails</span>
 
             <button
               type="button"
@@ -677,7 +677,7 @@
 
           <div class="inquiry-header">
             <h2 id="inquiry-title" class="inquiry-headline">
-              Commission <em class="hero-italic">inquiry.</em>
+              Start a <em class="hero-italic">thumbnail.</em>
             </h2>
             <p class="inquiry-subtitle">
               Select a package or monthly retainer, outline your video concept, and attach visual references.
@@ -765,6 +765,78 @@
                             class="inquiry-input"
                             placeholder="e.g. 6 thumbnails / mo + 2 Shorts"
                           />
+                        </div>
+                      </div>
+
+                      <div class="inquiry-nda-card" id="inquiry-nda-card">
+                        <div class="inquiry-nda-top">
+                          <div class="inquiry-nda-copy">
+                            <span class="inquiry-label inquiry-nda-title-row">NDA &amp; Confidentiality</span>
+                            <span class="inquiry-nda-sub" id="inquiry-nda-sub">
+                              Optional · Upload an NDA if this retainer is confidential
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked="false"
+                            tabindex="-1"
+                            class="inquiry-nda-switch"
+                            id="inquiry-nda-toggle"
+                          >
+                            <span>Require NDA</span>
+                            <span class="inquiry-nda-switch-track" aria-hidden="true">
+                              <span class="inquiry-nda-switch-thumb"></span>
+                            </span>
+                          </button>
+                        </div>
+
+                        <div class="inquiry-nda-drawer" id="inquiry-nda-drawer" aria-hidden="true">
+                          <div class="inquiry-nda-drawer-inner">
+                            <div class="inquiry-field">
+                              <span class="inquiry-cadence-label">NDA Type</span>
+                              <div class="inquiry-segment-track" id="inquiry-nda-type-track" role="group" aria-label="NDA type">
+                                <span class="inquiry-segment-indicator" id="inquiry-nda-type-indicator" aria-hidden="true"></span>
+                                <button type="button" tabindex="-1" class="inquiry-segment-btn is-selected" data-nda-type="embargo" aria-pressed="true">
+                                  <span class="inquiry-segment-text">Until Release</span>
+                                </button>
+                                <button type="button" tabindex="-1" class="inquiry-segment-btn" data-nda-type="strict" aria-pressed="false">
+                                  <span class="inquiry-segment-text">Strict NDA</span>
+                                </button>
+                              </div>
+                              <p class="inquiry-nda-type-hint" id="inquiry-nda-type-hint">
+                                Confidential before upload · portfolio showcase allowed after video goes live.
+                              </p>
+                            </div>
+
+                            <div class="inquiry-field">
+                              <label for="inquiry-nda-file-input" class="inquiry-cadence-label">
+                                NDA Document <span class="inquiry-req" aria-hidden="true">*</span>
+                              </label>
+                              <div class="inquiry-nda-upload-box" id="inquiry-nda-upload-box">
+                                <input
+                                  id="inquiry-nda-file-input"
+                                  type="file"
+                                  accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*"
+                                  class="sr-only"
+                                />
+                                <div class="inquiry-dropzone-copy" id="inquiry-nda-empty-copy">
+                                  <span class="inquiry-dropzone-title">Attach signed or draft NDA</span>
+                                  <span class="inquiry-dropzone-sub">PDF, DOCX, TXT, or image · up to 8 MB</span>
+                                </div>
+                                <div class="inquiry-attachment-chip" id="inquiry-nda-chip" hidden>
+                                  <span class="inquiry-nda-doc-badge" id="inquiry-nda-badge">PDF</span>
+                                  <div class="inquiry-attachment-meta">
+                                    <span class="inquiry-attachment-name" id="inquiry-nda-file-name"></span>
+                                    <span class="inquiry-attachment-size" id="inquiry-nda-file-state"></span>
+                                  </div>
+                                  <button type="button" tabindex="-1" class="inquiry-attachment-remove" id="inquiry-nda-remove-btn" aria-label="Remove NDA document">✕</button>
+                                </div>
+                                <button type="button" tabindex="-1" class="inquiry-upload-btn" id="inquiry-nda-upload-btn">Upload NDA</button>
+                              </div>
+                              <span class="inquiry-error" id="inquiry-nda-error" hidden></span>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>

@@ -112,9 +112,9 @@
       id: 'wisp',
       name: 'Wisp',
       handle: '@wisp',
-      subscribers: '5.89M Subscribers',
+      subscribers: '5.91M Subscribers',
       url: 'https://www.youtube.com/@wisp',
-      avatarSrc: 'avatars/wisp.jpg',
+      avatarSrc: 'avatars/wisp.webp',
       theme: 'mist',
       portraitStyle: 'bleed-fade',
     },
@@ -122,9 +122,9 @@
       id: 'sharpness',
       name: 'Sharpness',
       handle: '@sharpnessyt',
-      subscribers: '982K Subscribers',
+      subscribers: '1.01M Subscribers',
       url: 'https://www.youtube.com/@sharpnessyt',
-      avatarSrc: 'avatars/sharpnessyt.jpg',
+      avatarSrc: 'avatars/sharpnessyt.webp',
       theme: 'white',
       portraitStyle: 'bleed-fade',
     },
@@ -132,9 +132,9 @@
       id: 'reddoons',
       name: 'Reddoons',
       handle: '@reddoons',
-      subscribers: '763K Subscribers',
+      subscribers: '776K Subscribers',
       url: 'https://www.youtube.com/@reddoons',
-      avatarSrc: 'avatars/reddoons.jpg',
+      avatarSrc: 'avatars/reddoons.webp',
       theme: 'stone',
       portraitStyle: 'bleed-fade',
     },
@@ -142,9 +142,9 @@
       id: 'avoma',
       name: 'Avoma',
       handle: '@avoma',
-      subscribers: '220K Subscribers',
+      subscribers: '221K Subscribers',
       url: 'https://www.youtube.com/@avoma',
-      avatarSrc: 'avatars/avoma.jpg',
+      avatarSrc: 'avatars/avoma.webp',
       theme: 'sand',
       portraitStyle: 'bleed-fade',
     },
@@ -152,9 +152,9 @@
       id: 'beeps',
       name: 'Beeps',
       handle: '@Beepstv',
-      subscribers: '62.8K Subscribers',
+      subscribers: '68.4K Subscribers',
       url: 'https://www.youtube.com/@Beepstv',
-      avatarSrc: 'avatars/Beepstv.jpg',
+      avatarSrc: 'avatars/Beepstv.webp',
       theme: 'silver',
       portraitStyle: 'bleed-fade',
     },
@@ -162,9 +162,9 @@
       id: 'icynutella',
       name: 'Icynutella',
       handle: '@icynutella',
-      subscribers: '49.3K Subscribers',
+      subscribers: '56.4K Subscribers',
       url: 'https://www.youtube.com/@icynutella',
-      avatarSrc: 'avatars/icynutella.jpg',
+      avatarSrc: 'avatars/icynutella.webp',
       theme: 'mist',
       portraitStyle: 'bleed-fade',
     },
@@ -172,9 +172,9 @@
       id: 'icynutella2',
       name: 'IcyNutella 2',
       handle: '@icynutella2',
-      subscribers: '12.8K Subscribers',
+      subscribers: '16.9K Subscribers',
       url: 'https://www.youtube.com/@icynutella2',
-      avatarSrc: 'avatars/icynutella2.jpg',
+      avatarSrc: 'avatars/icynutella2.webp',
       theme: 'sand',
       portraitStyle: 'bleed-fade',
     },
@@ -184,27 +184,47 @@
       handle: '@soyjess_gg',
       subscribers: '11.1K Subscribers',
       url: 'https://youtube.com/@soyjess_gg',
-      avatarSrc: 'avatars/soyjess_gg.jpg',
+      avatarSrc: 'avatars/soyjess_gg.webp',
       theme: 'paper',
+      portraitStyle: 'bleed-fade',
+    },
+    {
+      id: 'weirdguy_xd',
+      name: 'weirdguy_xd',
+      handle: '@whoisweirdguy',
+      subscribers: '5.33K Subscribers',
+      url: 'https://www.youtube.com/@whoisweirdguy',
+      avatarSrc: 'avatars/whoisweirdguy.webp',
+      theme: 'mist',
       portraitStyle: 'bleed-fade',
     },
     {
       id: 'h0nri',
       name: 'H0nri',
       handle: '@h0nritv',
-      subscribers: '3.52K Subscribers',
+      subscribers: '4.26K Subscribers',
       url: 'https://www.youtube.com/@h0nritv',
-      avatarSrc: 'avatars/h0nritv.jpg',
+      avatarSrc: 'avatars/h0nritv.webp',
       theme: 'silver',
+      portraitStyle: 'bleed-fade',
+    },
+    {
+      id: 'neokg',
+      name: 'Neokg',
+      handle: '@NeokgMC',
+      subscribers: '3.25K Subscribers',
+      url: 'https://www.youtube.com/@NeokgMC',
+      avatarSrc: 'avatars/NeokgMC.webp',
+      theme: 'white',
       portraitStyle: 'bleed-fade',
     },
     {
       id: 'deadpoolzain',
       name: 'Deadpoolzain',
       handle: '@deadpoolzain',
-      subscribers: '2.76K Subscribers',
+      subscribers: '2.78K Subscribers',
       url: 'https://www.youtube.com/@deadpoolzain',
-      avatarSrc: 'avatars/deadpoolzain.jpg',
+      avatarSrc: 'avatars/deadpoolzain.webp',
       theme: 'paper',
       portraitStyle: 'bleed-fade',
     },
@@ -212,9 +232,9 @@
       id: 'kremiii',
       name: 'Kremiii',
       handle: '@KremiiiYT',
-      subscribers: '1.06K Subscribers',
+      subscribers: '1.68K Subscribers',
       url: 'https://www.youtube.com/@KremiiiYT',
-      avatarSrc: 'avatars/KremiiiYT.jpg',
+      avatarSrc: 'avatars/KremiiiYT.webp',
       theme: 'stone',
       portraitStyle: 'bleed-fade',
     },
@@ -225,25 +245,25 @@
       id: 'h0nri',
       name: 'H0nri',
       handle: '@h0nritv',
-      subscribers: '3.52K Subscribers',
+      subscribers: '4.26K Subscribers',
       url: 'https://www.youtube.com/@h0nritv',
-      avatarSrc: 'avatars/h0nritv.jpg',
+      avatarSrc: 'avatars/h0nritv.webp',
     },
     {
       id: 'beeps',
       name: 'Beeps',
       handle: '@Beepstv',
-      subscribers: '62.8K Subscribers',
+      subscribers: '68.4K Subscribers',
       url: 'https://www.youtube.com/@Beepstv',
-      avatarSrc: 'avatars/Beepstv.jpg',
+      avatarSrc: 'avatars/Beepstv.webp',
     },
     {
       id: 'timeski',
       name: 'Timeski',
       handle: '@timeskii',
-      subscribers: '66 Subscribers',
+      subscribers: '19 Subscribers',
       url: 'https://www.youtube.com/@timeskii',
-      avatarSrc: 'avatars/timeskii.jpg',
+      avatarSrc: 'avatars/timeskii.webp',
     },
   ];
 
@@ -714,6 +734,47 @@
     if (typeof id !== 'string' || !id.trim()) return null;
     const candidate = `https://tempfile.org/${id.trim()}/download`;
     return isTrustedHostedImageUrl(candidate) ? candidate : null;
+  }
+
+  const NDA_TYPE_SPECS = {
+    embargo: {
+      id: 'embargo',
+      label: 'Until Release',
+      fullLabel: 'Confidential Until Release (Showcase allowed after upload)',
+      hint: 'Confidential before upload · portfolio showcase allowed after video goes live.',
+    },
+    strict: {
+      id: 'strict',
+      label: 'Strict NDA',
+      fullLabel: 'Strict NDA (Permanent · No portfolio showcase)',
+      hint: 'Permanent confidentiality · project stays off portfolio and credits.',
+    },
+  };
+
+  function getNdaTypeSpec(ndaType) {
+    return ndaType === 'strict' ? NDA_TYPE_SPECS.strict : NDA_TYPE_SPECS.embargo;
+  }
+
+  function isSupportedNdaFile(fileName, mimeType) {
+    const mime = String(mimeType || '').trim().toLowerCase();
+    if (
+      mime === 'application/pdf' ||
+      mime === 'application/msword' ||
+      mime === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+      mime === 'text/plain' ||
+      mime.startsWith('image/')
+    ) {
+      return true;
+    }
+    return /\.(pdf|docx?|txt|png|jpe?g|webp)$/i.test(String(fileName || '').trim());
+  }
+
+  function getNdaBadgeLabel(fileName) {
+    const match = /\.([a-z0-9]+)$/i.exec(String(fileName || '').trim());
+    const ext = match ? match[1].toUpperCase() : '';
+    if (ext === 'PDF' || ext === 'DOC' || ext === 'DOCX' || ext === 'TXT') return ext;
+    if (ext === 'PNG' || ext === 'JPG' || ext === 'JPEG' || ext === 'WEBP') return 'IMG';
+    return 'DOC';
   }
 
   /* ==========================================================================
@@ -1616,6 +1677,11 @@
       getEditBudgetProgressPercent,
       editBudgetFromProgressRatio,
       stepEditBudget,
+      NDA_TYPE_SPECS,
+      getNdaTypeSpec,
+      isSupportedNdaFile,
+      getNdaBadgeLabel,
+      validateInquiryForm,
       formatInquiryBrief,
       computeInitialWorkOffset,
       shouldInterceptPageTransition,
@@ -2023,6 +2089,9 @@
     if (!fields.description || fields.description.trim().length < 8) {
       errors.description = 'Tell Jze briefly what the video and thumbnail concept are about.';
     }
+    if (fields.ndaActive && !fields.hasNdaFile) {
+      errors.nda = 'Please upload your NDA document (or switch NDA off).';
+    }
     return {
       valid: Object.keys(errors).length === 0,
       errors,
@@ -2066,6 +2135,10 @@
     if (!pkg.isMonthly && fields.turnaround) {
       lines.push(`**Turnaround:** ${fields.turnaround}`);
     }
+    if (fields.ndaActive) {
+      const ndaSpec = getNdaTypeSpec(fields.ndaType);
+      lines.push(`**NDA:** Required (${ndaSpec.fullLabel})`);
+    }
     lines.push(`**Channel:** ${fields.channel.trim()}`);
     lines.push(`**${isEditsMode ? 'Project / Footage' : 'Video Title'}:** ${fields.videoTitle.trim()}`);
     lines.push('**Concept:**');
@@ -2078,14 +2151,23 @@
     const mcUser = (fields.minecraftUsername || '').trim();
     const mcSkinUrl = (fields.minecraftSkinUrl || '').trim();
     const urls = (fields.attachmentUrls || []).map((u) => u.trim()).filter(Boolean);
+    const ndaFileName = (fields.ndaFileName || '').trim();
+    const ndaFileUrl = (fields.ndaFileUrl || '').trim();
     const hasExtras =
       Boolean(mcUser) ||
       Boolean(mcSkinUrl) ||
       urls.length > 0 ||
-      fields.attachmentNames.length > 0;
+      fields.attachmentNames.length > 0 ||
+      Boolean(fields.ndaActive && (ndaFileUrl || ndaFileName));
 
     if (hasExtras) {
       lines.push('');
+    }
+    if (fields.ndaActive && ndaFileUrl) {
+      lines.push(`**NDA Document (${ndaFileName || 'Agreement'}):**`);
+      lines.push(ndaFileUrl);
+    } else if (fields.ndaActive && ndaFileName) {
+      lines.push(`**NDA Document:** ${ndaFileName} (attach in DM)`);
     }
     if (mcSkinUrl && mcUser) {
       lines.push(`**Minecraft Skin:** ${mcUser}`);
@@ -2221,6 +2303,11 @@
     let isLightboxOpen = false;
     let isInquiryOpen = false;
     let syncEditsFilterDockHook = null;
+    const loopSyncHooks = [];
+    const syncAllLoops = () => {
+      if (window.syncChromeLoop) window.syncChromeLoop();
+      for (const hook of loopSyncHooks) hook();
+    };
 
     function getNavHeight() {
       if (siteHeader) {
@@ -2248,9 +2335,11 @@
     }
 
     if (chromeCanvas && chromeCanvas.getContext) {
-      const CANVAS_W = 224;
-      const CANVAS_H = 160;
-      const FRAME_INTERVAL_MS = 33;
+      const CANVAS_W = 144;
+      const CANVAS_H = 104;
+      const FRAME_INTERVAL_MS = 45;
+      if (chromeCanvas.width !== CANVAS_W) chromeCanvas.width = CANVAS_W;
+      if (chromeCanvas.height !== CANVAS_H) chromeCanvas.height = CANVAS_H;
       const ctx = chromeCanvas.getContext('2d', { alpha: false });
       if (ctx) {
         const imgData = ctx.createImageData(CANVAS_W, CANVAS_H);
@@ -2283,17 +2372,53 @@
         let scrollTarget = (window.scrollY || window.pageYOffset || 0) * 0.00055;
         let scrollDrift = scrollTarget;
 
+        const uCoords = new Float32Array(CANVAS_W);
+        const vBaseCoords = new Float32Array(CANVAS_H);
+        for (let x = 0; x < CANVAS_W; x++) {
+          uCoords[x] = ((x / (CANVAS_W - 1)) * 2 - 1) * 1.45;
+        }
+        for (let y = 0; y < CANVAS_H; y++) {
+          vBaseCoords[y] = ((y / (CANVAS_H - 1)) * 2 - 1) * 0.85;
+        }
+
         const drawFrame = (tSec) => {
+          const pOffX = pointerX * 0.14;
+          const pOffY = pointerY * 0.1 + scrollDrift;
+          const t34 = tSec * 0.34;
+          const t25 = tSec * 0.25;
+          const t31 = tSec * 0.31;
+          const t21 = tSec * 0.21;
+          const t27 = tSec * 0.27;
+          const t19 = tSec * 0.19;
+          const t14 = tSec * 0.14;
+          const t11 = tSec * 0.11;
+
           for (let y = 0; y < CANVAS_H; y++) {
-            const ny = y / (CANVAS_H - 1);
+            const v = vBaseCoords[y] + pOffY;
+            const sinV = 0.44 * Math.sin(v * 2.15 + t34);
+            const sinV2 = 0.22 * Math.sin(v * 2.35 + t21);
             const rowOffset = y * CANVAS_W * 4;
             for (let x = 0; x < CANVAS_W; x++) {
-              const nx = x / (CANVAS_W - 1);
-              const sample = evaluateChromeSample(nx, ny, tSec, pointerX, pointerY, scrollDrift);
+              const u = uCoords[x] + pOffX;
+              const wx = u + sinV + 0.24 * Math.cos(u * 1.65 - t25);
+              const wy = v + 0.42 * Math.cos(u * 1.95 - t31) + sinV2;
+              const flow =
+                0.58 * Math.sin(wx * 2.25 + wy * 1.55 + t27) +
+                0.42 * Math.cos(wx * 1.35 - wy * 2.55 - t19);
+              const ribbon = Math.sin(wx * 2.95 - wy * 2.05 + flow * 1.75 + t14);
+              const secondary = Math.cos(wy * 3.1 + wx * 1.25 - flow * 1.35 - t11);
+              const absRib = ribbon < 0 ? -ribbon : ribbon;
+              const t = 1 - absRib;
+              const ridge = t > 0 ? t * t * Math.sqrt(t) : 0;
+              const wave = 0.5 + 0.5 * (0.68 * ribbon + 0.32 * secondary);
+              let lum = 0.28 + 0.48 * wave + 0.36 * ridge;
+              if (lum > 1) lum = 1;
+              else if (lum < 0) lum = 0;
+
               const idx = rowOffset + x * 4;
-              pixels[idx] = sample.r;
-              pixels[idx + 1] = sample.g;
-              pixels[idx + 2] = sample.b;
+              pixels[idx] = (186 + 64 * lum + 0.5) | 0;
+              pixels[idx + 1] = (192 + 59 * lum + 0.5) | 0;
+              pixels[idx + 2] = (202 + 51 * lum + 0.5) | 0;
               pixels[idx + 3] = 255;
             }
           }
@@ -2309,7 +2434,7 @@
           if (!canRunChrome()) return;
 
           if (now - lastDrawMs >= FRAME_INTERVAL_MS) {
-            const dt = lastDrawMs > 0 ? Math.min(0.08, (now - lastDrawMs) / 1000) : 0.033;
+            const dt = lastDrawMs > 0 ? Math.min(0.08, (now - lastDrawMs) / 1000) : 0.045;
             lastDrawMs = now;
             simTime += dt;
             pointerX += (pointerTargetX - pointerX) * 0.08;
@@ -2335,7 +2460,7 @@
 
         document.addEventListener('visibilitychange', () => {
           isPageVisible = !document.hidden;
-          window.syncChromeLoop();
+          syncAllLoops();
         });
 
         window.addEventListener(
@@ -3297,6 +3422,7 @@
       lightboxEl.setAttribute('aria-label', item.ariaLabel);
       lightboxEl.hidden = false;
       syncStickyCta();
+      syncAllLoops();
     }
 
     function closeLightbox() {
@@ -3309,6 +3435,7 @@
       }
       document.body.classList.remove('is-work-lightbox-open');
       syncStickyCta();
+      syncAllLoops();
       if (lastOpenedCardEl && lastOpenedCardEl.isConnected) {
         const restoreEl = lastOpenedCardEl;
         setTimeout(() => restoreEl.focus({ preventScroll: true }), 40);
@@ -3535,7 +3662,10 @@
         }
       };
 
+      let workRafId = null;
+
       const tickWorkCarousel = (now) => {
+        workRafId = null;
         const dt = lastTimestamp ? Math.min((now - lastTimestamp) / 1000, 0.05) : 1 / 60;
         lastTimestamp = now;
 
@@ -3549,16 +3679,19 @@
           document.visibilityState === 'hidden' ||
           isInquiryOpen;
 
+        let offsetMoved = false;
         if (!dragActive) {
           if (Math.abs(glideDeltaRemaining) > 0.35) {
             const step = glideDeltaRemaining * (1 - Math.exp(-8.5 * dt));
             offset += step;
             glideDeltaRemaining -= step;
+            offsetMoved = true;
           } else {
             glideDeltaRemaining = 0;
             if (Math.abs(dragInertia) > 4) {
               offset += dragInertia * dt;
               dragInertia *= Math.exp(-5.0 * dt);
+              offsetMoved = true;
             } else {
               dragInertia = 0;
               const targetVel = isPaused ? 0 : WORK_CAROUSEL_SPEED_PX;
@@ -3568,22 +3701,54 @@
                 dtSeconds: dt,
                 damping: 5.5,
               });
-              offset += velocity * dt;
+              if (Math.abs(velocity) > 0.05) {
+                offset += velocity * dt;
+                offsetMoved = true;
+              } else {
+                velocity = 0;
+              }
             }
           }
-          layoutWorkCards();
+          if (offsetMoved) {
+            layoutWorkCards();
+          }
         }
 
-        requestAnimationFrame(tickWorkCarousel);
+        const shouldKeepRunning =
+          !prefersReducedMotion &&
+          document.visibilityState !== 'hidden' &&
+          (offsetMoved ||
+            !isPaused ||
+            dragActive ||
+            Math.abs(glideDeltaRemaining) > 0.35 ||
+            Math.abs(dragInertia) > 4);
+
+        if (shouldKeepRunning) {
+          workRafId = requestAnimationFrame(tickWorkCarousel);
+        } else {
+          lastTimestamp = 0;
+        }
       };
 
+      const ensureWorkRaf = () => {
+        if (prefersReducedMotion || workRafId !== null) return;
+        const canRun =
+          document.visibilityState !== 'hidden' &&
+          ((isInView && !isHovered && !isFocused && !isLightboxOpen && !isInquiryOpen) ||
+            dragActive ||
+            Math.abs(glideDeltaRemaining) > 0.35 ||
+            Math.abs(dragInertia) > 4);
+        if (canRun) {
+          lastTimestamp = performance.now();
+          workRafId = requestAnimationFrame(tickWorkCarousel);
+        }
+      };
+
+      loopSyncHooks.push(ensureWorkRaf);
       measureWorkGeometry();
       offset = computeInitialWorkOffset(stridePx);
       layoutWorkCards();
-
-      if (!prefersReducedMotion) {
-        requestAnimationFrame(tickWorkCarousel);
-      }
+      ensureWorkRaf();
 
       cardRefs.forEach((el, idx) => {
         el.addEventListener('click', () => {
@@ -3597,6 +3762,7 @@
       });
       workStage.addEventListener('pointerleave', () => {
         isHovered = false;
+        ensureWorkRaf();
       });
       workStage.addEventListener('focusin', () => {
         isFocused = true;
@@ -3604,6 +3770,7 @@
       workStage.addEventListener('focusout', (e) => {
         if (!workStage.contains(e.relatedTarget)) {
           isFocused = false;
+          ensureWorkRaf();
         }
       });
 
@@ -3643,6 +3810,7 @@
             dragMoved = false;
           }, 60);
         }
+        ensureWorkRaf();
       };
 
       window.addEventListener('pointerup', finishWorkDrag);
@@ -3666,9 +3834,11 @@
         if (e.key === 'ArrowRight') {
           e.preventDefault();
           glideDeltaRemaining += stridePx;
+          ensureWorkRaf();
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           glideDeltaRemaining -= stridePx;
+          ensureWorkRaf();
         }
       });
 
@@ -3691,7 +3861,10 @@
       if (typeof IntersectionObserver === 'function') {
         new IntersectionObserver(
           (entries) => {
-            if (entries[0]) isInView = entries[0].isIntersecting;
+            if (entries[0]) {
+              isInView = entries[0].isIntersecting;
+              if (isInView) ensureWorkRaf();
+            }
           },
           { threshold: 0.05 }
         ).observe(workStage);
@@ -3715,6 +3888,8 @@
           card.rel = 'noopener noreferrer';
           card.className = `client-deck-card client-deck-card--${client.theme} client-deck-card--${client.portraitStyle}`;
           card.draggable = false;
+          card.dataset.clientId = client.id;
+          card.dataset.clientName = client.name;
           if (isClone) {
             card.setAttribute('aria-hidden', 'true');
             card.tabIndex = -1;
@@ -3733,6 +3908,7 @@
           avatar.src = client.avatarSrc;
           avatar.alt = isClone ? '' : client.name;
           avatar.className = 'client-deck-avatar';
+          avatar.loading = 'eager';
           avatar.decoding = 'async';
           avatar.referrerPolicy = 'no-referrer';
           avatar.draggable = false;
@@ -3781,6 +3957,9 @@
       let dragStartOffset = 0;
       let lastFrameTime = 0;
 
+      let marqueeRafId = null;
+      let isClientsInView = true;
+
       const wrapMarqueeOffset = (value) => {
         if (!Number.isFinite(loopWidth) || loopWidth <= 0) return 0;
         const wrapped = value % loopWidth;
@@ -3803,35 +3982,64 @@
         clientsTrack.style.transform = `translate3d(${-marqueeOffset.toFixed(3)}px, 0, 0)`;
       };
 
+      const isMarqueePaused = () =>
+        prefersReducedMotion ||
+        dragActive ||
+        isHoveringRail ||
+        isFocusInsideRail ||
+        !isClientsInView ||
+        document.visibilityState === 'hidden' ||
+        isInquiryOpen ||
+        isLightboxOpen;
+
       const tickMarquee = (now) => {
+        marqueeRafId = null;
         const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
         lastFrameTime = now;
 
         if (loopWidth <= 0) measureLoopWidth();
 
-        const shouldPause =
-          prefersReducedMotion ||
-          dragActive ||
-          isHoveringRail ||
-          isFocusInsideRail ||
-          document.visibilityState === 'hidden' ||
-          isInquiryOpen;
-
+        const shouldPause = isMarqueePaused();
         const targetSpeed = shouldPause ? 0 : CLIENTS_MARQUEE_SPEED_PX_PER_SEC;
         currentSpeed += (targetSpeed - currentSpeed) * (1 - Math.exp(-6.5 * dt));
 
         if (!dragActive && Math.abs(currentSpeed) > 0.05 && loopWidth > 0) {
           marqueeOffset = wrapMarqueeOffset(marqueeOffset + currentSpeed * dt);
           applyTrackTransform();
+        } else if (shouldPause) {
+          currentSpeed = 0;
         }
 
-        requestAnimationFrame(tickMarquee);
+        if (!shouldPause || Math.abs(currentSpeed) > 0.05) {
+          marqueeRafId = requestAnimationFrame(tickMarquee);
+        } else {
+          lastFrameTime = 0;
+        }
       };
 
+      const ensureMarqueeRaf = () => {
+        if (prefersReducedMotion || marqueeRafId !== null) return;
+        if (!isMarqueePaused()) {
+          lastFrameTime = performance.now();
+          marqueeRafId = requestAnimationFrame(tickMarquee);
+        }
+      };
+
+      loopSyncHooks.push(ensureMarqueeRaf);
       measureLoopWidth();
       applyTrackTransform();
-      if (!prefersReducedMotion) {
-        requestAnimationFrame(tickMarquee);
+      ensureMarqueeRaf();
+
+      if (typeof IntersectionObserver === 'function') {
+        new IntersectionObserver(
+          (entries) => {
+            if (entries[0]) {
+              isClientsInView = entries[0].isIntersecting;
+              if (isClientsInView) ensureMarqueeRaf();
+            }
+          },
+          { threshold: 0.02 }
+        ).observe(clientsRail);
       }
 
       clientsRail.addEventListener('pointerenter', () => {
@@ -3839,6 +4047,7 @@
       });
       clientsRail.addEventListener('pointerleave', () => {
         isHoveringRail = false;
+        ensureMarqueeRaf();
       });
       clientsRail.addEventListener('focusin', () => {
         isFocusInsideRail = true;
@@ -3846,6 +4055,7 @@
       clientsRail.addEventListener('focusout', (e) => {
         if (!clientsRail.contains(e.relatedTarget)) {
           isFocusInsideRail = false;
+          ensureMarqueeRaf();
         }
       });
 
@@ -3878,6 +4088,7 @@
             dragMoved = false;
           }, 40);
         }
+        ensureMarqueeRaf();
       };
 
       window.addEventListener('pointerup', endRailDrag);
@@ -3964,6 +4175,9 @@
             card.rel = 'noopener noreferrer';
             card.className = 'edits-client-card';
             card.draggable = false;
+            card.dataset.clientId = client.id;
+            card.dataset.clientName = client.name;
+            card.dataset.clientHandle = client.handle;
 
             if (!isPrimaryGroup) {
               card.setAttribute('aria-hidden', 'true');
@@ -4022,6 +4236,136 @@
 
       editsClientsTrack.replaceChildren(trackFrag);
     }
+
+    /* ----------------------------------------------------------------------
+       05A-2. Live YouTube Subscriber Sync (Backend API + GitHub Pages Snapshot)
+       ---------------------------------------------------------------------- */
+    (function initLiveClientSubscriberSync() {
+      if (!clientsTrack && !editsClientsTrack) return;
+
+      const CACHE_KEY = 'jze:clientSubsCache:v1';
+      const CACHE_TTL_MS = 15 * 60 * 1000;
+
+      const applyStatsMap = (clientsMap) => {
+        if (!clientsMap || typeof clientsMap !== 'object') return;
+
+        if (clientsTrack) {
+          const cards = clientsTrack.querySelectorAll('.client-deck-card[data-client-id]');
+          cards.forEach((card) => {
+            const id = card.dataset.clientId;
+            const entry = id && clientsMap[id];
+            const subs = entry && typeof entry.subscribers === 'string' ? entry.subscribers : '';
+            if (!subs) return;
+            const subsEl = card.querySelector('.client-deck-subs');
+            if (subsEl && subsEl.textContent !== subs) {
+              subsEl.textContent = subs;
+            }
+            if (card.getAttribute('aria-hidden') !== 'true' && card.dataset.clientName) {
+              card.setAttribute(
+                'aria-label',
+                `Visit ${card.dataset.clientName} on YouTube — ${subs}`
+              );
+            }
+          });
+        }
+
+        if (editsClientsTrack) {
+          const cards = editsClientsTrack.querySelectorAll('.edits-client-card[data-client-id]');
+          cards.forEach((card) => {
+            const id = card.dataset.clientId;
+            const entry = id && clientsMap[id];
+            const subs = entry && typeof entry.subscribers === 'string' ? entry.subscribers : '';
+            if (!subs) return;
+            const metaEl = card.querySelector('.edits-client-meta');
+            const handle = card.dataset.clientHandle || '';
+            const nextText = handle ? `${handle} · ${subs}` : subs;
+            if (metaEl && metaEl.textContent !== nextText) {
+              metaEl.textContent = nextText;
+            }
+            if (card.getAttribute('aria-hidden') !== 'true' && card.dataset.clientName) {
+              card.setAttribute(
+                'aria-label',
+                `Visit ${card.dataset.clientName} on YouTube — ${subs}`
+              );
+            }
+          });
+        }
+      };
+
+      const readCachedStats = () => {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.ts !== 'number' || !parsed.clients) return null;
+          if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+          return parsed.clients;
+        } catch {
+          return null;
+        }
+      };
+
+      const writeCachedStats = (clientsMap) => {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), clients: clientsMap }));
+        } catch {
+          // Ignore storage quota or privacy-mode restrictions
+        }
+      };
+
+      const cached = readCachedStats();
+      if (cached) {
+        applyStatsMap(cached);
+      }
+
+      const fetchJsonSafe = async (url, cacheMode = 'default') => {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timerId = controller ? setTimeout(() => controller.abort(), 9000) : null;
+        try {
+          const res = await fetch(url, {
+            cache: cacheMode,
+            signal: controller ? controller.signal : undefined,
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && data.clients && typeof data.clients === 'object') {
+            return data.clients;
+          }
+          return null;
+        } catch {
+          return null;
+        } finally {
+          if (timerId !== null) clearTimeout(timerId);
+        }
+      };
+
+      (async () => {
+        const proto = (window.location && window.location.protocol) || '';
+        if (proto === 'file:') return;
+
+        const apiBase = (siteCfg.apiBaseUrl || '').trim().replace(/\/+$/, '');
+        const host = (window.location && window.location.hostname) || '';
+        const hasBackend =
+          Boolean(apiBase) ||
+          (!/\.github\.io$/i.test(host) &&
+            (host === 'localhost' || host === '127.0.0.1' || /\.run\.app$/i.test(host)));
+
+        if (hasBackend) {
+          const liveClients = await fetchJsonSafe(`${apiBase}/api/youtube-subs`);
+          if (liveClients && Object.keys(liveClients).length > 0) {
+            applyStatsMap(liveClients);
+            writeCachedStats(liveClients);
+            return;
+          }
+        }
+
+        const snapshotClients = await fetchJsonSafe('./client-subs.json', 'no-cache');
+        if (snapshotClients && Object.keys(snapshotClients).length > 0) {
+          applyStatsMap(snapshotClients);
+          writeCachedStats(snapshotClients);
+        }
+      })();
+    })();
 
     /* ----------------------------------------------------------------------
        05B. Video Edits Adaptive Masonry Gallery & Multi-Platform Lightbox
@@ -4712,7 +5056,7 @@
         videoLightboxEl.hidden = false;
         renderVideoLightboxItem(visibleIdx);
         syncStickyCta();
-        if (window.syncChromeLoop) window.syncChromeLoop();
+        syncAllLoops();
         if (prefersReducedMotion) {
           videoLightboxEl.classList.add('is-visible');
           videoLightboxEl.focus({ preventScroll: true });
@@ -4751,7 +5095,7 @@
             if (videoLightboxFrame) videoLightboxFrame.replaceChildren();
             videoLightboxEl.hidden = true;
           }
-          if (window.syncChromeLoop) window.syncChromeLoop();
+          syncAllLoops();
           if (restoreFocus && lastVideoTriggerEl && lastVideoTriggerEl.isConnected) {
             lastVideoTriggerEl.focus({ preventScroll: true });
           }
@@ -5108,6 +5452,7 @@
           coverImg.addEventListener('load', sampleCoverQuadrantsIntoKeyframe, { once: true });
         }
         drawAmbientFrame(0);
+        let ensureAmbientRafHook = null;
 
         if (trailerIframe) {
           let ytPlayerState = -1;
@@ -5182,6 +5527,7 @@
                   // YT state: 1=playing, 3=buffering, 2=paused, 0=ended
                   ytIsPlaying = ytPlayerState === 1 || ytPlayerState === 3;
                   syncTrailerOverlayVisibility();
+                  if (ytIsPlaying && ensureAmbientRafHook) ensureAmbientRafHook();
                 } else if (ytPlayerState === 1 && !ytOverlayCleared) {
                   syncTrailerOverlayVisibility();
                 }
@@ -5192,19 +5538,42 @@
 
         if (!prefersReducedMotion) {
           let ambientRafId = 0;
+          let isAmbientInView = true;
+          let lastAmbientDraw = 0;
           const stepAmbient = (now) => {
+            ambientRafId = 0;
             const dt = Math.min(0.1, Math.max(0, (now - lastFrameTs) / 1000));
             lastFrameTs = now;
-            if (!document.hidden && activeTemplateLightboxIndex === null) {
-              if (ytIsPlaying) {
-                ytCurrentTime = (ytCurrentTime + dt) % Math.max(8, ytDuration);
+            if (!document.hidden && isAmbientInView && activeTemplateLightboxIndex === null && ytIsPlaying) {
+              ytCurrentTime = (ytCurrentTime + dt) % Math.max(8, ytDuration);
+              if (now - lastAmbientDraw >= 48) {
+                lastAmbientDraw = now;
+                const progress = (ytCurrentTime % Math.max(8, ytDuration)) / Math.max(8, ytDuration);
+                drawAmbientFrame(progress);
               }
-              const progress = (ytCurrentTime % Math.max(8, ytDuration)) / Math.max(8, ytDuration);
-              drawAmbientFrame(progress);
+              ambientRafId = requestAnimationFrame(stepAmbient);
             }
-            ambientRafId = requestAnimationFrame(stepAmbient);
           };
-          ambientRafId = requestAnimationFrame(stepAmbient);
+          const ensureAmbientRaf = () => {
+            if (!ambientRafId && ytIsPlaying && !document.hidden && isAmbientInView && activeTemplateLightboxIndex === null) {
+              lastFrameTs = performance.now();
+              ambientRafId = requestAnimationFrame(stepAmbient);
+            }
+          };
+          ensureAmbientRafHook = ensureAmbientRaf;
+          loopSyncHooks.push(ensureAmbientRaf);
+          if (typeof IntersectionObserver === 'function') {
+            new IntersectionObserver(
+              (entries) => {
+                if (entries[0]) {
+                  isAmbientInView = entries[0].isIntersecting;
+                  if (isAmbientInView) ensureAmbientRaf();
+                }
+              },
+              { threshold: 0.02 }
+            ).observe(ambientCanvas);
+          }
+          ensureAmbientRaf();
         }
 
         const infoCol = document.createElement('div');
@@ -5798,6 +6167,26 @@
     const customCadenceDrawer = document.getElementById('inquiry-custom-cadence-drawer');
     const customCadenceInput = document.getElementById('inquiry-custom-cadence-input');
 
+    const ndaCard = document.getElementById('inquiry-nda-card');
+    const ndaSubEl = document.getElementById('inquiry-nda-sub');
+    const ndaToggleBtn = document.getElementById('inquiry-nda-toggle');
+    const ndaDrawer = document.getElementById('inquiry-nda-drawer');
+    const ndaTypeIndicator = document.getElementById('inquiry-nda-type-indicator');
+    const ndaTypeBtns = Array.from(
+      document.querySelectorAll('.inquiry-segment-btn[data-nda-type]')
+    );
+    const ndaTypeHintEl = document.getElementById('inquiry-nda-type-hint');
+    const ndaUploadBox = document.getElementById('inquiry-nda-upload-box');
+    const ndaFileInput = document.getElementById('inquiry-nda-file-input');
+    const ndaEmptyCopy = document.getElementById('inquiry-nda-empty-copy');
+    const ndaChipEl = document.getElementById('inquiry-nda-chip');
+    const ndaBadgeEl = document.getElementById('inquiry-nda-badge');
+    const ndaFileNameEl = document.getElementById('inquiry-nda-file-name');
+    const ndaFileStateEl = document.getElementById('inquiry-nda-file-state');
+    const ndaRemoveBtn = document.getElementById('inquiry-nda-remove-btn');
+    const ndaUploadBtn = document.getElementById('inquiry-nda-upload-btn');
+    const ndaErrorEl = document.getElementById('inquiry-nda-error');
+
     const sliderBox = document.getElementById('inquiry-slider-box');
     const sliderLabelEl = document.getElementById('inquiry-budget-label');
     const rushNoteEl = document.getElementById('inquiry-rush-note');
@@ -5903,9 +6292,23 @@
     let mcLookupState = 'idle';
     let mcResolvedSkin = null;
     let mcLookupTimer = null;
+    let ndaRequired = false;
+    let ndaType = 'embargo';
+    let ndaFile = null;
+    let ndaUploadPromise = null;
 
     const customFormatDrawer = document.getElementById('inquiry-custom-format-drawer');
     const customFormatInput = document.getElementById('inquiry-custom-format-input');
+
+    function isNdaApplicable() {
+      if (!ndaCard) return false;
+      if (isEditsInquiryMode) return true;
+      return getPackageOption(packageId, bundleCount).isMonthly;
+    }
+
+    function isNdaActive() {
+      return isNdaApplicable() && ndaRequired;
+    }
 
     function getActiveBudgetBounds() {
       if (isEditsInquiryMode) {
@@ -6319,9 +6722,78 @@
         turnaroundField.hidden = activePkg.isMonthly;
       }
 
+      syncNdaUI();
       syncBudgetScaleLabels();
       renderBudgetSliderVisual();
       requestAnimationFrame(syncInquiryIndicators);
+    }
+
+    function syncNdaUI() {
+      const applicable = isNdaApplicable();
+      const active = applicable && ndaRequired;
+      if (ndaCard) {
+        ndaCard.classList.toggle('is-active', active);
+      }
+      if (ndaToggleBtn) {
+        ndaToggleBtn.setAttribute('aria-checked', ndaRequired ? 'true' : 'false');
+        ndaToggleBtn.tabIndex = applicable ? 0 : -1;
+      }
+      if (ndaSubEl) {
+        ndaSubEl.textContent = ndaRequired
+          ? 'NDA required · Select terms and attach your NDA document below'
+          : isEditsInquiryMode
+            ? 'Optional · Upload an NDA if your edit & footage are confidential'
+            : 'Optional · Upload an NDA if this retainer is confidential';
+      }
+      if (ndaDrawer) {
+        ndaDrawer.classList.toggle('is-open', ndaRequired);
+        ndaDrawer.setAttribute('aria-hidden', active ? 'false' : 'true');
+      }
+      ndaTypeBtns.forEach((btn) => {
+        const selected = btn.getAttribute('data-nda-type') === ndaType;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
+      });
+      if (ndaTypeIndicator) {
+        ndaTypeIndicator.classList.toggle('is-second', ndaType === 'strict');
+      }
+      if (ndaTypeHintEl) {
+        ndaTypeHintEl.textContent = getNdaTypeSpec(ndaType).hint;
+      }
+      if (ndaUploadBtn) {
+        ndaUploadBtn.tabIndex = active ? 0 : -1;
+        ndaUploadBtn.textContent = ndaFile ? 'Replace NDA' : 'Upload NDA';
+      }
+      if (ndaRemoveBtn) {
+        ndaRemoveBtn.tabIndex = active && ndaFile ? 0 : -1;
+      }
+      if (ndaEmptyCopy) {
+        ndaEmptyCopy.hidden = Boolean(ndaFile);
+      }
+      if (ndaChipEl) {
+        ndaChipEl.hidden = !ndaFile;
+      }
+      if (ndaFile) {
+        if (ndaBadgeEl) ndaBadgeEl.textContent = getNdaBadgeLabel(ndaFile.name);
+        if (ndaFileNameEl) ndaFileNameEl.textContent = ndaFile.name;
+        if (ndaFileStateEl) {
+          ndaFileStateEl.className = `inquiry-attachment-size${ndaFile.uploadStatus === 'ready' ? ' is-ready' : ''}`;
+          const label =
+            ndaFile.uploadStatus === 'uploading'
+              ? 'Uploading…'
+              : ndaFile.uploadStatus === 'ready'
+                ? 'Ready'
+                : 'Attach in Discord DM';
+          ndaFileStateEl.textContent = `${ndaFile.sizeLabel} · ${label}`;
+        }
+      }
+      if (!active && ndaUploadBox) {
+        ndaUploadBox.classList.remove('has-error');
+      }
+      if (!active && ndaErrorEl) {
+        ndaErrorEl.hidden = true;
+      }
     }
 
     function openCommissionInquiry(triggerEl) {
@@ -6338,7 +6810,7 @@
       if (contactDiscordBtn) contactDiscordBtn.setAttribute('aria-expanded', 'true');
       if (stickyCtaBtn) stickyCtaBtn.setAttribute('aria-expanded', 'true');
       syncStickyCta();
-      if (window.syncChromeLoop) window.syncChromeLoop();
+      syncAllLoops();
 
       if (prefersReducedMotion) {
         inquiryOverlay.classList.add('is-visible');
@@ -6373,7 +6845,7 @@
       if (contactDiscordBtn) contactDiscordBtn.setAttribute('aria-expanded', 'false');
       if (stickyCtaBtn) stickyCtaBtn.setAttribute('aria-expanded', 'false');
       syncStickyCta();
-      if (window.syncChromeLoop) window.syncChromeLoop();
+      syncAllLoops();
 
       const finishClose = () => {
         if (!isInquiryOpen && inquiryOverlay) {
@@ -6789,7 +7261,10 @@
           endpoint,
           {
             method: 'POST',
-            headers: { 'Content-Type': file.type || 'application/octet-stream' },
+            headers: {
+              'Content-Type': file.type || 'application/octet-stream',
+              'X-File-Name': encodeURIComponent(file.name || 'attachment'),
+            },
             body: file,
           },
           22000
@@ -6825,6 +7300,18 @@
       if (!resolveApiBase() && canAttemptApiUploadFallback()) {
         return uploadViaBackendApi(file);
       }
+      return null;
+    }
+
+    async function uploadNdaToServer(file) {
+      if (canAttemptApiUploadFallback()) {
+        const backendUrl = await uploadViaBackendApi(file);
+        if (backendUrl) return backendUrl;
+      }
+
+      const tempfileUrl = await uploadDirectToTempfile(file);
+      if (tempfileUrl) return tempfileUrl;
+
       return null;
     }
 
@@ -7218,6 +7705,69 @@
       });
     }
 
+    if (ndaToggleBtn) {
+      ndaToggleBtn.addEventListener('click', () => {
+        ndaRequired = !ndaRequired;
+        clearFieldErrors();
+        setInquiryStatus('');
+        syncNdaUI();
+      });
+    }
+
+    ndaTypeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextType = btn.getAttribute('data-nda-type');
+        if (!nextType) return;
+        ndaType = nextType === 'strict' ? 'strict' : 'embargo';
+        syncNdaUI();
+      });
+    });
+
+    if (ndaUploadBtn && ndaFileInput) {
+      ndaUploadBtn.addEventListener('click', () => ndaFileInput.click());
+      ndaFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (!isSupportedNdaFile(file.name, file.type)) {
+          setInquiryStatus('Please upload a PDF, DOCX, DOC, TXT, or image NDA file.', 'error');
+          return;
+        }
+        if (file.size > MAX_UPLOAD_BYTES) {
+          setInquiryStatus('NDA document must be 8 MB or smaller.', 'error');
+          return;
+        }
+        clearFieldErrors();
+        setInquiryStatus('');
+        ndaFile = {
+          name: file.name || 'nda-agreement.pdf',
+          sizeLabel: formatBytes(file.size),
+          uploadStatus: 'uploading',
+          hostedUrl: undefined,
+        };
+        syncNdaUI();
+        const currentEntry = ndaFile;
+        ndaUploadPromise = uploadNdaToServer(file).then((hostedUrl) => {
+          ndaUploadPromise = null;
+          if (ndaFile === currentEntry) {
+            ndaFile.uploadStatus = hostedUrl ? 'ready' : 'error';
+            ndaFile.hostedUrl = hostedUrl || undefined;
+            syncNdaUI();
+          }
+          return hostedUrl;
+        });
+      });
+    }
+
+    if (ndaRemoveBtn) {
+      ndaRemoveBtn.addEventListener('click', () => {
+        ndaUploadPromise = null;
+        ndaFile = null;
+        clearFieldErrors();
+        syncNdaUI();
+      });
+    }
+
     // Field Validation & Submit / Copy
     function clearFieldErrors() {
       if (channelInput) {
@@ -7235,6 +7785,8 @@
         descriptionInput.setAttribute('aria-invalid', 'false');
       }
       if (descriptionErrorEl) descriptionErrorEl.hidden = true;
+      if (ndaUploadBox) ndaUploadBox.classList.remove('has-error');
+      if (ndaErrorEl) ndaErrorEl.hidden = true;
     }
 
     function applyValidationErrors(errors) {
@@ -7257,9 +7809,15 @@
         descriptionErrorEl.textContent = errors.description;
         descriptionErrorEl.hidden = false;
       }
+      if (errors.nda && ndaUploadBox && ndaErrorEl) {
+        ndaUploadBox.classList.add('has-error');
+        ndaErrorEl.textContent = errors.nda;
+        ndaErrorEl.hidden = false;
+      }
       if (errors.channel && channelInput) channelInput.focus();
       else if (errors.videoTitle && videoTitleInput) videoTitleInput.focus();
       else if (errors.description && descriptionInput) descriptionInput.focus();
+      else if (errors.nda && ndaUploadBtn) ndaUploadBtn.focus();
     }
 
     if (channelInput) channelInput.addEventListener('input', () => clearFieldErrors());
@@ -7296,10 +7854,22 @@
       const channel = channelInput ? channelInput.value : '';
       const videoTitle = videoTitleInput ? videoTitleInput.value : '';
       const description = descriptionInput ? descriptionInput.value : '';
-      const validation = validateInquiryForm({ channel, videoTitle, description });
+      const ndaActive = isNdaActive();
+      const validation = validateInquiryForm({
+        channel,
+        videoTitle,
+        description,
+        ndaActive,
+        hasNdaFile: Boolean(ndaFile),
+      });
       if (!validation.valid) {
         applyValidationErrors(validation.errors);
-        setInquiryStatus('Please fill in the highlighted fields before continuing.', 'error');
+        setInquiryStatus(
+          validation.errors.nda && !validation.errors.channel && !validation.errors.videoTitle && !validation.errors.description
+            ? validation.errors.nda
+            : 'Please fill in the highlighted fields before continuing.',
+          'error'
+        );
         return null;
       }
       clearFieldErrors();
@@ -7350,6 +7920,10 @@
         attachmentUrls,
         minecraftUsername: activeMcUsername,
         minecraftSkinUrl: activeMcSkinUrl,
+        ndaActive,
+        ndaType,
+        ndaFileName: ndaFile ? ndaFile.name : '',
+        ndaFileUrl: ndaFile && ndaFile.hostedUrl ? ndaFile.hostedUrl : '',
       });
     }
 
@@ -7357,18 +7931,31 @@
       const channel = channelInput ? channelInput.value : '';
       const videoTitle = videoTitleInput ? videoTitleInput.value : '';
       const description = descriptionInput ? descriptionInput.value : '';
-      const validation = validateInquiryForm({ channel, videoTitle, description });
+      const ndaActive = isNdaActive();
+      const validation = validateInquiryForm({
+        channel,
+        videoTitle,
+        description,
+        ndaActive,
+        hasNdaFile: Boolean(ndaFile),
+      });
       if (!validation.valid) {
         applyValidationErrors(validation.errors);
-        setInquiryStatus('Please fill in the highlighted fields before continuing.', 'error');
+        setInquiryStatus(
+          validation.errors.nda && !validation.errors.channel && !validation.errors.videoTitle && !validation.errors.description
+            ? validation.errors.nda
+            : 'Please fill in the highlighted fields before continuing.',
+          'error'
+        );
         return;
       }
 
       const pendingUploads = attachments.map((a) => uploadPromises.get(a.id)).filter(Boolean);
       const pendingSkin = mcMode === 'upload' ? mcSkinUploadPromise : null;
-      if (pendingUploads.length > 0 || pendingSkin) {
-        setInquiryStatus('Finishing image upload…', 'info');
-        await Promise.all([...pendingUploads, pendingSkin].filter(Boolean));
+      const pendingNda = ndaActive ? ndaUploadPromise : null;
+      if (pendingUploads.length > 0 || pendingSkin || pendingNda) {
+        setInquiryStatus('Finishing file upload…', 'info');
+        await Promise.all([...pendingUploads, pendingSkin, pendingNda].filter(Boolean));
       }
 
       const brief = buildValidatedBrief();
