@@ -189,7 +189,6 @@ button {
   width: auto;
   display: block;
   object-fit: contain;
-  filter: invert(1);
   opacity: 0.94;
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -420,7 +419,6 @@ button {
   height: auto;
   display: block;
   object-fit: contain;
-  filter: invert(1);
   opacity: 0.94;
   user-select: none;
 }
@@ -1572,7 +1570,7 @@ body.is-inquiry-open {
 
 .inquiry-overlay {
   position: fixed;
-  top: var(--nav-height);
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
@@ -1587,6 +1585,36 @@ body.is-inquiry-open {
   transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+body.is-inquiry-open .site-header::before {
+  height: calc(var(--nav-height) + 72px);
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 247, 245, 0.99) 0%,
+    rgba(247, 247, 245, 0.94) 32%,
+    rgba(247, 247, 245, 0.68) 58%,
+    rgba(247, 247, 245, 0.24) 80%,
+    rgba(247, 247, 245, 0) 100%
+  );
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, 0.72) 66%,
+    rgba(0, 0, 0, 0.24) 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, 0.72) 66%,
+    rgba(0, 0, 0, 0.24) 86%,
+    transparent 100%
+  );
+}
+
 .inquiry-overlay.is-visible {
   opacity: 1;
   pointer-events: auto;
@@ -1595,7 +1623,7 @@ body.is-inquiry-open {
 .inquiry-shell {
   min-height: 100%;
   width: 100%;
-  padding: clamp(14px, 2vw, 26px) var(--gutter) clamp(20px, 3vh, 34px);
+  padding: calc(var(--nav-height) + clamp(14px, 2vw, 26px)) var(--gutter) clamp(20px, 3vh, 34px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2049,7 +2077,9 @@ body.is-inquiry-open {
 }
 
 .inquiry-slider-box {
-  padding: 12px 15px;
+  position: relative;
+  overflow: hidden;
+  padding: 12px 18px;
   border-radius: 16px;
   border: none;
   background: rgba(255, 255, 255, 0.76);
@@ -2057,7 +2087,43 @@ body.is-inquiry-open {
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
     0 3px 12px rgba(17, 17, 17, 0.045),
     0 1px 3px rgba(17, 17, 17, 0.025);
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  transition:
+    box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-slider-box::before {
+  content: '';
+  position: absolute;
+  inset: -35% -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 95% at 18% 52%, rgba(120, 168, 224, 0.36) 0%, rgba(120, 168, 224, 0) 72%),
+    radial-gradient(44% 95% at 52% 48%, rgba(164, 146, 218, 0.32) 0%, rgba(164, 146, 218, 0) 74%),
+    radial-gradient(42% 95% at 84% 52%, rgba(226, 158, 166, 0.32) 0%, rgba(226, 158, 166, 0) 72%);
+  filter: blur(22px);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-slider-box.is-hinting {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 8px 24px rgba(132, 134, 188, 0.16),
+    0 2px 6px rgba(17, 17, 17, 0.035);
+}
+
+.inquiry-slider-box.is-hinting::before {
+  opacity: 0.86;
+  animation: inquiryBudgetAmbient 4.2s ease-in-out infinite alternate;
+}
+
+.inquiry-slider-box > * {
+  position: relative;
+  z-index: 1;
 }
 
 .inquiry-slider-box.is-dragging {
@@ -2066,6 +2132,19 @@ body.is-inquiry-open {
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
     0 10px 26px rgba(17, 17, 17, 0.085),
     0 2px 6px rgba(17, 17, 17, 0.04);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+@keyframes inquiryBudgetAmbient {
+  0% {
+    transform: translate3d(-5%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(6%, -2%, 0) scale(1.01);
+  }
 }
 
 .inquiry-slider-head {
@@ -2103,6 +2182,7 @@ body.is-inquiry-open {
 
 .inquiry-range-track {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 7px;
   border-radius: 9999px;
@@ -2112,25 +2192,68 @@ body.is-inquiry-open {
   transition: height 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.inquiry-range-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(116, 158, 210, 0.24) 0%,
+    rgba(154, 138, 206, 0.24) 50%,
+    rgba(212, 146, 156, 0.24) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-slider-box.is-hinting .inquiry-range-track::before {
+  opacity: 1;
+}
+
 .inquiry-fluid-slider:hover .inquiry-range-track,
 .inquiry-slider-box.is-dragging .inquiry-range-track {
   height: 8px;
 }
 
 .inquiry-range-fill {
+  position: relative;
+  z-index: 1;
   height: 100%;
   border-radius: 9999px;
   background: var(--ink);
+  overflow: hidden;
   will-change: width;
+  transition: box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-range-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6890bd 0%, #897eb8 55%, #b97f8d 100%);
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-slider-box.is-hinting .inquiry-range-fill {
+  box-shadow: 0 0 12px rgba(137, 126, 184, 0.34);
+}
+
+.inquiry-slider-box.is-hinting .inquiry-range-fill::after {
+  opacity: 1;
 }
 
 .inquiry-range-thumb {
   position: absolute;
   top: 50%;
-  width: 22px;
-  height: 22px;
+  z-index: 3;
+  width: 32px;
+  height: 18px;
   border-radius: 9999px;
   background: #ffffff;
+  border: 0.5px solid rgba(17, 17, 17, 0.08);
   transform: translate(-50%, -50%) scale(1);
   box-shadow:
     0 2px 10px rgba(17, 17, 17, 0.24),
@@ -2139,7 +2262,61 @@ body.is-inquiry-open {
   will-change: left, transform;
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease;
+    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-range-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffffff;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.inquiry-range-thumb::after {
+  content: '';
+  position: absolute;
+  inset: -6px -8px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(136, 156, 214, 0.44) 0%,
+    rgba(174, 142, 208, 0.26) 55%,
+    rgba(218, 154, 166, 0) 78%
+  );
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inquiry-slider-box.is-hinting .inquiry-range-thumb {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow:
+    0 0 0 4px rgba(142, 138, 196, 0.18),
+    0 0 18px rgba(142, 138, 196, 0.38),
+    0 4px 14px rgba(17, 17, 17, 0.22),
+    0 1px 3px rgba(17, 17, 17, 0.12);
+}
+
+.inquiry-slider-box.is-hinting .inquiry-range-thumb::after {
+  opacity: 0.95;
+  animation: inquiryThumbHintPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes inquiryThumbHintPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
 }
 
 .inquiry-fluid-slider:hover .inquiry-range-thumb {
@@ -2154,12 +2331,22 @@ body.is-inquiry-open {
   box-shadow:
     0 8px 22px rgba(17, 17, 17, 0.32),
     0 2px 7px rgba(17, 17, 17, 0.16);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
 }
 
 .inquiry-fluid-slider:focus-visible .inquiry-range-thumb {
   box-shadow:
     0 6px 18px rgba(17, 17, 17, 0.26),
     0 0 0 3px rgba(17, 17, 17, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inquiry-slider-box::before,
+  .inquiry-range-thumb::after {
+    animation: none !important;
+  }
 }
 
 .inquiry-slider-scale {
@@ -3070,12 +3257,12 @@ body.is-inquiry-open {
   }
 
   .inquiry-overlay {
-    top: var(--nav-height);
+    top: 0;
   }
 
   .inquiry-shell {
     align-items: flex-start;
-    padding: 14px var(--gutter) 28px;
+    padding: calc(var(--nav-height) + 14px) var(--gutter) 28px;
   }
 
   .inquiry-window {

@@ -5890,6 +5890,9 @@
     let displayBudget = budget;
     let sliderAnimId = null;
     let isSliderDragging = false;
+    let budgetHintDelayTimer = null;
+    let budgetHintFadeTimer = null;
+    let budgetHintAnimId = null;
     let paymentMethod = 'Wise';
     let paymentTerms = 'Full Upfront';
     let turnaround = isEditsInquiryMode
@@ -6131,7 +6134,99 @@
 
     let sliderLastMs = 0;
 
+    function stopBudgetHintDemo(options = {}) {
+      const { restore = false } = options;
+      if (budgetHintDelayTimer !== null) {
+        clearTimeout(budgetHintDelayTimer);
+        budgetHintDelayTimer = null;
+      }
+      if (budgetHintFadeTimer !== null) {
+        clearTimeout(budgetHintFadeTimer);
+        budgetHintFadeTimer = null;
+      }
+      if (budgetHintAnimId !== null) {
+        cancelAnimationFrame(budgetHintAnimId);
+        budgetHintAnimId = null;
+      }
+      if (sliderBox) sliderBox.classList.remove('is-hinting');
+      if (restore) {
+        currentPct = getActiveProgressPercent(budget);
+        targetPct = currentPct;
+        displayBudget = budget;
+        renderBudgetSliderVisual();
+      }
+    }
+
+    function startBudgetHintDemo() {
+      stopBudgetHintDemo({ restore: false });
+      if (prefersReducedMotion || !sliderBox || !sliderEl) return;
+
+      budgetHintDelayTimer = setTimeout(() => {
+        budgetHintDelayTimer = null;
+        if (!isInquiryOpen || isSliderDragging) return;
+
+        if (sliderAnimId !== null) {
+          cancelAnimationFrame(sliderAnimId);
+          sliderAnimId = null;
+        }
+
+        const basePct = getActiveProgressPercent(budget);
+        const rightPct = Math.min(92, Math.max(basePct + 24, 34));
+        const leftPct = Math.max(1.5, basePct - Math.min(6, basePct * 0.55));
+        const slideDurationMs = 2400;
+        const fadeOutDelayMs = 2850;
+        const easeInOutCubic = (t) =>
+          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        sliderBox.classList.add('is-hinting');
+        const startMs = performance.now();
+
+        const tickDemo = (now) => {
+          if (!isInquiryOpen || isSliderDragging) {
+            budgetHintAnimId = null;
+            return;
+          }
+          const elapsed = now - startMs;
+          const progress = Math.min(1, Math.max(0, elapsed / slideDurationMs));
+
+          let nextPct = basePct;
+          if (progress < 0.42) {
+            const p = easeInOutCubic(progress / 0.42);
+            nextPct = basePct + (rightPct - basePct) * p;
+          } else if (progress < 0.78) {
+            const p = easeInOutCubic((progress - 0.42) / 0.36);
+            nextPct = rightPct + (leftPct - rightPct) * p;
+          } else {
+            const p = easeInOutCubic((progress - 0.78) / 0.22);
+            nextPct = leftPct + (basePct - leftPct) * p;
+          }
+
+          currentPct = nextPct;
+          targetPct = nextPct;
+          displayBudget = budgetFromActiveRatio(nextPct / 100);
+          renderBudgetSliderVisual();
+
+          if (progress < 1) {
+            budgetHintAnimId = requestAnimationFrame(tickDemo);
+          } else {
+            budgetHintAnimId = null;
+            currentPct = basePct;
+            targetPct = basePct;
+            displayBudget = budget;
+            renderBudgetSliderVisual();
+          }
+        };
+
+        budgetHintAnimId = requestAnimationFrame(tickDemo);
+        budgetHintFadeTimer = setTimeout(() => {
+          budgetHintFadeTimer = null;
+          if (sliderBox) sliderBox.classList.remove('is-hinting');
+        }, fadeOutDelayMs);
+      }, 380);
+    }
+
     function springSliderTo(nextPct) {
+      stopBudgetHintDemo({ restore: false });
       targetPct = Math.min(100, Math.max(0, Number.isFinite(nextPct) ? nextPct : 0));
       if (prefersReducedMotion) {
         if (sliderAnimId !== null) {
@@ -6255,11 +6350,13 @@
             syncInquiryIndicators();
           });
         });
+        startBudgetHintDemo();
       }
     }
 
     function closeCommissionInquiry() {
       if (!inquiryOverlay || !isInquiryOpen) return;
+      stopBudgetHintDemo({ restore: true });
       isInquiryOpen = false;
       isTurnaroundOpen = false;
       if (turnaroundWrap) turnaroundWrap.classList.remove('is-open');
@@ -6535,6 +6632,7 @@
       sliderEl.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         e.preventDefault();
+        stopBudgetHintDemo({ restore: false });
         sliderEl.focus({ preventScroll: true });
         sliderEl.setPointerCapture(e.pointerId);
         isSliderDragging = true;
