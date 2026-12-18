@@ -1,14 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://jzfe.github.io/jze/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/frutiger-aero.webp</image:loc>
+      <image:title>Frutiger Aero Minecraft Thumbnail by Jze</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/2027.webp</image:loc>
+      <image:title>2027 Minecraft Thumbnail by Jze</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/jumper-adventure.webp</image:loc>
+      <image:title>Jumper Adventure Minecraft Thumbnail by Jze</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/dune-worm-boss.webp</image:loc>
+      <image:title>Dune Worm Boss Minecraft Thumbnail by Jze</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/thalassophobia.webp</image:loc>
+      <image:title>Thalassophobia Minecraft Thumbnail by Jze</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/searched.webp</image:loc>
+      <image:title>Searched Minecraft Thumbnail by Jze</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/thumbnails/la-peace.webp</image:loc>
+      <image:title>La Peace Minecraft Thumbnail by Jze</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://jzfe.github.io/jze/shop.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/assets/shop/ultimate-jz.webp</image:loc>
+      <image:title>Ultimate Jz Complete Minecraft Graphics Package</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/assets/shop/bmc.webp</image:loc>
+      <image:title>Bmc Minecraft Thumbnail PSD Template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/assets/shop/baller.webp</image:loc>
+      <image:title>Baller Minecraft Thumbnail PSD Template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/assets/shop/nomoon.webp</image:loc>
+      <image:title>NoMoon Minecraft Thumbnail PSD Template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jzfe.github.io/jze/assets/shop/shapeshift.webp</image:loc>
+      <image:title>Shapeshift Minecraft Thumbnail PSD Template</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://jzfe.github.io/jze/edits.html</loc>

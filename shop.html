@@ -23,6 +23,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jzfe.github.io/jze/shop.html" />
     <meta property="og:image" content="https://jzfe.github.io/jze/assets/shop/ultimate-jz.webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Ultimate Jz complete Minecraft graphics package preview" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Shop — Ultimate Jz GFX Pack &amp; PSD Templates | Jze" />
     <meta
@@ -30,6 +33,7 @@
       content="Ultimate Jz complete Minecraft graphics package, verified Gumroad reviews, and 20 layered Photoshop (.PSD) thumbnail templates by Jze."
     />
     <meta name="twitter:image" content="https://jzfe.github.io/jze/assets/shop/ultimate-jz.webp" />
+    <meta name="twitter:image:alt" content="Ultimate Jz complete Minecraft graphics package preview" />
     <meta name="theme-color" content="#f7f7f5" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -43,26 +47,86 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "Ultimate Jz",
-        "image": "https://jzfe.github.io/jze/assets/shop/ultimate-jz.webp",
-        "description": "Complete graphics package for Minecraft creators who want clean, cinematic thumbnails that stand out while staying on-brand.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Jze"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://jze.gumroad.com/l/dmpcz",
-          "priceCurrency": "USD",
-          "price": "39.99",
-          "availability": "https://schema.org/InStock"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "14"
-        }
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Jze",
+                "item": "https://jzfe.github.io/jze/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://jzfe.github.io/jze/shop.html"
+              }
+            ]
+          },
+          {
+            "@type": "Product",
+            "name": "Ultimate Jz",
+            "image": [
+              "https://jzfe.github.io/jze/assets/shop/ultimate-jz.webp"
+            ],
+            "description": "Complete graphics package for Minecraft creators who want clean, cinematic thumbnails that stand out while staying on-brand.",
+            "sku": "ultimate-jz",
+            "brand": {
+              "@type": "Brand",
+              "name": "Jze"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jze.gumroad.com/l/dmpcz",
+              "priceCurrency": "USD",
+              "price": "39.99",
+              "priceValidUntil": "2027-12-31",
+              "itemCondition": "https://schema.org/NewCondition",
+              "availability": "https://schema.org/InStock"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "14",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "review": [
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "timesquare" },
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "Whether you're new to thumbnails or already making them, this pack helps a ton! definitely one of the best packs I've picked up. Big W"
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Ninjanmy -" },
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "Awesome stuffs!"
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "uiidb" },
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "10/10 play"
+              }
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Ultimate Jz — Graphics Effects Pack Showcase",
+            "description": "Official preview trailer for the Ultimate Jz Minecraft graphics and thumbnail pack.",
+            "thumbnailUrl": [
+              "https://jzfe.github.io/jze/assets/shop/ultimate-jz.webp",
+              "https://i.ytimg.com/vi/0fcNuWkITuk/hqdefault.jpg"
+            ],
+            "uploadDate": "2025-01-01T00:00:00Z",
+            "embedUrl": "https://www.youtube-nocookie.com/embed/0fcNuWkITuk",
+            "contentUrl": "https://youtu.be/0fcNuWkITuk"
+          }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -24,6 +24,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jzfe.github.io/jze/" />
     <meta property="og:image" content="https://jzfe.github.io/jze/thumbnails/frutiger-aero.webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Jze Minecraft thumbnail portfolio showcase" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jze — Minecraft Thumbnail Designer &amp; Video Editor" />
     <meta
@@ -31,6 +34,7 @@
       content="Portfolio of Jze — Minecraft thumbnail artist and video editor for top creators. View selected work, client reach, and commission packages."
     />
     <meta name="twitter:image" content="https://jzfe.github.io/jze/thumbnails/frutiger-aero.webp" />
+    <meta name="twitter:image:alt" content="Jze Minecraft thumbnail portfolio showcase" />
     <meta name="theme-color" content="#f7f7f5" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -47,16 +51,32 @@
         "@graph": [
           {
             "@type": "WebSite",
+            "@id": "https://jzfe.github.io/jze/#website",
             "name": "Jze",
             "alternateName": ["Jz", "Jze Portfolio"],
             "url": "https://jzfe.github.io/jze/"
           },
           {
+            "@type": "ProfilePage",
+            "@id": "https://jzfe.github.io/jze/#profilepage",
+            "url": "https://jzfe.github.io/jze/",
+            "name": "Jze — Minecraft Thumbnail Designer & Video Editor",
+            "isPartOf": { "@id": "https://jzfe.github.io/jze/#website" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://jzfe.github.io/jze/thumbnails/frutiger-aero.webp",
+              "width": 1280,
+              "height": 720
+            },
+            "mainEntity": { "@id": "https://jzfe.github.io/jze/#person" }
+          },
+          {
             "@type": "Person",
+            "@id": "https://jzfe.github.io/jze/#person",
             "name": "Jze",
             "alternateName": ["Jz", "0jzl", "luhjze"],
             "url": "https://jzfe.github.io/jze/",
-            "mainEntityOfPage": "https://jzfe.github.io/jze/",
+            "mainEntityOfPage": { "@id": "https://jzfe.github.io/jze/#profilepage" },
             "image": "https://jzfe.github.io/jze/thumbnails/frutiger-aero.webp",
             "jobTitle": "Minecraft Thumbnail Designer & Video Editor",
             "description": "Minecraft thumbnail artist and video editor creating high-CTR 3D rendered thumbnails, video edits, and graphics packages for top creators.",
@@ -92,6 +112,49 @@
                 "@type": "Offer",
                 "name": "Ultimate Jz GFX Pack & PSD Templates",
                 "url": "https://jzfe.github.io/jze/shop.html"
+              }
+            ]
+          },
+          {
+            "@type": "ImageGallery",
+            "name": "Jze Selected Minecraft Thumbnails",
+            "url": "https://jzfe.github.io/jze/#work",
+            "creator": { "@id": "https://jzfe.github.io/jze/#person" },
+            "associatedMedia": [
+              {
+                "@type": "ImageObject",
+                "name": "Frutiger Aero Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/frutiger-aero.webp"
+              },
+              {
+                "@type": "ImageObject",
+                "name": "2027 Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/2027.webp"
+              },
+              {
+                "@type": "ImageObject",
+                "name": "Jumper Adventure Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/jumper-adventure.webp"
+              },
+              {
+                "@type": "ImageObject",
+                "name": "Dune Worm Boss Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/dune-worm-boss.webp"
+              },
+              {
+                "@type": "ImageObject",
+                "name": "Thalassophobia Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/thalassophobia.webp"
+              },
+              {
+                "@type": "ImageObject",
+                "name": "Searched Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/searched.webp"
+              },
+              {
+                "@type": "ImageObject",
+                "name": "La Peace Minecraft Thumbnail",
+                "contentUrl": "https://jzfe.github.io/jze/thumbnails/la-peace.webp"
               }
             ]
           }
