@@ -23,6 +23,8 @@ const ALLOWED_ROOT_FILES = new Set([
   'new_bg.jpg',
   'favicon.svg',
   'client-subs.json',
+  'robots.txt',
+  'sitemap.xml',
 ]);
 
 const SUBS_CACHE_TTL_MS = 15 * 60 * 1000;
