@@ -72,8 +72,18 @@
             "description": "Minecraft video editing showcase across YouTube long-form, Shorts, montages, motion graphics, and advertising.",
             "creator": {
               "@type": "Person",
+              "@id": "https://jzfe.github.io/jze/#person",
               "name": "Jze",
-              "url": "https://jzfe.github.io/jze/"
+              "url": "https://jzfe.github.io/jze/",
+              "sameAs": [
+                "https://be.net/jzfe",
+                "https://www.youtube.com/@jzfeu",
+                "https://www.instagram.com/jzfeu",
+                "https://link.me/jze",
+                "https://jze.gumroad.com",
+                "https://namemc.com/profile/0jzl",
+                "https://www.pinterest.com/luhjze/"
+              ]
             },
             "mainEntity": {
               "@type": "ItemList",
@@ -174,6 +184,19 @@
     <script>
       (function () {
         try {
+          var saved = null;
+          try {
+            saved = localStorage.getItem('jze:theme');
+          } catch (err) {}
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', theme === 'dark' ? '#0a0b0e' : '#f7f7f5');
+          }
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           document.documentElement.classList.add('is-page-entering');
         } catch (e) {}
@@ -449,7 +472,7 @@
             <a
               href="https://be.net/jzfe"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="footer-link footer-icon-link footer-icon-link--fill"
               aria-label="Behance"
               title="Behance"
@@ -471,7 +494,7 @@
             <a
               href="https://discord.com/users/1071929676223762452"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="footer-link footer-icon-link footer-icon-link--fill"
               aria-label="Discord"
               title="Discord"
@@ -493,7 +516,7 @@
             <a
               href="https://www.youtube.com/@jzfeu"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="footer-link footer-icon-link footer-icon-link--fill"
               aria-label="YouTube"
               title="YouTube"
@@ -515,7 +538,7 @@
             <a
               href="https://www.instagram.com/jzfeu"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="footer-link footer-icon-link footer-icon-link--stroke"
               aria-label="Instagram"
               title="Instagram"
@@ -537,7 +560,7 @@
             <a
               href="https://link.me/jze"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="footer-link footer-icon-link footer-icon-link--stroke"
               aria-label="Link.me"
               title="Link.me"
@@ -558,7 +581,49 @@
             </a>
           </nav>
 
-          <span class="footer-copy">&copy; <span id="footer-year">2026</span> Jze</span>
+          <div class="footer-bottom-row">
+            <span class="footer-copy">&copy; <span id="footer-year">2026</span> Jze</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="theme-toggle-btn"
+              aria-pressed="false"
+              aria-label="Switch to dark mode"
+              title="Toggle theme"
+            >
+              <svg
+                class="theme-toggle-icon theme-toggle-icon--moon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg
+                class="theme-toggle-icon theme-toggle-icon--sun"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <span class="theme-toggle-label">Dark</span>
+            </button>
+          </div>
         </div>
       </footer>
     </div>

@@ -1640,6 +1640,22 @@
     return list.sort((a, b) => a.index - b.index);
   }
 
+  const THEME_STORAGE_KEY = 'jze:theme';
+
+  function normalizeThemePreference(value) {
+    return value === 'dark' || value === 'light' ? value : null;
+  }
+
+  function resolveInitialTheme(savedTheme, prefersDark) {
+    const normalized = normalizeThemePreference(savedTheme);
+    if (normalized) return normalized;
+    return prefersDark ? 'dark' : 'light';
+  }
+
+  function getNextTheme(currentTheme) {
+    return normalizeThemePreference(currentTheme) === 'dark' ? 'light' : 'dark';
+  }
+
   if (typeof module === 'object' && module.exports) {
     module.exports = {
       SHOWCASE_AUTOPLAY_INTERVAL_MS,
@@ -1715,6 +1731,10 @@
       normalizeShopReviews,
       filterShopTemplates,
       sortShopTemplates,
+      THEME_STORAGE_KEY,
+      normalizeThemePreference,
+      resolveInitialTheme,
+      getNextTheme,
     };
   }
 
@@ -2382,6 +2402,7 @@
         }
 
         const drawFrame = (tSec) => {
+          const isDark = document.documentElement.dataset.theme === 'dark';
           const pOffX = pointerX * 0.14;
           const pOffY = pointerY * 0.1 + scrollDrift;
           const t34 = tSec * 0.34;
@@ -2416,15 +2437,22 @@
               else if (lum < 0) lum = 0;
 
               const idx = rowOffset + x * 4;
-              pixels[idx] = (186 + 64 * lum + 0.5) | 0;
-              pixels[idx + 1] = (192 + 59 * lum + 0.5) | 0;
-              pixels[idx + 2] = (202 + 51 * lum + 0.5) | 0;
+              if (isDark) {
+                pixels[idx] = (8 + 28 * lum + 0.5) | 0;
+                pixels[idx + 1] = (9 + 30 * lum + 0.5) | 0;
+                pixels[idx + 2] = (13 + 36 * lum + 0.5) | 0;
+              } else {
+                pixels[idx] = (186 + 64 * lum + 0.5) | 0;
+                pixels[idx + 1] = (192 + 59 * lum + 0.5) | 0;
+                pixels[idx + 2] = (202 + 51 * lum + 0.5) | 0;
+              }
               pixels[idx + 3] = 255;
             }
           }
           ctx.putImageData(imgData, 0, 0);
         };
 
+        window.__jzeRedrawChrome = () => drawFrame(simTime);
         drawFrame(simTime);
 
         const canRunChrome = () => !prefersReducedMotion && isPageVisible && !isInquiryOpen && !isLightboxOpen;
@@ -8027,8 +8055,69 @@
     syncInquiryPackageUI();
 
     /* ----------------------------------------------------------------------
-       08. Footer Year & Client-Side Inspection / Asset-Drag Protection
+       08. Theme Switcher, Footer Year & Client-Side Protection
        ---------------------------------------------------------------------- */
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeToggleLabel = themeToggleBtn ? themeToggleBtn.querySelector('.theme-toggle-label') : null;
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    const readSavedTheme = () => {
+      try {
+        return normalizeThemePreference(localStorage.getItem(THEME_STORAGE_KEY));
+      } catch {
+        return null;
+      }
+    };
+
+    const applyTheme = (requestedTheme, { persist = false } = {}) => {
+      const nextTheme = normalizeThemePreference(requestedTheme) || 'light';
+      const isDark = nextTheme === 'dark';
+
+      document.documentElement.dataset.theme = nextTheme;
+      document.documentElement.style.colorScheme = nextTheme;
+
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', isDark ? '#0a0b0e' : '#f7f7f5');
+      }
+
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        if (themeToggleLabel) {
+          themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+        }
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      if (typeof window.__jzeRedrawChrome === 'function') {
+        window.__jzeRedrawChrome();
+      }
+    };
+
+    applyTheme(resolveInitialTheme(readSavedTheme(), Boolean(themeMedia && themeMedia.matches)));
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const current = normalizeThemePreference(document.documentElement.dataset.theme) || 'light';
+        applyTheme(getNextTheme(current), { persist: true });
+      });
+    }
+
+    if (themeMedia && typeof themeMedia.addEventListener === 'function') {
+      themeMedia.addEventListener('change', (evt) => {
+        if (readSavedTheme()) return;
+        applyTheme(evt.matches ? 'dark' : 'light');
+      });
+    }
+
     const footerYear = document.getElementById('footer-year');
     if (footerYear) {
       footerYear.textContent = new Date().getFullYear().toString();
