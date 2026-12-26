@@ -19,9 +19,9 @@
     { src: 'thumbnails/2027.webp', alt: '2027 thumbnail artwork', title: '2027' },
     { src: 'thumbnails/jumper-adventure.webp', alt: 'Jumper Adventure thumbnail artwork', title: 'Jumper Adventure' },
     { src: 'thumbnails/dune-worm-boss.webp', alt: 'Dune Worm Boss thumbnail artwork', title: 'Dune Worm Boss' },
-    { src: 'thumbnails/thalassophobia.webp', alt: 'Thalassophobia thumbnail artwork', title: 'Thalassophobia' },
-    { src: 'thumbnails/searched.webp', alt: 'Searched thumbnail artwork', title: 'Searched' },
-    { src: 'thumbnails/la-peace.webp', alt: 'La Peace thumbnail artwork', title: 'La Peace' },
+    { src: 'thumbnails/defeated.webp?v=2', alt: 'Defeated thumbnail artwork', title: 'Defeated' },
+    { src: 'thumbnails/spiders.webp', alt: 'Spiders thumbnail artwork', title: 'Spiders' },
+    { src: 'thumbnails/war.webp', alt: 'War thumbnail artwork', title: 'War' },
   ];
 
   const FALLBACK_EDIT_VIDEOS = [
@@ -1160,18 +1160,18 @@
     fileSpec: '1 file · ZIP · 7.82 GB',
     fileSize: '7.82 GB',
     rating: 4.9,
-    ratingCount: 14,
+    ratingCount: 15,
     description:
       'Ultimate Jz, is a complete graphics package for Minecraft creators who want clean – cinematic thumbnails that stand out while staying on–brand.',
   };
 
   const FALLBACK_SHOP_REVIEW_STATS = {
     averageRating: 4.9,
-    totalReviews: 15,
-    totalProductsRated: 2,
+    totalReviews: 28,
+    totalProductsRated: 4,
     breakdown: [
-      { stars: 5, percent: 93 },
-      { stars: 4, percent: 7 },
+      { stars: 5, percent: 96 },
+      { stars: 4, percent: 4 },
       { stars: 3, percent: 0 },
       { stars: 2, percent: 0 },
       { stars: 1, percent: 0 },
@@ -1609,7 +1609,9 @@
         author: String(r.author || 'Verified Buyer').trim() || 'Verified Buyer',
         stars: Math.max(1, Math.min(5, Math.round(Number(r.stars) || 5))),
         product: String(r.product || 'Ultimate Jz').trim(),
+        platform: String(r.platform || 'Gumroad').trim() || 'Gumroad',
         quote: String(r.quote || '').trim(),
+        createdAt: typeof r.createdAt === 'string' ? r.createdAt : '',
       }));
   }
 
@@ -1654,6 +1656,54 @@
 
   function getNextTheme(currentTheme) {
     return normalizeThemePreference(currentTheme) === 'dark' ? 'light' : 'dark';
+  }
+
+  function createDeferredResizeObserver(callback, options = {}) {
+    const ObserverCtor =
+      typeof options.ResizeObserverCtor === 'function'
+        ? options.ResizeObserverCtor
+        : typeof ResizeObserver === 'function'
+          ? ResizeObserver
+          : null;
+    if (!ObserverCtor || typeof callback !== 'function') return null;
+
+    const scheduleFrame =
+      typeof options.scheduleFrame === 'function'
+        ? options.scheduleFrame
+        : typeof requestAnimationFrame === 'function'
+          ? (fn) => requestAnimationFrame(fn)
+          : (fn) => setTimeout(fn, 0);
+    const cancelFrame =
+      typeof options.cancelFrame === 'function'
+        ? options.cancelFrame
+        : typeof cancelAnimationFrame === 'function'
+          ? (id) => cancelAnimationFrame(id)
+          : (id) => clearTimeout(id);
+
+    let frameHandle = null;
+    let latestEntries = [];
+    const observer = new ObserverCtor((entries) => {
+      latestEntries = Array.isArray(entries) ? entries : [];
+      if (frameHandle !== null) return;
+      frameHandle = scheduleFrame(() => {
+        frameHandle = null;
+        callback(latestEntries, observer);
+      });
+    });
+
+    const originalDisconnect =
+      typeof observer.disconnect === 'function' ? observer.disconnect.bind(observer) : null;
+    if (originalDisconnect) {
+      observer.disconnect = () => {
+        if (frameHandle !== null) {
+          cancelFrame(frameHandle);
+          frameHandle = null;
+        }
+        originalDisconnect();
+      };
+    }
+
+    return observer;
   }
 
   if (typeof module === 'object' && module.exports) {
@@ -1735,6 +1785,7 @@
       normalizeThemePreference,
       resolveInitialTheme,
       getNextTheme,
+      createDeferredResizeObserver,
     };
   }
 
@@ -3598,8 +3649,14 @@
       let dragInertia = 0;
       let lastTimestamp = 0;
 
-      const measureWorkGeometry = () => {
-        stageWidth = workStage.clientWidth || window.innerWidth || 1280;
+      let lastMeasuredStageWidth = -1;
+      const measureWorkGeometry = (force = false) => {
+        const nextStageWidth = workStage.clientWidth || window.innerWidth || 1280;
+        if (!force && nextStageWidth === lastMeasuredStageWidth) {
+          return false;
+        }
+        lastMeasuredStageWidth = nextStageWidth;
+        stageWidth = nextStageWidth;
         const isMobile = stageWidth <= 640;
         cornerRadiusPx = isMobile ? 16 : 18;
 
@@ -3627,6 +3684,7 @@
         workStage.style.setProperty('--work-card-full-w', `${maxSlotWidth}px`);
         workStage.style.setProperty('--work-card-h', `${baseCardHeight}px`);
         workStage.style.setProperty('--work-stage-h', `${stageHeightPx}px`);
+        return true;
       };
 
       const layoutWorkCards = () => {
@@ -3879,11 +3937,13 @@
         { passive: true }
       );
 
-      if (typeof ResizeObserver === 'function') {
-        new ResizeObserver(() => {
-          measureWorkGeometry();
+      const workResizeObserver = createDeferredResizeObserver(() => {
+        if (measureWorkGeometry()) {
           layoutWorkCards();
-        }).observe(workStage);
+        }
+      });
+      if (workResizeObserver) {
+        workResizeObserver.observe(workStage);
       }
 
       if (typeof IntersectionObserver === 'function') {
@@ -4169,11 +4229,12 @@
         { passive: true }
       );
 
-      if (typeof ResizeObserver === 'function') {
-        new ResizeObserver(() => {
-          measureLoopWidth();
-          applyTrackTransform();
-        }).observe(clientsTrack);
+      const clientsResizeObserver = createDeferredResizeObserver(() => {
+        measureLoopWidth();
+        applyTrackTransform();
+      });
+      if (clientsResizeObserver) {
+        clientsResizeObserver.observe(clientsTrack);
       }
     }
 
@@ -5255,10 +5316,13 @@
         { passive: true }
       );
 
-      if (typeof ResizeObserver === 'function' && editsCategoryBar) {
-        new ResizeObserver(() => {
-          syncFilterIndicator();
-        }).observe(editsCategoryBar);
+      const editsFilterObserver = editsCategoryBar
+        ? createDeferredResizeObserver(() => {
+            syncFilterIndicator();
+          })
+        : null;
+      if (editsFilterObserver) {
+        editsFilterObserver.observe(editsCategoryBar);
       }
 
       renderEditsGallery('all');
@@ -5305,11 +5369,27 @@
         siteCfg.shopTemplates,
         FALLBACK_SHOP_TEMPLATES
       );
-      const reviewStatsData =
+      let reviewStatsData =
         siteCfg.shopReviewStats && typeof siteCfg.shopReviewStats === 'object'
-          ? siteCfg.shopReviewStats
-          : FALLBACK_SHOP_REVIEW_STATS;
-      const allShopReviews = normalizeShopReviews(siteCfg.shopReviews, FALLBACK_SHOP_REVIEWS);
+          ? {
+              ...siteCfg.shopReviewStats,
+              breakdown: Array.isArray(siteCfg.shopReviewStats.breakdown)
+                ? siteCfg.shopReviewStats.breakdown.slice()
+                : FALLBACK_SHOP_REVIEW_STATS.breakdown.slice(),
+            }
+          : {
+              ...FALLBACK_SHOP_REVIEW_STATS,
+              breakdown: FALLBACK_SHOP_REVIEW_STATS.breakdown.slice(),
+            };
+      const initialLegacyReviews =
+        Array.isArray(siteCfg.shopLegacyReviews) && siteCfg.shopLegacyReviews.length > 0
+          ? normalizeShopReviews(siteCfg.shopLegacyReviews, [])
+          : [];
+      let allShopReviews = [
+        ...normalizeShopReviews(siteCfg.shopReviews, FALLBACK_SHOP_REVIEWS),
+        ...initialLegacyReviews,
+      ];
+      let gfxRatingAnchorEl = null;
 
       let activeTier = 'all';
       let activeSort = 'featured';
@@ -5631,11 +5711,8 @@
         const ratingAnchor = document.createElement('a');
         ratingAnchor.href = '#shop-proof';
         ratingAnchor.className = 'shop-gfx-rating-link';
-        ratingAnchor.appendChild(createStarRow(5, 14));
-        const ratingText = document.createElement('span');
-        ratingText.className = 'shop-gfx-rating-text';
-        ratingText.textContent = `${gfxPackData.rating.toFixed(1)} · ${gfxPackData.ratingCount} verified reviews`;
-        ratingAnchor.appendChild(ratingText);
+        gfxRatingAnchorEl = ratingAnchor;
+        renderGfxPackRating();
 
         const descEl = document.createElement('p');
         descEl.className = 'shop-gfx-desc';
@@ -5670,10 +5747,21 @@
         gfxPackMount.replaceChildren(mediaCol, infoCol);
       }
 
-      if (proofSummaryMount) {
+      function renderGfxPackRating() {
+        if (!gfxRatingAnchorEl) return;
+        const starsEl = createStarRow(gfxPackData.rating, 14);
+        const ratingText = document.createElement('span');
+        ratingText.className = 'shop-gfx-rating-text';
+        const count = Math.max(0, Math.round(Number(gfxPackData.ratingCount) || 0));
+        ratingText.textContent = `${Number(gfxPackData.rating || 4.9).toFixed(1)} · ${count} verified review${count === 1 ? '' : 's'}`;
+        gfxRatingAnchorEl.replaceChildren(starsEl, ratingText);
+      }
+
+      function renderProofSummary() {
+        if (!proofSummaryMount) return;
         const avgNum = Number(reviewStatsData.averageRating) || 4.9;
-        const totalReviews = Number(reviewStatsData.totalReviews) || 15;
-        const productsRated = Number(reviewStatsData.totalProductsRated) || 2;
+        const totalReviews = Math.max(0, Math.round(Number(reviewStatsData.totalReviews) || 0));
+        const productsRated = Math.max(0, Math.round(Number(reviewStatsData.totalProductsRated) || 0));
         const breakdown = Array.isArray(reviewStatsData.breakdown)
           ? reviewStatsData.breakdown
           : FALLBACK_SHOP_REVIEW_STATS.breakdown;
@@ -5687,10 +5775,10 @@
 
         const scoreMeta = document.createElement('div');
         scoreMeta.className = 'shop-rating-meta';
-        scoreMeta.appendChild(createStarRow(5, 15));
+        scoreMeta.appendChild(createStarRow(avgNum, 15));
         const subText = document.createElement('span');
         subText.className = 'shop-rating-count';
-        subText.textContent = `From ${totalReviews} verified Gumroad reviews · ${productsRated} rated products`;
+        subText.textContent = `From ${totalReviews} verified review${totalReviews === 1 ? '' : 's'} · ${productsRated} rated product${productsRated === 1 ? '' : 's'}`;
         scoreMeta.appendChild(subText);
 
         scoreHeader.appendChild(scoreBig);
@@ -5727,6 +5815,8 @@
         proofSummaryMount.replaceChildren(scoreHeader, barsWrap);
       }
 
+      renderProofSummary();
+
       function renderReviewsGrid() {
         if (!reviewsGridMount) return;
         const visibleCount = showAllReviews ? allShopReviews.length : Math.min(6, allShopReviews.length);
@@ -5750,10 +5840,11 @@
 
           const author = document.createElement('p');
           author.className = 'shop-review-author';
+          const platformLabel = String(rev.platform || 'Gumroad').trim() || 'Gumroad';
           author.textContent =
             rev.author.toLowerCase() === 'verified buyer'
-              ? 'Verified Gumroad buyer'
-              : `${rev.author} · Verified Gumroad buyer`;
+              ? `Verified ${platformLabel} buyer`
+              : `${rev.author} · Verified ${platformLabel} buyer`;
 
           card.appendChild(head);
           card.appendChild(quote);
@@ -5823,7 +5914,7 @@
         if (shopLightboxPrice) shopLightboxPrice.textContent = tpl.priceFormatted;
         if (shopLightboxMeta) {
           if (tpl.rating) {
-            shopLightboxMeta.textContent = `★ ${tpl.rating.toFixed(1)} (${tpl.ratingCount} verified review)`;
+            shopLightboxMeta.textContent = `★ ${tpl.rating.toFixed(1)} (${tpl.ratingCount} verified review${tpl.ratingCount === 1 ? '' : 's'})`;
             shopLightboxMeta.hidden = false;
           } else {
             shopLightboxMeta.textContent = '';
@@ -6151,6 +6242,198 @@
 
       renderReviewsGrid();
       renderTemplatesGrid();
+
+      /* Live Gumroad Rating & Verified Reviews Sync (Polls every 45s + Tab Focus) */
+      (() => {
+        const GUMROAD_CACHE_KEY = 'jze_gumroad_shop_v5';
+        const GUMROAD_CLIENT_CACHE_TTL_MS = 60 * 1000;
+        const GUMROAD_POLL_INTERVAL_MS = 45 * 1000;
+        let lastAppliedFingerprint = '';
+        let lastFetchStartedAt = 0;
+
+        const computePayloadFingerprint = (payload) => {
+          if (!payload || typeof payload !== 'object') return '';
+          return JSON.stringify({
+            gfx: payload.gfxPack || null,
+            stats: payload.reviewStats || null,
+            reviews: Array.isArray(payload.reviews)
+              ? payload.reviews.map((r) => [r.id, r.stars, r.quote, r.author, r.platform || 'Gumroad'])
+              : [],
+            tpl: payload.templateRatings || {},
+          });
+        };
+
+        const applyLiveGumroadPayload = (payload) => {
+          if (!payload || typeof payload !== 'object') return;
+          const nextFingerprint = computePayloadFingerprint(payload);
+          if (!nextFingerprint || nextFingerprint === lastAppliedFingerprint) return;
+          lastAppliedFingerprint = nextFingerprint;
+
+          if (payload.gfxPack && typeof payload.gfxPack === 'object') {
+            const nextRating = Number(payload.gfxPack.rating);
+            const nextCount = Number(payload.gfxPack.ratingCount);
+            if (Number.isFinite(nextRating) && nextRating > 0) {
+              gfxPackData.rating = nextRating;
+            }
+            if (Number.isFinite(nextCount) && nextCount >= 0) {
+              gfxPackData.ratingCount = Math.round(nextCount);
+            }
+            renderGfxPackRating();
+          }
+
+          if (payload.reviewStats && typeof payload.reviewStats === 'object') {
+            const stats = payload.reviewStats;
+            reviewStatsData = {
+              averageRating: Number(stats.averageRating) || reviewStatsData.averageRating,
+              totalReviews:
+                Number.isFinite(Number(stats.totalReviews)) && Number(stats.totalReviews) >= 0
+                  ? Number(stats.totalReviews)
+                  : reviewStatsData.totalReviews,
+              totalProductsRated:
+                Number.isFinite(Number(stats.totalProductsRated)) && Number(stats.totalProductsRated) >= 0
+                  ? Number(stats.totalProductsRated)
+                  : reviewStatsData.totalProductsRated,
+              breakdown: Array.isArray(stats.breakdown)
+                ? stats.breakdown
+                : reviewStatsData.breakdown,
+            };
+            renderProofSummary();
+          }
+
+          if (Array.isArray(payload.reviews) && payload.reviews.length > 0) {
+            const incoming = normalizeShopReviews(payload.reviews, allShopReviews);
+            const seenIds = new Set(incoming.map((r) => r.id));
+            const extraLegacy = initialLegacyReviews.filter((r) => !seenIds.has(r.id));
+            allShopReviews = [...incoming, ...extraLegacy];
+            renderReviewsGrid();
+          }
+
+          if (payload.templateRatings && typeof payload.templateRatings === 'object') {
+            let templatesChanged = false;
+            allShopTemplates.forEach((tpl) => {
+              const liveTpl = payload.templateRatings[tpl.id];
+              if (liveTpl && typeof liveTpl === 'object') {
+                const r = Number(liveTpl.rating);
+                const c = Number(liveTpl.ratingCount);
+                if (Number.isFinite(r) && r > 0 && Number.isFinite(c) && c > 0) {
+                  if (tpl.rating !== r || tpl.ratingCount !== Math.round(c)) {
+                    tpl.rating = r;
+                    tpl.ratingCount = Math.round(c);
+                    templatesChanged = true;
+                  }
+                }
+              }
+            });
+            if (templatesChanged) {
+              renderTemplatesGrid();
+              if (activeTemplateLightboxIndex !== null) {
+                renderTemplateLightbox(activeTemplateLightboxIndex);
+              }
+            }
+          }
+        };
+
+        const readCachedGumroad = () => {
+          try {
+            const raw = localStorage.getItem(GUMROAD_CACHE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.ts !== 'number' || !parsed.payload) return null;
+            if (Date.now() - parsed.ts > GUMROAD_CLIENT_CACHE_TTL_MS) return null;
+            return parsed.payload;
+          } catch {
+            return null;
+          }
+        };
+
+        const writeCachedGumroad = (payload) => {
+          try {
+            localStorage.setItem(
+              GUMROAD_CACHE_KEY,
+              JSON.stringify({ ts: Date.now(), payload })
+            );
+          } catch {
+            // Ignore storage quota or privacy-mode restrictions
+          }
+        };
+
+        const cachedPayload = readCachedGumroad();
+        if (cachedPayload) {
+          applyLiveGumroadPayload(cachedPayload);
+        }
+
+        const fetchGumroadJsonSafe = async (url, cacheMode = 'no-store') => {
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const timerId = controller ? setTimeout(() => controller.abort(), 9500) : null;
+          try {
+            const res = await fetch(url, {
+              cache: cacheMode,
+              signal: controller ? controller.signal : undefined,
+            });
+            if (!res.ok) return null;
+            const data = await res.json();
+            if (data && typeof data === 'object' && data.reviewStats) {
+              return data;
+            }
+            return null;
+          } catch {
+            return null;
+          } finally {
+            if (timerId !== null) clearTimeout(timerId);
+          }
+        };
+
+        const proto = (window.location && window.location.protocol) || '';
+        if (proto === 'file:') return;
+
+        const apiBase = (siteCfg.apiBaseUrl || '').trim().replace(/\/+$/, '');
+        const host = (window.location && window.location.hostname) || '';
+        const hasBackend =
+          Boolean(apiBase) ||
+          (!/\.github\.io$/i.test(host) &&
+            (host === 'localhost' || host === '127.0.0.1' || /\.run\.app$/i.test(host)));
+
+        const refreshGumroadData = async (force = false) => {
+          const now = Date.now();
+          if (!force && now - lastFetchStartedAt < 15000) return;
+          lastFetchStartedAt = now;
+
+          if (hasBackend) {
+            const livePayload = await fetchGumroadJsonSafe(`${apiBase}/api/gumroad-reviews`, 'no-store');
+            if (livePayload) {
+              applyLiveGumroadPayload(livePayload);
+              writeCachedGumroad(livePayload);
+              return;
+            }
+          }
+
+          const snapshotPayload = await fetchGumroadJsonSafe('./shop-reviews.json', 'no-cache');
+          if (snapshotPayload) {
+            applyLiveGumroadPayload(snapshotPayload);
+            writeCachedGumroad(snapshotPayload);
+          }
+        };
+
+        refreshGumroadData(true);
+
+        if (hasBackend) {
+          setInterval(() => {
+            if (document.visibilityState === 'visible') {
+              refreshGumroadData(true);
+            }
+          }, GUMROAD_POLL_INTERVAL_MS);
+
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              refreshGumroadData(false);
+            }
+          });
+
+          window.addEventListener('focus', () => {
+            refreshGumroadData(false);
+          });
+        }
+      })();
     }
 
     /* ----------------------------------------------------------------------
@@ -7110,8 +7393,8 @@
       });
     });
 
-    if (typeof ResizeObserver === 'function') {
-      const indicatorObserver = new ResizeObserver(syncInquiryIndicators);
+    const indicatorObserver = createDeferredResizeObserver(syncInquiryIndicators);
+    if (indicatorObserver) {
       if (pkgContainer) indicatorObserver.observe(pkgContainer);
       if (bundleOptions) indicatorObserver.observe(bundleOptions);
       if (cadenceOptions) indicatorObserver.observe(cadenceOptions);

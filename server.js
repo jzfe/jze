@@ -4,6 +4,12 @@ import fs from 'node:fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { extractClientsFromScript, fetchAllClientStats } from './lib/youtube-subs.mjs';
+import {
+  extractShopProductsFromConfig,
+  extractShopLegacyRatingsFromConfig,
+  extractShopLegacyReviewsFromConfig,
+  fetchAllGumroadShopData,
+} from './lib/gumroad-reviews.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,14 +28,25 @@ const ALLOWED_ROOT_FILES = new Set([
   'bg1.webp',
   'new_bg.jpg',
   'favicon.svg',
+  'favicon.ico',
+  'favicon-48x48.png',
+  'favicon-192x192.png',
+  'apple-touch-icon.png',
   'client-subs.json',
+  'shop-reviews.json',
   'robots.txt',
   'sitemap.xml',
+  'llms.txt',
+  'googleaf497de5ec5b0a67.html',
 ]);
 
 const SUBS_CACHE_TTL_MS = 15 * 60 * 1000;
 let subsCache = null;
 let subsInFlight = null;
+
+const GUMROAD_CACHE_TTL_MS = 30 * 1000;
+let gumroadCache = null;
+let gumroadInFlight = null;
 
 async function readStaticSubsSnapshot() {
   try {
@@ -87,19 +104,99 @@ for (const dir of ['assets', 'avatars', 'fonts', 'thumbnails']) {
   app.use(
     `/${dir}`,
     express.static(path.join(__dirname, dir), {
-      maxAge: '7d',
+      maxAge: dir === 'thumbnails' ? 0 : '7d',
       immutable: dir === 'fonts',
     })
   );
 }
 
 app.get('/api/youtube-subs', async (_req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
   try {
     const payload = await getLiveYouTubeSubs();
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.json(payload);
   } catch {
     const snapshot = await readStaticSubsSnapshot();
+    res.json({ source: 'snapshot', ...snapshot });
+  }
+});
+
+async function readStaticGumroadSnapshot() {
+  try {
+    const raw = await fs.readFile(path.join(__dirname, 'shop-reviews.json'), 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return {
+      updatedAt: null,
+      gfxPack: null,
+      reviewStats: null,
+      reviews: [],
+      templateRatings: {},
+    };
+  }
+}
+
+async function getLiveGumroadShopData() {
+  const now = Date.now();
+  if (gumroadCache && now - gumroadCache.fetchedAt < GUMROAD_CACHE_TTL_MS) {
+    return gumroadCache.payload;
+  }
+
+  if (gumroadInFlight) {
+    return gumroadInFlight;
+  }
+
+  gumroadInFlight = (async () => {
+    const [configContent, snapshot] = await Promise.all([
+      fs.readFile(path.join(__dirname, 'config.js'), 'utf8'),
+      readStaticGumroadSnapshot(),
+    ]);
+    const products = extractShopProductsFromConfig(configContent);
+    const legacyRatings = extractShopLegacyRatingsFromConfig(configContent);
+    const legacyReviews = extractShopLegacyReviewsFromConfig(configContent);
+    const live = await fetchAllGumroadShopData(
+      products,
+      undefined,
+      undefined,
+      legacyRatings,
+      legacyReviews
+    );
+    const hasLive = Boolean(
+      live && live.gfxPack && live.reviewStats && live.reviewStats.totalReviews > 0
+    );
+
+    const payload = hasLive
+      ? {
+          source: 'gumroad-live',
+          ...live,
+        }
+      : {
+          source: 'snapshot',
+          ...snapshot,
+        };
+
+    if (hasLive) {
+      gumroadCache = { fetchedAt: Date.now(), payload };
+    }
+    return payload;
+  })();
+
+  try {
+    return await gumroadInFlight;
+  } finally {
+    gumroadInFlight = null;
+  }
+}
+
+app.get('/api/gumroad-reviews', async (_req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const payload = await getLiveGumroadShopData();
+    res.json(payload);
+  } catch {
+    const snapshot = await readStaticGumroadSnapshot();
     res.json({ source: 'snapshot', ...snapshot });
   }
 });
