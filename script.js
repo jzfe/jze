@@ -1088,9 +1088,6 @@
     const safeW = Number.isFinite(viewportWidth) && viewportWidth > 0 ? viewportWidth : 1280;
     if (safeW <= 640) return 1;
     if (safeW <= 1024) return Math.min(2, Math.max(1, safeCount));
-    if (safeW >= 1120 && (safeCount === 4 || (safeCount >= 8 && safeCount % 4 === 0))) {
-      return 4;
-    }
     return Math.min(3, Math.max(1, safeCount));
   }
 
