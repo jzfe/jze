@@ -10,6 +10,16 @@ import {
   extractShopLegacyReviewsFromConfig,
   fetchAllGumroadShopData,
 } from './lib/gumroad-reviews.mjs';
+import {
+  FALLBACK_ORIGIN,
+  extractWorkImagesFromConfig,
+  createOgImageRotator,
+  buildGalleryImageMeta,
+  getLocalWorkImagePath,
+  inferImageMimeType,
+  injectOgImageIntoHtml,
+  normalizeOrigin,
+} from './lib/og-image.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,6 +57,56 @@ let subsInFlight = null;
 const GUMROAD_CACHE_TTL_MS = 30 * 1000;
 let gumroadCache = null;
 let gumroadInFlight = null;
+
+const ogRotator = createOgImageRotator();
+let ogShareSeq = 0;
+
+function resolveRequestOrigin(req) {
+  if (process.env.APP_URL) {
+    return normalizeOrigin(process.env.APP_URL);
+  }
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  const proto = forwardedProto === 'https' || forwardedProto === 'http'
+    ? forwardedProto
+    : (req.protocol === 'https' ? 'https' : 'http');
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  const safeHost = /^[A-Za-z0-9.-]+(?::\d{1,5})?$/.test(rawHost) ? rawHost : '';
+  if (!safeHost) return FALLBACK_ORIGIN;
+  return normalizeOrigin(`${proto}://${safeHost}`);
+}
+
+async function getWorkImagesList() {
+  try {
+    const configContent = await fs.readFile(path.join(__dirname, 'config.js'), 'utf8');
+    return extractWorkImagesFromConfig(configContent);
+  } catch {
+    return extractWorkImagesFromConfig('');
+  }
+}
+
+async function serveDynamicIndexHtml(req, res) {
+  try {
+    const [html, workImages] = await Promise.all([
+      fs.readFile(path.join(__dirname, 'index.html'), 'utf8'),
+      getWorkImagesList(),
+    ]);
+    const picked = ogRotator.next(workImages);
+    ogShareSeq += 1;
+    const origin = resolveRequestOrigin(req);
+    const meta = buildGalleryImageMeta(picked.raw, origin, {
+      cacheBust: `${picked.index + 1}-${ogShareSeq}`,
+    });
+    const rendered = injectOgImageIntoHtml(html, meta, { updateJsonLd: true });
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.setHeader('X-OG-Gallery-Image', meta.raw);
+    return res.send(rendered);
+  } catch {
+    return res.sendFile(path.join(__dirname, 'index.html'));
+  }
+}
 
 async function readStaticSubsSnapshot() {
   try {
@@ -262,9 +322,38 @@ app.get('/api/references/:id/:name', (req, res) => {
   return res.send(entry.buffer);
 });
 
-app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
+async function handleRotatingOgImage(req, res) {
+  try {
+    const workImages = await getWorkImagesList();
+    const picked = ogRotator.next(workImages);
+    const localRel = getLocalWorkImagePath(picked.raw);
+
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-OG-Gallery-Image', picked.raw);
+
+    if (localRel) {
+      const fullPath = path.join(__dirname, localRel);
+      const buffer = await fs.readFile(fullPath);
+      res.setHeader('Content-Type', inferImageMimeType(localRel));
+      return res.send(buffer);
+    }
+
+    const origin = resolveRequestOrigin(req);
+    const meta = buildGalleryImageMeta(picked.raw, origin);
+    return res.redirect(302, meta.url);
+  } catch {
+    return res.status(404).send('Not Found');
+  }
+}
+
+app.get('/api/og-image', handleRotatingOgImage);
+app.get('/og-image', handleRotatingOgImage);
+
+app.get('/', serveDynamicIndexHtml);
+app.get('/index.html', serveDynamicIndexHtml);
 
 app.get('/:file', (req, res, next) => {
   const { file } = req.params;
