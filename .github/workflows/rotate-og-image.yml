@@ -2,7 +2,7 @@ name: Rotate Embed Preview Image
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # Runs automatically every 6 hours (UTC)
+    - cron: '*/5 * * * *' # Fastest interval GitHub Actions allows (every 5 minutes)
   workflow_dispatch: # Lets you trigger a rotation manually in the Actions tab
 
 permissions:
@@ -17,12 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Rotate gallery embed image in index.html
         run: npm run rotate-og
