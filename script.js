@@ -22,6 +22,7 @@
     { src: 'thumbnails/defeated.webp?v=2', alt: 'Defeated thumbnail artwork', title: 'Defeated' },
     { src: 'thumbnails/spiders.webp', alt: 'Spiders thumbnail artwork', title: 'Spiders' },
     { src: 'thumbnails/war.webp', alt: 'War thumbnail artwork', title: 'War' },
+    { src: 'thumbnails/abyss-eyes.webp?v=2', alt: 'Abyss Eyes thumbnail artwork', title: 'Abyss Eyes' },
   ];
 
   const FALLBACK_EDIT_VIDEOS = [
@@ -2390,10 +2391,49 @@
     }
 
     /* ----------------------------------------------------------------------
-       01. Liquid Chrome Backdrop Canvas
+       01. Liquid Chrome Backdrop Canvas (Bottom Contact + Footer Band)
        ---------------------------------------------------------------------- */
+    const chromeLayer = document.getElementById('hero-chrome-backdrop');
     const chromeCanvas = document.getElementById('hero-chrome-canvas');
     const chromeGrain = document.getElementById('hero-chrome-grain');
+    const siteStage = document.querySelector('.site-stage');
+    const chromeContactEl = contactSection || document.querySelector('.contact-section');
+
+    const getOffsetTopWithin = (el, ancestor) => {
+      let top = 0;
+      let node = el;
+      while (node && node !== ancestor) {
+        top += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return top;
+    };
+
+    let lastChromeBandHeight = 0;
+    const syncChromeBandBounds = () => {
+      if (!chromeLayer || !siteStage || !chromeContactEl) return;
+      const contactTop = getOffsetTopWithin(chromeContactEl, siteStage);
+      const stageHeight = siteStage.offsetHeight;
+      const bandHeight = Math.max(280, Math.round(stageHeight - contactTop));
+      if (bandHeight !== lastChromeBandHeight) {
+        lastChromeBandHeight = bandHeight;
+        chromeLayer.style.setProperty('--chrome-band-height', `${bandHeight}px`);
+      }
+    };
+
+    if (chromeLayer && siteStage && chromeContactEl) {
+      syncChromeBandBounds();
+      window.addEventListener('resize', syncChromeBandBounds, { passive: true });
+      window.addEventListener('load', syncChromeBandBounds, { once: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncChromeBandBounds).catch(() => {});
+      }
+      const chromeBoundsObserver = createDeferredResizeObserver(syncChromeBandBounds);
+      if (chromeBoundsObserver) {
+        chromeBoundsObserver.observe(siteStage);
+        chromeBoundsObserver.observe(chromeContactEl);
+      }
+    }
 
     if (chromeGrain) {
       const grainUrl = buildStaticGrainDataUrl(128);
@@ -2414,6 +2454,7 @@
         const pixels = imgData.data;
         let chromeRafId = null;
         let isPageVisible = !document.hidden;
+        let isChromeInView = typeof IntersectionObserver !== 'function';
         let lastDrawMs = 0;
         let simTime = 1.4;
         try {
@@ -2503,7 +2544,8 @@
         window.__jzeRedrawChrome = () => drawFrame(simTime);
         drawFrame(simTime);
 
-        const canRunChrome = () => !prefersReducedMotion && isPageVisible && !isInquiryOpen && !isLightboxOpen;
+        const canRunChrome = () =>
+          !prefersReducedMotion && isPageVisible && isChromeInView && !isInquiryOpen && !isLightboxOpen;
 
         const tickChrome = (now) => {
           chromeRafId = null;
@@ -2533,6 +2575,18 @@
             chromeRafId = null;
           }
         };
+
+        if (chromeLayer && typeof IntersectionObserver === 'function') {
+          const chromeVisibilityObserver = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              isChromeInView = Boolean(entry && entry.isIntersecting);
+              window.syncChromeLoop();
+            },
+            { rootMargin: '120px 0px', threshold: 0 }
+          );
+          chromeVisibilityObserver.observe(chromeLayer);
+        }
 
         document.addEventListener('visibilitychange', () => {
           isPageVisible = !document.hidden;
@@ -7104,6 +7158,149 @@
       }
     }
 
+    const inquiryScrollState = {
+      currentY: 0,
+      targetY: 0,
+      damping: 5.2,
+      snapThreshold: 0.2,
+      rafId: null,
+      lastTimestamp: 0,
+      lastAppliedY: 0,
+    };
+
+    function getInquiryMaxScrollY() {
+      if (!inquiryOverlay) return 0;
+      return Math.max(0, inquiryOverlay.scrollHeight - inquiryOverlay.clientHeight);
+    }
+
+    function stopInquirySmoothScroll() {
+      if (inquiryScrollState.rafId !== null) {
+        cancelAnimationFrame(inquiryScrollState.rafId);
+        inquiryScrollState.rafId = null;
+      }
+      inquiryScrollState.lastTimestamp = 0;
+    }
+
+    function syncInquirySmoothScrollPosition() {
+      if (!inquiryOverlay) return;
+      const y = inquiryOverlay.scrollTop || 0;
+      inquiryScrollState.currentY = y;
+      inquiryScrollState.targetY = y;
+      inquiryScrollState.lastAppliedY = y;
+    }
+
+    function tickInquirySmoothScroll(now) {
+      if (!inquiryOverlay || !isInquiryOpen) {
+        stopInquirySmoothScroll();
+        return;
+      }
+      const dtSeconds = inquiryScrollState.lastTimestamp
+        ? Math.min((now - inquiryScrollState.lastTimestamp) / 1000, 0.05)
+        : 1 / 60;
+      inquiryScrollState.lastTimestamp = now;
+
+      const maxY = getInquiryMaxScrollY();
+      const result = stepSmoothScroll(
+        {
+          currentY: inquiryScrollState.currentY,
+          targetY: inquiryScrollState.targetY,
+          minY: 0,
+          maxY,
+          damping: inquiryScrollState.damping,
+          snapThreshold: inquiryScrollState.snapThreshold,
+        },
+        dtSeconds
+      );
+
+      inquiryScrollState.currentY = result.nextY;
+      inquiryScrollState.targetY = result.targetY;
+      inquiryScrollState.lastAppliedY = result.nextY;
+      inquiryOverlay.scrollTop = result.nextY;
+
+      if (result.settled) {
+        stopInquirySmoothScroll();
+        return;
+      }
+
+      inquiryScrollState.rafId = requestAnimationFrame(tickInquirySmoothScroll);
+    }
+
+    function startInquirySmoothScroll() {
+      if (inquiryScrollState.rafId !== null) return;
+      inquiryScrollState.lastTimestamp = 0;
+      inquiryScrollState.rafId = requestAnimationFrame(tickInquirySmoothScroll);
+    }
+
+    function shouldLetInnerInquiryElementScroll(target, overlayEl, deltaY) {
+      if (!target || !overlayEl || deltaY === 0) return false;
+      let el = target.nodeType === 1 ? target : target.parentElement;
+      while (el && el !== overlayEl) {
+        if (el.scrollHeight > el.clientHeight + 1) {
+          const style = window.getComputedStyle ? window.getComputedStyle(el) : null;
+          const overflowY = style ? style.overflowY : '';
+          if (overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay') {
+            const atTop = el.scrollTop <= 0;
+            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+            if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) {
+              return true;
+            }
+          }
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    if (inquiryOverlay && !prefersReducedMotion) {
+      inquiryOverlay.addEventListener(
+        'wheel',
+        (e) => {
+          if (!isInquiryOpen || e.ctrlKey) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaY) < 1) return;
+
+          const delta = normalizeWheelDelta(
+            e.deltaY,
+            e.deltaMode,
+            inquiryOverlay.clientHeight || window.innerHeight
+          );
+          if (delta === 0) return;
+          if (shouldLetInnerInquiryElementScroll(e.target, inquiryOverlay, delta)) return;
+
+          const maxY = getInquiryMaxScrollY();
+          if (maxY <= 0) return;
+          e.preventDefault();
+
+          if (inquiryScrollState.rafId === null) {
+            syncInquirySmoothScrollPosition();
+          }
+          inquiryScrollState.targetY = clampTarget(inquiryScrollState.targetY + delta, 0, maxY);
+          startInquirySmoothScroll();
+        },
+        { passive: false }
+      );
+
+      inquiryOverlay.addEventListener(
+        'scroll',
+        () => {
+          const currentTop = inquiryOverlay.scrollTop || 0;
+          if (Math.abs(currentTop - inquiryScrollState.lastAppliedY) > 2) {
+            stopInquirySmoothScroll();
+            syncInquirySmoothScrollPosition();
+          }
+        },
+        { passive: true }
+      );
+
+      inquiryOverlay.addEventListener(
+        'touchstart',
+        () => {
+          stopInquirySmoothScroll();
+          syncInquirySmoothScrollPosition();
+        },
+        { passive: true }
+      );
+    }
+
     function openCommissionInquiry(triggerEl) {
       if (!inquiryOverlay) return;
       if (closeModalTimer !== null) {
@@ -7114,6 +7311,8 @@
       isInquiryOpen = true;
       document.body.classList.add('is-inquiry-open');
       inquiryOverlay.hidden = false;
+      stopInquirySmoothScroll();
+      syncInquirySmoothScrollPosition();
       syncInquiryIndicators();
       if (contactDiscordBtn) contactDiscordBtn.setAttribute('aria-expanded', 'true');
       if (stickyCtaBtn) stickyCtaBtn.setAttribute('aria-expanded', 'true');
@@ -7136,6 +7335,7 @@
 
     function closeCommissionInquiry() {
       if (!inquiryOverlay || !isInquiryOpen) return;
+      stopInquirySmoothScroll();
       stopBudgetHintDemo({ restore: true });
       isInquiryOpen = false;
       isTurnaroundOpen = false;

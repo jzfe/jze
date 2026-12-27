@@ -128,15 +128,16 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  height: calc(var(--nav-height) + 56px);
+  height: calc(var(--nav-height) + 84px);
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(247, 247, 245, 0.96) 0%,
-    rgba(247, 247, 245, 0.84) 36%,
-    rgba(247, 247, 245, 0.44) 68%,
-    rgba(247, 247, 245, 0.12) 86%,
+    rgba(247, 247, 245, 0.98) 0%,
+    rgba(247, 247, 245, 0.92) 34%,
+    rgba(247, 247, 245, 0.72) 54%,
+    rgba(247, 247, 245, 0.4) 72%,
+    rgba(247, 247, 245, 0.14) 88%,
     rgba(247, 247, 245, 0) 100%
   );
   backdrop-filter: blur(22px) saturate(135%);
@@ -145,17 +146,19 @@ button {
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 38%,
-    rgba(0, 0, 0, 0.62) 64%,
-    rgba(0, 0, 0, 0.22) 84%,
+    #000 42%,
+    rgba(0, 0, 0, 0.72) 64%,
+    rgba(0, 0, 0, 0.3) 82%,
+    rgba(0, 0, 0, 0.08) 94%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 38%,
-    rgba(0, 0, 0, 0.62) 64%,
-    rgba(0, 0, 0, 0.22) 84%,
+    #000 42%,
+    rgba(0, 0, 0, 0.72) 64%,
+    rgba(0, 0, 0, 0.3) 82%,
+    rgba(0, 0, 0, 0.08) 94%,
     transparent 100%
   );
 }
@@ -283,40 +286,32 @@ button {
   justify-content: center;
   justify-self: end;
   min-height: 40px;
-  padding: 11px 22px;
-  border-radius: 9999px;
-  overflow: hidden;
+  padding: 8px 2px;
+  border-radius: 0;
+  overflow: visible;
   pointer-events: auto;
-  background: linear-gradient(
-    144deg,
-    #ffffff 0%,
-    #e5e8ee 34%,
-    #bec5d0 66%,
-    #f6f7fa 100%
-  );
+  background: transparent;
   border: none;
   outline: none;
-  box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 5px rgba(17, 17, 22, 0.14),
-    0 10px 26px rgba(17, 17, 20, 0.16),
-    0 3px 8px rgba(17, 17, 20, 0.06);
-  color: #141518;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
   transition:
-    box-shadow 0.26s ease,
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-cta .sticky-cta-sheen {
-  animation: stickyChromeFluid 6s ease-in-out infinite alternate;
+  display: none;
+  animation: none;
 }
 
 .nav-cta-label {
@@ -325,30 +320,51 @@ button {
 }
 
 .nav-cta:hover {
-  transform: translate3d(0, -1.5px, 0) scale(1.03);
-  box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 1),
-    inset 0 -2px 5px rgba(17, 17, 22, 0.18),
-    0 16px 34px rgba(17, 17, 20, 0.24),
-    0 5px 12px rgba(17, 17, 20, 0.1);
+  opacity: 0.62;
+  transform: none;
+  box-shadow: none;
 }
 
 .nav-cta:active {
-  transform: translate3d(0, 0, 0) scale(0.95);
+  opacity: 0.44;
+  transform: scale(0.97);
 }
 
 /* ==========================================================================
-   Full-Page Animated Liquid-Chrome & Grain Backdrop
+   Bottom Contact & Footer Liquid-Chrome & Grain Backdrop (with Smooth Top Fade)
    ========================================================================== */
 .hero-chrome-layer {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
   width: 100%;
-  height: 100%;
+  height: var(--chrome-band-height, clamp(420px, 60dvh, 660px));
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background-color: var(--bg);
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 12%,
+    rgba(0, 0, 0, 0.28) 28%,
+    rgba(0, 0, 0, 0.62) 48%,
+    rgba(0, 0, 0, 0.88) 68%,
+    rgba(0, 0, 0, 0.98) 84%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 12%,
+    rgba(0, 0, 0, 0.28) 28%,
+    rgba(0, 0, 0, 0.62) 48%,
+    rgba(0, 0, 0, 0.88) 68%,
+    rgba(0, 0, 0, 0.98) 84%,
+    #000 100%
+  );
 }
 
 .hero-chrome-canvas {
@@ -378,6 +394,7 @@ button {
   position: relative;
   width: 100%;
   min-height: 100%;
+  background-color: var(--bg);
   overflow-x: clip;
 }
 
@@ -3349,7 +3366,7 @@ body.is-inquiry-open .site-header::before {
   }
 
   .site-header::before {
-    height: calc(var(--nav-height) + 34px);
+    height: calc(var(--nav-height) + 56px);
   }
 
   .header-inner {
@@ -3374,9 +3391,9 @@ body.is-inquiry-open .site-header::before {
 
   .nav-cta {
     min-height: 36px;
-    padding: 9px 14px;
-    border-radius: 9999px;
-    font-size: 12.5px;
+    padding: 10px 2px;
+    border-radius: 0;
+    font-size: 13px;
   }
 
   .page-main {
@@ -5782,10 +5799,11 @@ html[data-theme="dark"] .page-transition-veil {
 html[data-theme="dark"] .site-header::before {
   background: linear-gradient(
     to bottom,
-    rgba(10, 11, 14, 0.94) 0%,
-    rgba(10, 11, 14, 0.82) 36%,
-    rgba(10, 11, 14, 0.42) 68%,
-    rgba(10, 11, 14, 0.12) 86%,
+    rgba(10, 11, 14, 0.98) 0%,
+    rgba(10, 11, 14, 0.92) 34%,
+    rgba(10, 11, 14, 0.72) 54%,
+    rgba(10, 11, 14, 0.4) 72%,
+    rgba(10, 11, 14, 0.14) 88%,
     rgba(10, 11, 14, 0) 100%
   );
 }
@@ -5819,7 +5837,18 @@ html[data-theme="dark"] .nav-link.is-active {
   text-shadow: none;
 }
 
-html[data-theme="dark"] .nav-cta,
+html[data-theme="dark"] .nav-cta {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .nav-cta:hover {
+  background: transparent;
+  opacity: 0.62;
+  box-shadow: none;
+}
+
 html[data-theme="dark"] .sticky-cta-btn,
 html[data-theme="dark"] .video-lightbox-plane-btn {
   box-shadow:
@@ -5829,7 +5858,6 @@ html[data-theme="dark"] .video-lightbox-plane-btn {
     0 4px 10px rgba(0, 0, 0, 0.32);
 }
 
-html[data-theme="dark"] .nav-cta:hover,
 html[data-theme="dark"] .sticky-cta-btn.is-visible:hover,
 html[data-theme="dark"] .video-lightbox.is-visible .video-lightbox-plane-btn:hover {
   box-shadow:
@@ -6594,4 +6622,195 @@ html[data-theme="dark"] .shop-lightbox-media {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.56);
 }
 
+/* ==========================================================================
+   Continuous Squircle Corner Geometry (Superellipse Curvature)
+   ========================================================================== */
+@supports (corner-shape: squircle) {
+  .metric-card,
+  .work-arc-card-shadow,
+  .work-arc-card-surface,
+  .work-canvas-lightbox-frame,
+  .client-deck-card,
+  .inquiry-window,
+  .inquiry-pkg-indicator,
+  .inquiry-pkg-card,
+  .inquiry-bundle-options,
+  .inquiry-bundle-indicator,
+  .inquiry-bundle-btn,
+  .inquiry-cadence-indicator,
+  .inquiry-cadence-btn,
+  .inquiry-slider-box,
+  .inquiry-segment-track,
+  .inquiry-segment-indicator,
+  .inquiry-segment-btn,
+  .inquiry-input,
+  .inquiry-dropdown-trigger,
+  .inquiry-dropdown-menu,
+  .inquiry-dropdown-option,
+  .inquiry-dropzone,
+  .edits-filter-bar,
+  .edits-filter-bar::before,
+  .edit-video-card,
+  .edit-video-trigger,
+  .edit-video-stage,
+  .edits-empty-state,
+  .edits-client-card,
+  .video-lightbox-frame,
+  .video-showcase-controls,
+  .inquiry-format-grid,
+  .inquiry-format-indicator,
+  .inquiry-format-btn,
+  .shop-gfx-card,
+  .shop-gfx-ambient,
+  .shop-gfx-stage,
+  .shop-rating-card,
+  .shop-review-card,
+  .shop-filter-bar,
+  .shop-sort-menu,
+  .shop-template-card,
+  .shop-template-media-btn,
+  .shop-template-media-btn::after,
+  .shop-lightbox-stage,
+  .shop-lightbox-media {
+    corner-shape: superellipse(1.65);
+  }
 
+  /* Square icon controls & avatars → plush iOS squircle tiles matching reference */
+  .sticky-cta-btn,
+  .inquiry-icon-btn,
+  .edit-video-play,
+  .video-lightbox-plane-btn,
+  .inquiry-attachment-remove,
+  .edits-client-avatar-frame {
+    corner-shape: squircle;
+    border-radius: 44%;
+  }
+
+  /* Pill/text buttons, filter pills & badges → deep curvy squircle pills */
+  .contact-discord-btn,
+  .shop-gfx-buy-btn,
+  .shop-gfx-secondary-btn,
+  .shop-sort-trigger,
+  .shop-template-buy-btn,
+  .shop-reviews-toggle-btn,
+  .edits-reset-btn,
+  .inquiry-upload-btn,
+  .theme-toggle-btn,
+  .video-showcase-toggle,
+  .edit-video-duration,
+  .edits-filter-indicator,
+  .edits-filter-btn,
+  .shop-filter-indicator,
+  .shop-filter-btn {
+    corner-shape: superellipse(1.65);
+    border-radius: 9999px;
+  }
+
+  /* Large modals & hero showcase */
+  .shop-gfx-card,
+  .shop-lightbox-stage,
+  .inquiry-window {
+    border-radius: 48px;
+  }
+
+  .work-canvas-lightbox-frame,
+  .video-lightbox-frame {
+    border-radius: 42px;
+  }
+
+  /* Primary cards */
+  .client-deck-card,
+  .edits-client-card,
+  .shop-review-card,
+  .shop-rating-card,
+  .shop-template-card {
+    border-radius: 40px;
+  }
+
+  .metric-card,
+  .work-arc-card-shadow,
+  .work-arc-card-surface,
+  .edit-video-card,
+  .edit-video-trigger,
+  .edits-empty-state {
+    border-radius: 34px;
+  }
+
+  /* Embedded artwork frames */
+  .shop-gfx-stage,
+  .shop-lightbox-media {
+    border-radius: 32px;
+  }
+
+  .edit-video-stage {
+    border-radius: 24px;
+  }
+
+  /* Filter bars, menus & form containers */
+  .edits-filter-bar.is-floating-island {
+    border-radius: 32px;
+  }
+
+  .edits-filter-bar,
+  .shop-filter-bar,
+  .shop-sort-menu,
+  .inquiry-pkg-card,
+  .inquiry-pkg-indicator,
+  .inquiry-slider-box,
+  .inquiry-dropdown-menu,
+  .inquiry-dropzone {
+    border-radius: 28px;
+  }
+
+  .inquiry-input,
+  .inquiry-dropdown-trigger,
+  .inquiry-bundle-options,
+  .inquiry-segment-track,
+  .inquiry-format-grid,
+  .video-showcase-controls {
+    border-radius: 22px;
+  }
+
+  .inquiry-cadence-indicator,
+  .inquiry-cadence-btn,
+  .inquiry-dropdown-option,
+  .inquiry-bundle-indicator,
+  .inquiry-bundle-btn,
+  .inquiry-segment-indicator,
+  .inquiry-segment-btn,
+  .inquiry-format-indicator,
+  .inquiry-format-btn {
+    border-radius: 18px;
+  }
+
+  /* Keep slim tracks, progress bars & switch thumbs cleanly rounded */
+  .inquiry-range-track,
+  .inquiry-range-fill,
+  .inquiry-range-thumb,
+  .inquiry-nda-switch-track,
+  .inquiry-nda-switch-thumb,
+  .shop-rating-bar-track,
+  .shop-rating-bar-fill,
+  .video-showcase-track,
+  .video-showcase-fill {
+    corner-shape: round;
+  }
+}
+
+@media (max-width: 640px) {
+  @supports (corner-shape: squircle) {
+    .shop-gfx-card,
+    .shop-lightbox-stage,
+    .inquiry-window {
+      border-radius: 36px;
+    }
+
+    .client-deck-card,
+    .edits-client-card,
+    .shop-review-card,
+    .shop-rating-card,
+    .shop-template-card {
+      border-radius: 32px;
+    }
+  }
+}
