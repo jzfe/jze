@@ -190,11 +190,11 @@ button {
 }
 
 .brand-logo-img {
-  height: 25px;
+  height: 28px;
   width: auto;
   display: block;
   object-fit: contain;
-  opacity: 0.94;
+  opacity: 0.96;
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -431,7 +431,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: clamp(360px, 44vw, 640px);
+  width: clamp(320px, 38vw, 540px);
 }
 
 .hero-mark-img {
@@ -439,7 +439,7 @@ button {
   height: auto;
   display: block;
   object-fit: contain;
-  opacity: 0.94;
+  opacity: 0.96;
   user-select: none;
 }
 
@@ -448,11 +448,11 @@ button {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask-image: url('./bg1.webp');
+  -webkit-mask-image: url('./bg1.webp?v=2');
   -webkit-mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  mask-image: url('./bg1.webp');
+  mask-image: url('./bg1.webp?v=2');
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -463,13 +463,13 @@ button {
   inset: -10% -30%;
   background: linear-gradient(
     110deg,
-    rgba(255, 255, 255, 0) 20%,
-    rgba(212, 220, 232, 0.14) 34%,
-    rgba(242, 246, 252, 0.36) 44%,
-    rgba(255, 255, 255, 0.66) 50%,
-    rgba(242, 246, 252, 0.36) 56%,
-    rgba(212, 220, 232, 0.14) 66%,
-    rgba(255, 255, 255, 0) 80%
+    rgba(255, 255, 255, 0) 24%,
+    rgba(212, 220, 232, 0.12) 38%,
+    rgba(242, 246, 252, 0.28) 46%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(242, 246, 252, 0.28) 54%,
+    rgba(212, 220, 232, 0.12) 62%,
+    rgba(255, 255, 255, 0) 76%
   );
   transform: translate3d(-66%, 3%, 0);
   opacity: 0;
@@ -3376,7 +3376,7 @@ body.is-inquiry-open .site-header::before {
   }
 
   .brand-logo-img {
-    height: 22px;
+    height: 24px;
   }
 
   .header-nav {
@@ -5820,7 +5820,7 @@ html[data-theme="dark"] body.is-inquiry-open .site-header::before {
 }
 
 html[data-theme="dark"] .brand-logo-img {
-  filter: brightness(1.16) contrast(1.06);
+  filter: invert(1);
 }
 
 html[data-theme="dark"] .nav-link {
@@ -5876,8 +5876,8 @@ html[data-theme="dark"] .video-lightbox-plane-btn:focus-visible {
 
 /* Hero Emblem */
 html[data-theme="dark"] .hero-mark-img {
-  opacity: 0.98;
-  filter: brightness(1.16) contrast(1.06) drop-shadow(0 28px 54px rgba(0, 0, 0, 0.72));
+  opacity: 0.96;
+  filter: invert(1) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
 }
 
 /* Metrics Block */
