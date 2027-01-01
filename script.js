@@ -23,6 +23,7 @@
     { src: 'thumbnails/spiders.webp', alt: 'Spiders thumbnail artwork', title: 'Spiders' },
     { src: 'thumbnails/war.webp', alt: 'War thumbnail artwork', title: 'War' },
     { src: 'thumbnails/abyss-eyes.webp?v=2', alt: 'Abyss Eyes thumbnail artwork', title: 'Abyss Eyes' },
+    { src: 'thumbnails/jungle-boss.webp', alt: 'Jungle Boss thumbnail artwork', title: 'Jungle Boss' },
   ];
 
   const FALLBACK_EDIT_VIDEOS = [

@@ -21,6 +21,7 @@ window.JZE_SITE_CONFIG = Object.freeze({
     "thumbnails/spiders.webp",
     "thumbnails/war.webp",
     "thumbnails/abyss-eyes.webp?v=2",
+    "thumbnails/jungle-boss.webp",
   ],
 
   // =========================================================================
